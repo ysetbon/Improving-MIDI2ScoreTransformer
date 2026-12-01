@@ -27,6 +27,7 @@
 | Known-answer test | `python -m tools.tests.synthetic_check --seeds 4` (seeds 0 to 3) | 319 of 320 phrase runs placed and paired correctly; the miss is `chopin_op40n1_p1` with 3 wrong pairs of 136 |
 | Second opinion | parangonar `DualDTWNoteMatcher` on ASAP phrases | same pair on 100% of the notes both matchers pair; this matcher pairs more notes |
 | Full dry run | `python -m tools.build_phrases --performance-dir <synthetic MIDI, seed 7> --data <scratch>` | 80 phrase folders written; 79 `ok`, 1 `needs_check` (`chopin_op40n1_p1`) |
+| Clean install | new virtualenv, `pip install -r tools/requirements.txt` (Python 3.13, Linux), then the builder and review page on 3 pieces | installs; 6 of 6 phrases built and shown |
 
 ASAP pieces were used only as stand-ins to test the tools; none is in the test set.
 
