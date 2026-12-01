@@ -50,7 +50,7 @@ def _norm(text: str) -> str:
 
 
 def asap_composers() -> set:
-    lines = (Path(__file__).parent / "asap_pieces.txt").read_text().splitlines()
+    lines = (Path(__file__).parent / "asap_pieces.txt").read_text(encoding="utf-8").splitlines()
     return {ln.split("/")[0] for ln in lines if ln and not ln.startswith("#")}
 
 
@@ -70,7 +70,7 @@ def check_against_asap(piece: dict) -> str | None:
 
 def test_pieces() -> list:
     rows = []
-    for line in (ROOT / "data" / "test_pieces.txt").read_text().splitlines():
+    for line in (ROOT / "data" / "test_pieces.txt").read_text(encoding="utf-8").splitlines():
         if line.strip() and not line.startswith("#"):
             rows.append([c.strip() for c in line.split("|")])
     return rows
@@ -103,7 +103,7 @@ def main():
         print("leak" if hits else "not a test piece")
         sys.exit(1 if hits else 0)
     bad = 0
-    pieces = json.load(open(args.manifest))["pieces"]
+    pieces = json.loads(Path(args.manifest).read_text(encoding="utf-8"))["pieces"]
     for piece in pieces:
         reason = check_against_asap(piece)
         if reason:

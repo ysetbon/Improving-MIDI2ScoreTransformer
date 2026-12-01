@@ -66,7 +66,8 @@ def mscx_to_musicxml(src: Path, dest: Path, mscore: str) -> None:
     if sys.platform.startswith("linux") and not env.get("DISPLAY") and not env.get("WAYLAND_DISPLAY"):
         env.setdefault("QT_QPA_PLATFORM", "offscreen")      # headless Linux
     # -f lets an older MuseScore read a file saved by a newer 3.x release.
-    proc = subprocess.run([mscore, "-f", "-o", str(dest), str(src)], env=env, capture_output=True, text=True)
+    proc = subprocess.run([mscore, "-f", "-o", str(dest), str(src)], env=env, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
     if not dest.exists() or dest.stat().st_size == 0:
         raise RuntimeError(f"MuseScore could not convert {src}: {proc.stderr[-400:]}")
 

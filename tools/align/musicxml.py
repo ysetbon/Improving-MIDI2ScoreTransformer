@@ -182,6 +182,37 @@ def _state_before(measures, m0):
     return state
 
 
+SPANNER_STARTS = {"wedge": ("crescendo", "diminuendo"), "octave-shift": ("up", "down"),
+                  "dashes": ("start",), "bracket": ("start",)}
+
+
+def _drop_dangling_spanners(measures) -> None:
+    """Remove hairpins, octave lines, dashes and brackets whose other end is outside the excerpt."""
+    def remove(meas, direction, dtype):
+        direction.remove(dtype)
+        if not direction.findall("direction-type"):
+            meas.remove(direction)
+
+    open_ends = {}
+    for meas in measures:
+        for direction in meas.findall("direction"):
+            for dtype in direction.findall("direction-type"):
+                for el in list(dtype):
+                    if el.tag not in SPANNER_STARTS:
+                        continue
+                    key = (el.tag, el.get("number", "1"))
+                    if el.get("type") in SPANNER_STARTS[el.tag]:
+                        open_ends[key] = (meas, direction, dtype)
+                    elif el.get("type") == "stop":
+                        if key in open_ends:
+                            del open_ends[key]
+                        elif direction in list(meas) and dtype in list(direction):
+                            remove(meas, direction, dtype)
+    for meas, direction, dtype in open_ends.values():
+        if direction in list(meas) and dtype in list(direction):
+            remove(meas, direction, dtype)
+
+
 def excerpt(path_in: str, path_out: str, m0: int, m1: int) -> None:
     """Write measures m0..m1 (inclusive, document order) as a standalone MusicXML file."""
     tree = ET.parse(path_in)
@@ -277,6 +308,8 @@ def excerpt(path_in: str, path_out: str, m0: int, m1: int) -> None:
                             nt.remove(sl)
                     if len(nt) == 0:
                         note.remove(nt)
+
+        _drop_dangling_spanners(keep)
 
     for credit in root.findall("credit"):
         root.remove(credit)

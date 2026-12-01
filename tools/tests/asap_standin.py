@@ -18,7 +18,7 @@ from tools.align.phrase import build_phrase, validate_range
 
 def downbeats(path):
     out = []
-    for line in open(path):
+    for line in open(path, encoding="utf-8"):
         parts = line.strip().split("\t")
         if len(parts) >= 3 and parts[2].startswith("db"):
             out.append(float(parts[0]))

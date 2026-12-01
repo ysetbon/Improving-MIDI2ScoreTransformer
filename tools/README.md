@@ -29,6 +29,20 @@ Useful options: `--sets dev`, `--pieces chopin_op9n2`, `--scores-only`, `--devic
 
 Results land in `data/<set>/<phrase id>/` and `data/build_report.md`. See `data/README.md` for the file formats.
 
+## Check the phrases
+
+```
+python -m tools.fixer.review
+```
+
+This writes `data/review/index.html`, which works offline. Each phrase shows its score excerpt, the score notes joined to the performance notes, the flagged notes, and buttons to hear the performance and the score. Mark each phrase accepted or rejected, download `checks.json` from the page, then record the decisions:
+
+```
+python -m tools.fixer.apply_checks checks.json --by "Your Name"
+```
+
+The page shows inputs and ground truth only, never model output, so checking held-out phrases there keeps the held-out rule.
+
 ## What is here
 
 | Path | What it does |
@@ -42,6 +56,7 @@ Results land in `data/<set>/<phrase id>/` and `data/build_report.md`. See `data/
 | `align/align.py` | Finds a phrase in a performance (subsequence DTW), matches notes, scores confidence, cuts |
 | `align/phrase.py` | Writes a phrase folder; cross-checks every match with parangonar |
 | `align/midi.py` | Performance MIDI in and out |
+| `fixer/review.py`, `fixer/apply_checks.py` | The review page for the human check, and the script that records its decisions |
 | `tests/` | Tooling tests, below |
 
 ## Tests
@@ -56,6 +71,6 @@ python -m tools.tests.asap_standin DIR               # real performances against
 
 ## Still planned
 
-- `fixer/`: the fixing UI (piano roll + Verovio score, flagged spots, one-click fixes)
+- `fixer/`: one-click fixes (re-link a note, swap the hand, mark an ornament, edit a duration); today the page only reviews
 - `eval/`: runs a checkpoint on a phrase set with the paper's metrics, and paired comparison
 - `rules/`: decoding constraints applied at output time

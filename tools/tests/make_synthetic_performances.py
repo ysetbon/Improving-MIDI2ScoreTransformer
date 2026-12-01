@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    for piece in json.load(open(ROOT / "data" / "manifest.json"))["pieces"]:
+    for piece in json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))["pieces"]:
         full = read_score(str(ROOT / "data" / "_cache" / "scores" / f"{piece['id']}.musicxml"))
         notes, _ = perform(full, seed=7)
         write_performance(str(out / f"{piece['id']}.mid"), [(n.onset, n.offset, n.pitch, n.velocity) for n in notes])

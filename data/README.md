@@ -12,6 +12,7 @@ final/          ~20 phrases: run once, at the end
 train/          fine-tuning phrases, never from a test piece
 _cache/         downloaded scores, audio and transcribed MIDI (safe to delete)
 build_report.md what the last build produced, phrase by phrase
+review/         the review page for the human check (python -m tools.fixer.review)
 ```
 
 Build everything with `python -m tools.build_phrases` (see `tools/README.md`).
@@ -42,7 +43,7 @@ The plan asks for 25 dev and 25 held-out phrases. Each set is built with 30 so t
 
 Two voices that share one notehead are both matched to the same performance note.
 
-`check.json` fields a person fills in: `status` (`unchecked` → `accepted` or `rejected`), `checked_by`, `checked_at`. `auto_status` is the pipeline's own verdict: `ok`, `needs_check` or `failed`. A phrase enters the test set only once a person has accepted it.
+`check.json` fields the human check fills in (through `tools/fixer`): `status` (`unchecked` → `accepted` or `rejected`), `checked_by`, `checked_at`, `check_note`. `auto_status` is the pipeline's own verdict: `ok`, `needs_check` or `failed`. A phrase enters the test set only once a person has accepted it.
 
 ## Leakage
 

@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def tools_commit() -> str:
     try:
         return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
-                              capture_output=True, text=True).stdout.strip() or "unknown"
+                              capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip() or "unknown"
     except OSError:
         return "unknown"
 
@@ -58,7 +58,7 @@ def try_recording(piece, full, perf_path: Path, rec: dict, work_dir: Path, commi
         if folder.exists():
             shutil.rmtree(folder)
         build_phrase(full, m0, m1, str(perf_path), folder, phrase_meta(piece, phrase, rec, commit), perf=perf)
-        out.append((phrase, folder, json.loads((folder / "check.json").read_text())))
+        out.append((phrase, folder, json.loads((folder / "check.json").read_text(encoding="utf-8"))))
     return out
 
 
@@ -83,10 +83,12 @@ def main():
     ap.add_argument("--score-mirror", default=None, help="folder of local clones <owner>/<repo> of the score repos")
     ap.add_argument("--force", action="store_true", help="overwrite phrases a human has already checked")
     args = ap.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):          # titles can hold characters a Windows console cannot print
+        sys.stdout.reconfigure(errors="replace")
 
     data = Path(args.data)
     cache = data / "_cache"
-    pieces = json.load(open(args.manifest))["pieces"]
+    pieces = json.loads(Path(args.manifest).read_text(encoding="utf-8"))["pieces"]
     if args.sets:
         pieces = [p for p in pieces if p["set"] in args.sets]
     if args.pieces:
@@ -154,7 +156,7 @@ def main():
         for phrase, folder, check in best:
             dest = data / piece["set"] / phrase["id"]
             old = dest / "check.json"
-            if old.exists() and json.loads(old.read_text()).get("status") != "unchecked" and not args.force:
+            if old.exists() and json.loads(old.read_text(encoding="utf-8")).get("status") != "unchecked" and not args.force:
                 print(f"  kept {dest} (already checked by a human; use --force to rebuild)")
                 continue
             if dest.exists():
@@ -192,8 +194,8 @@ def write_report(data: Path, report: list, seconds: float, scores_only: bool) ->
                       f"{r.get('recording', '')} |" for r in rows]
         lines.append("")
     data.mkdir(parents=True, exist_ok=True)
-    (data / "build_report.md").write_text("\n".join(lines))
-    (data / "build_report.json").write_text(json.dumps(report, indent=1))
+    (data / "build_report.md").write_text("\n".join(lines), encoding="utf-8")
+    (data / "build_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     for name in sorted({r["set"] for r in report}):
         rows = [r for r in report if r["set"] == name]
         print(f"{name}: " + ", ".join(f"{sum(1 for r in rows if r['status'] == s)} {s}"

@@ -9,13 +9,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 
 
 def search(query: str, n: int = 12) -> list:
     cmd = [sys.executable, "-m", "yt_dlp", "--no-warnings", "--flat-playlist", "--dump-json", f"ytsearch{n}:{query}"]
-    out = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180,
+                         env=dict(os.environ, PYTHONUTF8="1"))
     rows = []
     for line in out.stdout.splitlines():
         try:

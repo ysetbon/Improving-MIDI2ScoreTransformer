@@ -6,6 +6,7 @@ mido>=1.3
 numpy>=1.26,<2.3          # partitura 1.9 still uses names removed in numpy 2.3
 partitura>=1.5
 parangonar>=3.0           # second-opinion note matcher
+verovio>=4.0              # score images for the review page
 yt-dlp                    # keep current: YouTube changes often
 imageio-ffmpeg            # bundled ffmpeg, used when none is on PATH
 transkun>=2.0             # audio -> MIDI; pulls in torch

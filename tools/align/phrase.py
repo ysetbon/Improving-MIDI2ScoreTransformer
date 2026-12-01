@@ -144,7 +144,7 @@ def build_phrase(full: Score, m0: int, m1: int, perf_path: str, out_dir: Path, m
         result.stats.update(cross_check(result.rows, result.members))
         confs = [r["confidence"] for r in result.rows if r["label"] == "match"]
         result.stats["low_confidence"] = sum(1 for c in confs if c < 0.5)
-        with open(out_dir / "alignment.csv", "w", newline="") as f:
+        with open(out_dir / "alignment.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=FIELDS, restval="")
             w.writeheader()
             w.writerows(result.rows)
@@ -160,6 +160,6 @@ def build_phrase(full: Score, m0: int, m1: int, perf_path: str, out_dir: Path, m
                   for r in result.rows if r["label"] == "match" and r["confidence"] < 0.5]
         check.update(auto_status="ok" if passed else "needs_check", stats=s,
                      recording_window_s=[round(result.window[0], 3), round(result.window[1], 3)], flags=flags)
-    with open(out_dir / "check.json", "w") as f:
-        json.dump(check, f, indent=2)
+    with open(out_dir / "check.json", "w", encoding="utf-8") as f:
+        json.dump(check, f, indent=2, ensure_ascii=False)
     return result

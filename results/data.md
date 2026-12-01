@@ -30,11 +30,15 @@
 
 ASAP pieces were used only as stand-ins to test the tools; none is in the test set.
 
+**Human check.** `python -m tools.fixer.review` writes an offline review page (score image, alignment picture, flagged notes, playback, accept/reject) and `tools.fixer.apply_checks` records the decisions in each `check.json`. Tested in a browser on the dry-run phrases: 80 phrases shown, no page errors, a decision exported and applied. It reviews only; one-click fixes are not built.
+
 **Failures along the way (fixed).**
 - First aligner version took the second pass of a repeat, or a reprise, because the context bar differs between passes and the DTW cost threshold dropped the first pass. Now the DTW only shortlists and the match rate decides.
 - Repeated chords (Chopin op. 28/4) were paired one chord off. Fixed by a DTW penalty on time-bending steps and by rebuilding the time map from notes whose pitch does not repeat nearby.
 - Two voices sharing a notehead counted as an unmatched note. Now both map to the one performance note.
 - converter21 pads pickup bars with invisible rests; they are stripped after conversion.
+- The DCML MuseScore files carry harmonic-analysis labels as chord symbols; they are removed from the converted scores.
+- Excerpts kept hairpins and octave lines whose other end was outside the cut; these are now dropped, as dangling ties and slurs already were.
 
 **Open points.**
 - Licensing: the plan says public-domain recordings. The YouTube candidates are mostly commercial or private uploads under the standard YouTube licence. The builder records each video's licence in `check.json`; recordings and their transcriptions stay out of git.

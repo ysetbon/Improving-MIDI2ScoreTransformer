@@ -66,7 +66,7 @@ def main():
     ap.add_argument("--manifest", default=str(ROOT / "data" / "manifest.json"))
     ap.add_argument("--cache", default=str(ROOT / "data" / "_cache" / "scores"))
     args = ap.parse_args()
-    pieces = json.load(open(args.manifest))["pieces"]
+    pieces = json.loads(Path(args.manifest).read_text(encoding="utf-8"))["pieces"]
     total = bad = 0
     passes = collections.Counter()
     t0 = time.time()
