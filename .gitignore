@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data, models and media (never committed: licensing and size)
+data/**
+!data/README.md
+!data/test_pieces.txt
+checkpoints/
+runs/
+*.pt
+*.ckpt
+*.safetensors
+*.mid
+*.midi
+*.wav
+*.mp3
+*.flac
+*.pdf
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
