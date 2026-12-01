@@ -1,2 +1,44 @@
-# One piece per line: composer | work | movement | set (dev / heldout / final)
-# Empty until the 50-phrase test set is built.
+# One piece per line: composer | work | movement | set (dev / heldout / reserve / final)
+# Written from data/manifest.json. No piece listed here may be used for fine-tuning, synthetic or real.
+# `reserve` pieces replace failed test phrases or seed the final check set; treat them as test pieces too.
+# Check a candidate training piece with: python -m tools.fetch.leakage --train "Composer | Work"
+Scarlatti | Keyboard Sonata in D minor, K. 1 | - | dev
+Scarlatti | Keyboard Sonata in D minor, K. 9 | - | dev
+Bach | French Suite No. 5 in G major, BWV 816 | 4. Gavotte | dev
+Bach | French Suite No. 1 in D minor, BWV 812 | 3. Sarabande | dev
+Mozart | Piano Sonata No. 16 in C major, K. 545 | 1. Allegro | dev
+Mozart | Piano Sonata No. 13 in B-flat major, K. 333 | 1. Allegro | dev
+Chopin | Nocturne in E-flat major, Op. 9 No. 2 | - | dev
+Chopin | Mazurka in B-flat major, Op. 7 No. 1 | - | dev
+Chopin | Prelude in E minor, Op. 28 No. 4 | - | dev
+Chopin | Polonaise in A major, Op. 40 No. 1 | - | dev
+Schumann | Kinderszenen, Op. 15 | 1. Von fremden Ländern und Menschen | dev
+Grieg | Lyric Pieces, Op. 12 | 1. Arietta | dev
+Tchaikovsky | The Seasons, Op. 37a | 6. June: Barcarolle | dev
+Debussy | Suite bergamasque, L. 75 | 3. Clair de lune | dev
+Joplin | Maple Leaf Rag | - | dev
+Scarlatti | Keyboard Sonata in B minor, K. 27 | - | heldout
+Scarlatti | Keyboard Sonata in B minor, K. 87 | - | heldout
+Bach | English Suite No. 3 in G minor, BWV 808 | 5. Gavotte I | heldout
+Bach | French Suite No. 6 in E major, BWV 817 | 1. Allemande | heldout
+Mozart | Piano Sonata No. 10 in C major, K. 330 | 1. Allegro moderato | heldout
+Mozart | Piano Sonata No. 17 in B-flat major, K. 570 | 1. Allegro | heldout
+Chopin | Waltz in C-sharp minor, Op. 64 No. 2 | - | heldout
+Chopin | Prelude in D-flat major, Op. 28 No. 15 | - | heldout
+Chopin | Nocturne in F minor, Op. 55 No. 1 | - | heldout
+Chopin | Waltz in A minor, Op. 34 No. 2 | - | heldout
+Schumann | Kinderszenen, Op. 15 | 7. Träumerei | heldout
+Grieg | Lyric Pieces, Op. 43 | 1. Butterfly | heldout
+Tchaikovsky | The Seasons, Op. 37a | 10. October: Autumn Song | heldout
+Debussy | Suite bergamasque, L. 75 | 4. Passepied | heldout
+Joplin | The Entertainer | - | heldout
+Mozart | Piano Sonata No. 5 in G major, K. 283 | 1. Allegro | reserve
+Chopin | Mazurka in A minor, Op. 68 No. 2 | - | reserve
+Schumann | Kinderszenen, Op. 15 | 6. Wichtige Begebenheit | reserve
+Schumann | Kinderszenen, Op. 15 | 2. Kuriose Geschichte | reserve
+Grieg | Lyric Pieces, Op. 54 | 4. Notturno | reserve
+Grieg | Lyric Pieces, Op. 65 | 6. Wedding Day at Troldhaugen | reserve
+Grieg | Lyric Pieces, Op. 43 | 6. To Spring | reserve
+Tchaikovsky | The Seasons, Op. 37a | 4. April: Snowdrop | reserve
+Tchaikovsky | The Seasons, Op. 37a | 1. January: At the Fireside | reserve
+Debussy | Suite bergamasque, L. 75 | 1. Prélude | reserve

@@ -101,10 +101,12 @@ Rough pace: about a week for setup and reproduction, about another week for the 
 ```
 BRIEF.md     shared rules for every Fable session and sub-agent
 CLAUDE.md    points Claude Code sessions at BRIEF.md
-data/        phrase pairs: dev/, heldout/, final/ (contents not committed)
+data/        phrase pairs: dev/, heldout/, reserve/, final/ (contents not committed), plus manifest.json
 tools/       pipeline, alignment, fixing UI, evaluation
 results/     one log per thread: every variant, command, seed, result
 ```
+
+The phrase test set is defined in [`data/manifest.json`](data/manifest.json) and built with `python -m tools.build_phrases`; see [`tools/README.md`](tools/README.md).
 
 ## Licensing
 
