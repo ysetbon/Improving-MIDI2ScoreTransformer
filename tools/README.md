@@ -2,6 +2,14 @@
 
 Run everything from the repository root, in a virtualenv of its own (the model's environment pins a music21 fork that these tools cannot use).
 
+## The short way
+
+```
+python build_data.py
+```
+
+From the repository root, this one command creates the virtualenv, installs everything below (GPU PyTorch when an NVIDIA card is present), builds the phrases, writes the review page and opens it. Add `--pieces chopin_op9n2` to try a single piece first. The sections below are the same steps by hand.
+
 ## Setup
 
 ```

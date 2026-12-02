@@ -47,3 +47,13 @@ ASAP pieces were used only as stand-ins to test the tools; none is in the test s
 - All phrases come from the first half of their pieces, half of them from the opening bars.
 
 **Kept:** yes, as the starting point for the baseline run.
+
+## 2026-12-02: one command for the laptop run
+
+**What and why.** `python build_data.py` at the repository root now does the whole laptop run: creates `.venv-data`, installs the data tools (GPU PyTorch when `nvidia-smi` is present), checks MuseScore is installed, builds the phrases, writes the review page and opens it. It replaces six commands that had to be pasted one by one.
+
+**Tested here (Linux, Python 3.13).** With stand-in performances for two pieces: 4 of 4 phrases built and the review page written. On the real path for one piece the download fails as before (YouTube's audio servers are outside this container's network allowlist), and the script reports it and finishes cleanly. Not tested on Windows.
+
+**Also re-checked.** YouTube refused 2 of 6 stream lookups from the cloud address with its bot check, so the real build still has to run on a normal connection.
+
+**Kept:** yes.
