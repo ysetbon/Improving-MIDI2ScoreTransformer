@@ -27,3 +27,6 @@ runs/
 
 # Secrets
 .env
+
+# The phrase manifest is a list of sources and bar ranges, not data: commit it.
+!data/manifest.json

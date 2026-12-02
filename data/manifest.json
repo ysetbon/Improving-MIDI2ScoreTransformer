@@ -1,0 +1,2085 @@
+{
+ "about": "Phrase test set: pieces, score sources (pinned commits), bar ranges and candidate recordings. measures are 0-based indices into the converted MusicXML, inclusive; bars are the printed numbers (0 = pickup, X = bar split by a repeat). Built into data/<set>/<phrase id>/ by tools/build_phrases.py.",
+ "pieces": [
+  {
+   "id": "scarlatti_k1",
+   "set": "dev",
+   "composer": "Scarlatti",
+   "work": "Keyboard Sonata in D minor, K. 1",
+   "movement": "",
+   "catalog": "K. 1",
+   "score": {
+    "repo": "craigsapp/scarlatti-keyboard-sonatas",
+    "commit": "567731b13020802a422bd5aa49347ee3dac3ea25",
+    "path": "kern/L366K001.krn",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "scarlatti_k1_p1",
+     "measures": [
+      0,
+      3
+     ],
+     "bars": "1-4"
+    },
+    {
+     "id": "scarlatti_k1_p2",
+     "measures": [
+      13,
+      16
+     ],
+     "bars": "14-17"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=lYAsSceNGrE",
+     "title": "Domenico Scarlatti - Sonata in D minor K1 (Ivo Pogorelich)",
+     "channel": "stigekalder",
+     "duration_s": 161
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=dlQyhLj9xJo",
+     "title": "Scarlatti Sonata in D minor K.1 - Paul Barton, FEURICH piano",
+     "channel": "Paul Barton",
+     "duration_s": 153
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Nu4BXZ1X8Kw",
+     "title": "Irena Koblar, Scarlatti Sonata K. 1 in D minor",
+     "channel": "Irena Koblar",
+     "duration_s": 174
+    }
+   ]
+  },
+  {
+   "id": "scarlatti_k9",
+   "set": "dev",
+   "composer": "Scarlatti",
+   "work": "Keyboard Sonata in D minor, K. 9",
+   "movement": "",
+   "catalog": "K. 9",
+   "score": {
+    "repo": "DCMLab/scarlatti_sonatas",
+    "commit": "7750a6086db69c48e5e65f71565d24bd0f68513a",
+    "path": "MS3/K009.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "scarlatti_k9_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "scarlatti_k9_p2",
+     "measures": [
+      27,
+      35
+     ],
+     "bars": "X1-34"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=zopckp1Rmio",
+     "title": "Tiffany Poon - Scarlatti Sonata in D Minor, K.9",
+     "channel": "Tiffany Poon",
+     "duration_s": 241
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gQOOtYVjLv4",
+     "title": "Scarlatti Sonata in D minor \"Pastorale\" K.9 - Paul Barton, HP piano",
+     "channel": "Paul Barton",
+     "duration_s": 210
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=vq_yREWiFNU",
+     "title": "Alicia de Larrocha plays Scarlatti - Sonata in D minor, K.9/L.413",
+     "channel": "Fans of Alicia de Larrocha",
+     "duration_s": 227
+    }
+   ]
+  },
+  {
+   "id": "bach_bwv816_gavotte",
+   "set": "dev",
+   "composer": "Bach",
+   "work": "French Suite No. 5 in G major, BWV 816",
+   "movement": "4. Gavotte",
+   "catalog": "BWV 816",
+   "score": {
+    "repo": "DCMLab/bach_en_fr_suites",
+    "commit": "9cd6d362ed8246ed8edfc425944862ed88ddf1a5",
+    "path": "MS3/BWV816_04_Gavotte.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bach_bwv816_gavotte_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "bach_bwv816_gavotte_p2",
+     "measures": [
+      9,
+      17
+     ],
+     "bars": "X1-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=uIMwQkOLwpg",
+     "title": "Bach French Suite No 5 \"Gavotte\" P  Barton, FEURICH 218 piano",
+     "channel": null,
+     "duration_s": 98
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=roXcetgwoMo",
+     "title": "Vladimir Ashkenazy - Bach: French Suite No.5 in G, BWV 816 - 4: Gavotte",
+     "channel": null,
+     "duration_s": 68
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=B-TVRjZA8cg",
+     "title": "J. S. Bach - French Suite V, BWV 816 - Gavotte / Mercè Villanueva Molas, piano",
+     "channel": null,
+     "duration_s": 97
+    }
+   ]
+  },
+  {
+   "id": "bach_bwv812_sarabande",
+   "set": "dev",
+   "composer": "Bach",
+   "work": "French Suite No. 1 in D minor, BWV 812",
+   "movement": "3. Sarabande",
+   "catalog": "BWV 812",
+   "score": {
+    "repo": "DCMLab/bach_en_fr_suites",
+    "commit": "9cd6d362ed8246ed8edfc425944862ed88ddf1a5",
+    "path": "MS3/BWV812_03_Sarabande.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bach_bwv812_sarabande_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bach_bwv812_sarabande_p2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=A8TgA-gMNB4",
+     "title": "Bach French Suite No.1 \"Sarabande\" P. Barton, FEURICH 133 piano",
+     "channel": "Paul Barton",
+     "duration_s": 271
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=sCdpAk7jFpg",
+     "title": "J S Bach French Suite no 1 in d minor BWV 812 Sarabande Ingrid Haebler",
+     "channel": "mabbigeasy",
+     "duration_s": 185
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=RCio_sicGc4",
+     "title": "Glenn Gould plays Bach French Suite No 1 in D BWV 812  Sarabande.",
+     "channel": "MagicDonDino",
+     "duration_s": 172
+    }
+   ]
+  },
+  {
+   "id": "mozart_k545_1",
+   "set": "dev",
+   "composer": "Mozart",
+   "work": "Piano Sonata No. 16 in C major, K. 545",
+   "movement": "1. Allegro",
+   "catalog": "K. 545",
+   "score": {
+    "repo": "craigsapp/mozart-piano-sonatas",
+    "commit": "0f1f49d914494f8461709b2a2642153bb240c6da",
+    "path": "kern/sonata15-1.krn",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "mozart_k545_1_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "mozart_k545_1_p2",
+     "measures": [
+      13,
+      20
+     ],
+     "bars": "14-21"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=4xeAsc6m35w",
+     "title": "Lang Lang—  Mozart: Sonata in C, K. 545, Allegro",
+     "channel": "Steinway & Sons",
+     "duration_s": 213
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NT6yW8--RiQ",
+     "title": "Mozart Piano Sonata K. 545, No. 16, 1st Mvt. (Marnie Laird, piano)",
+     "channel": "Brooklyn Classical",
+     "duration_s": 271
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=dNbqRC4xtEg",
+     "title": "Mozart, Piano Sonata in C major, No 16, K 545, Allegro",
+     "channel": "The Great Repertoire",
+     "duration_s": 264
+    }
+   ]
+  },
+  {
+   "id": "mozart_k333_1",
+   "set": "dev",
+   "composer": "Mozart",
+   "work": "Piano Sonata No. 13 in B-flat major, K. 333",
+   "movement": "1. Allegro",
+   "catalog": "K. 333",
+   "score": {
+    "repo": "craigsapp/mozart-piano-sonatas",
+    "commit": "0f1f49d914494f8461709b2a2642153bb240c6da",
+    "path": "kern/sonata13-1.krn",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "mozart_k333_1_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "mozart_k333_1_p2",
+     "measures": [
+      23,
+      30
+     ],
+     "bars": "23-30"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=ip6jWyKTLxw",
+     "title": "Mozart- Piano Sonata in B flat major, K. 333- 1st mov. Allegro",
+     "channel": "ClassicalMusic",
+     "duration_s": 419
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=IRfWUKmKcq8",
+     "title": "Mozart: Sonata in Bb Major, K. 333, Movement 1, Chaeyoung Park, piano",
+     "channel": "RisingStarSEPF",
+     "duration_s": 347
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=bifakegOLRg",
+     "title": "모짜르트: 피아노 소나타 K.333 1악장/ Mozart: piano Sonata K.333 in B flat major 1st mov.",
+     "channel": "Christine Shin",
+     "duration_s": 338
+    }
+   ]
+  },
+  {
+   "id": "chopin_op9n2",
+   "set": "dev",
+   "composer": "Chopin",
+   "work": "Nocturne in E-flat major, Op. 9 No. 2",
+   "movement": "",
+   "catalog": "Op. 9",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/009-1-KI-002.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op9n2_p1",
+     "measures": [
+      0,
+      4
+     ],
+     "bars": "0-4"
+    },
+    {
+     "id": "chopin_op9n2_p2",
+     "measures": [
+      9,
+      12
+     ],
+     "bars": "9-12"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=-PaYq5Pt228",
+     "title": "Chopin – Nocturne Op. 9 No. 2 | The Original 265M-View Recording",
+     "channel": "Vadim Chaimovich",
+     "duration_s": 268
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rlqCEu_4oJA",
+     "title": "Chopin Nocturne Op.9 No.2 P. Barton FEURICH 133 piano",
+     "channel": "Paul Barton",
+     "duration_s": 319
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=tV5U8kVYS88",
+     "title": "Chopin Nocturne E Flat Major Op.9 No.2",
+     "channel": "Valentina Lisitsa QOR Records Official channel",
+     "duration_s": 243
+    }
+   ]
+  },
+  {
+   "id": "chopin_op7n1",
+   "set": "dev",
+   "composer": "Chopin",
+   "work": "Mazurka in B-flat major, Op. 7 No. 1",
+   "movement": "",
+   "catalog": "Op. 7",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/007-1-KI-001.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op7n1_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "chopin_op7n1_p2",
+     "measures": [
+      24,
+      32
+     ],
+     "bars": "0-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=H1_2K8K2W3U",
+     "title": "Arthur Rubinstein - Chopin Mazurka, Op. 7, No. 1 in B-flat Major",
+     "channel": null,
+     "duration_s": 161
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=2hNB-zSks0Y",
+     "title": "Chopin: Mazurka in B flat major Op. 7 No. 1 - Jan Ekier, 1987",
+     "channel": null,
+     "duration_s": 156
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=akfoyKqyFVA",
+     "title": "Krzysztof Książek – Mazurka in B flat major Op. 7 No. 1 (second stage)",
+     "channel": null,
+     "duration_s": 138
+    }
+   ]
+  },
+  {
+   "id": "chopin_op28n4",
+   "set": "dev",
+   "composer": "Chopin",
+   "work": "Prelude in E minor, Op. 28 No. 4",
+   "movement": "",
+   "catalog": "Op. 28",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/028-1-BH-004.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op28n4_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "chopin_op28n4_p2",
+     "measures": [
+      13,
+      20
+     ],
+     "bars": "13-20"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=90wBhBZjAUQ",
+     "title": "Eric Lu – Prelude in E minor Op. 28 No. 4 (third stage)",
+     "channel": "Chopin Institute",
+     "duration_s": 134
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=bNbBlTEeXek",
+     "title": "Ashkenazy: Frédéric Chopin - Prelude, Op. 28 No. 4",
+     "channel": "Allegro Films",
+     "duration_s": 128
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Xn84g05ptkk",
+     "title": "Chopin - Prelude in E minor Op.28 No.4",
+     "channel": "Kassia",
+     "duration_s": 147
+    }
+   ]
+  },
+  {
+   "id": "chopin_op40n1",
+   "set": "dev",
+   "composer": "Chopin",
+   "work": "Polonaise in A major, Op. 40 No. 1",
+   "movement": "",
+   "catalog": "Op. 40",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/040-1-TR-001.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op40n1_p1",
+     "measures": [
+      0,
+      3
+     ],
+     "bars": "1-4"
+    },
+    {
+     "id": "chopin_op40n1_p2",
+     "measures": [
+      24,
+      27
+     ],
+     "bars": "25-28"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=hbnunexhlXM",
+     "title": "F. Chopin : Polonaise op. 40 no. 1 in A major \"Military\" (Pollini)",
+     "channel": "Romantic and Modern Music Channel",
+     "duration_s": 329
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xsl8QSLgB0Y",
+     "title": "Chopin “Military” Polonaise Op.40 No.1 - P. Barton, FEURICH piano",
+     "channel": "Paul Barton",
+     "duration_s": 359
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=F_e9WGmZf7k",
+     "title": "Chopin Military Polonaise Opus 40 No. 1 in A Major by Tzvi Erez HQ",
+     "channel": "TzviErez",
+     "duration_s": 331
+    }
+   ]
+  },
+  {
+   "id": "schumann_op15n1",
+   "set": "dev",
+   "composer": "Schumann",
+   "work": "Kinderszenen, Op. 15",
+   "movement": "1. Von fremden Ländern und Menschen",
+   "catalog": "Op. 15",
+   "score": {
+    "repo": "DCMLab/schumann_kinderszenen",
+    "commit": "ee929c1556bc937fe1ea7303cac4476e37caa4d1",
+    "path": "MS3/n01.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "schumann_op15n1_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "schumann_op15n1_p2",
+     "measures": [
+      8,
+      13
+     ],
+     "bars": "9-14"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=M1_Yjqj9xSY",
+     "title": "Schumann: Von fremden Ländern und Menschen / Argerich",
+     "channel": "Berliner Philharmoniker",
+     "duration_s": 121
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=InA4womSarQ",
+     "title": "Schumann: Kinderszenen Op.15 No.1 in G Major (Horowitz)",
+     "channel": "Ashish Xiangyi Kumar",
+     "duration_s": 88
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=0zA6bJsDfvM",
+     "title": "Schumann - 'Of Foreign Lands and People' - Paul Barton, piano",
+     "channel": "Paul Barton",
+     "duration_s": 173
+    }
+   ]
+  },
+  {
+   "id": "grieg_op12n1",
+   "set": "dev",
+   "composer": "Grieg",
+   "work": "Lyric Pieces, Op. 12",
+   "movement": "1. Arietta",
+   "catalog": "Op. 12",
+   "score": {
+    "repo": "DCMLab/grieg_lyric_pieces",
+    "commit": "91a304563521f3f273b8c0aadec1ce2ede2d1384",
+    "path": "MS3/op12n01.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "grieg_op12n1_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "grieg_op12n1_p2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=5TbQftYOKms",
+     "title": "Grieg Lyric Pieces Book I, Op.12 - 1. Arietta",
+     "channel": "newFranzFerencLiszt",
+     "duration_s": 93
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cqjVIyiXw40",
+     "title": "Grieg \"Arietta\" from Lyric Pieces Op 12 Paul Barton, FEURICH piano",
+     "channel": "Paul Barton",
+     "duration_s": 107
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=EFnQ0528OdI",
+     "title": "E. Grieg - Arietta Op. 12 no. 1 - Greg Niemczuk, Fazioli Piano",
+     "channel": "Grzegorz (Greg) Niemczuk",
+     "duration_s": 90
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky_op37a_n6",
+   "set": "dev",
+   "composer": "Tchaikovsky",
+   "work": "The Seasons, Op. 37a",
+   "movement": "6. June: Barcarolle",
+   "catalog": "Op. 37a",
+   "score": {
+    "repo": "DCMLab/tchaikovsky_seasons",
+    "commit": "5af15033c5f9c282f38fcf71234b86349e61e8c3",
+    "path": "MS3/op37a06.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "tchaikovsky_op37a_n6_p1",
+     "measures": [
+      2,
+      9
+     ],
+     "bars": "3-10"
+    },
+    {
+     "id": "tchaikovsky_op37a_n6_p2",
+     "measures": [
+      12,
+      19
+     ],
+     "bars": "13-20"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=BvAsyHsGimA",
+     "title": "Lugansky - Tchaikovsky, the Seasons - June",
+     "channel": "Enchanted Wanderer",
+     "duration_s": 304
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=6TrCDlvhrkg",
+     "title": "Mikhail Pletnev plays Tchaikovsky 'Les Saisons' - 6. Juin, Barcarolle",
+     "channel": "newFranzFerencLiszt",
+     "duration_s": 320
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=DChGksyPku8",
+     "title": "\"June - Barcarolle\" from Tchaikovsky's \"The Seasons\" (Olga Scheps live)",
+     "channel": "Olga Scheps",
+     "duration_s": 284
+    }
+   ]
+  },
+  {
+   "id": "debussy_l75_n3",
+   "set": "dev",
+   "composer": "Debussy",
+   "work": "Suite bergamasque, L. 75",
+   "movement": "3. Clair de lune",
+   "catalog": "L. 75",
+   "score": {
+    "repo": "DCMLab/debussy_suite_bergamasque",
+    "commit": "322ece590e536924308a551a69d9c1520248d3d5",
+    "path": "MS3/l075-03_suite_clair.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l75_n3_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l75_n3_p2",
+     "measures": [
+      26,
+      29
+     ],
+     "bars": "27-30"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=U3u4pQ4WKOk",
+     "title": "Seong-Jin Cho – Debussy: Suite bergamasque, L.75: III. Clair de lune",
+     "channel": "Deutsche Grammophon - DG",
+     "duration_s": 334
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-Bxpm0EmOMU",
+     "title": "Debussy: Clair de lune | Menahem Pressler, piano",
+     "channel": null,
+     "duration_s": 327
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=c977QdbTImU",
+     "title": "Pascal Rogé — “Clair de Lune”, Claude Debussy",
+     "channel": null,
+     "duration_s": 312
+    }
+   ]
+  },
+  {
+   "id": "joplin_maple_leaf",
+   "set": "dev",
+   "composer": "Joplin",
+   "work": "Maple Leaf Rag",
+   "movement": "",
+   "catalog": "Maple Leaf Rag",
+   "score": {
+    "repo": "craigsapp/joplin",
+    "commit": "ad0840eb97e89fac7e89a94325a3d7526b0dc200",
+    "path": "kern/mapleleaf.krn",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "joplin_maple_leaf_p1",
+     "measures": [
+      1,
+      8
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "joplin_maple_leaf_p2",
+     "measures": [
+      18,
+      25
+     ],
+     "bars": "18-25"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=KYnR1zl7kFg",
+     "title": "Scott Joplin “Maple Leaf Rag” Paul Barton, FEURICH HP piano",
+     "channel": "Paul Barton",
+     "duration_s": 206
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=6aQojd4bxn4",
+     "title": "Maple Leaf Rag (Scott Joplin) - Marnie Laird, Piano",
+     "channel": "Brooklyn Classical",
+     "duration_s": 177
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=bCxLAr_bwpA",
+     "title": "Scott Joplin: Maple Leaf Rag",
+     "channel": "Dario Ronchi",
+     "duration_s": 207
+    }
+   ]
+  },
+  {
+   "id": "scarlatti_k27",
+   "set": "heldout",
+   "composer": "Scarlatti",
+   "work": "Keyboard Sonata in B minor, K. 27",
+   "movement": "",
+   "catalog": "K. 27",
+   "score": {
+    "repo": "DCMLab/scarlatti_sonatas",
+    "commit": "7750a6086db69c48e5e65f71565d24bd0f68513a",
+    "path": "MS3/K027.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "scarlatti_k27_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "0-7"
+    },
+    {
+     "id": "scarlatti_k27_p2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "X1-38"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=MTEp8ylIqVI",
+     "title": "Domenico Scarlatti - Sonata in B minor K27 (Murray Perahia)",
+     "channel": "stigekalder",
+     "duration_s": 232
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=LLlmicNHgF4",
+     "title": "D. Scarlatti: Sonata in B minor K. 27 L. 449 - Shoko Kawasaki",
+     "channel": "Shoko Kawasaki",
+     "duration_s": 231
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=AEeE_AB44wg",
+     "title": "Lucas Debargue - Scarlatti: Sonata in B Minor, K. 27",
+     "channel": "Lucas Debargue",
+     "duration_s": 187
+    }
+   ]
+  },
+  {
+   "id": "scarlatti_k87",
+   "set": "heldout",
+   "composer": "Scarlatti",
+   "work": "Keyboard Sonata in B minor, K. 87",
+   "movement": "",
+   "catalog": "K. 87",
+   "score": {
+    "repo": "DCMLab/scarlatti_sonatas",
+    "commit": "7750a6086db69c48e5e65f71565d24bd0f68513a",
+    "path": "MS3/K087.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "scarlatti_k87_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "scarlatti_k87_p2",
+     "measures": [
+      34,
+      41
+     ],
+     "bars": "35-42"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=Prdb4PDDlFs",
+     "title": "Scarlatti - Piano Sonata in B minor K. 87 - Yuja Wang",
+     "channel": "MusicLover",
+     "duration_s": 192
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5g_TRcRKtMw",
+     "title": "Scarlatti Sonata in B minor K.87 - P. Barton, piano",
+     "channel": "Paul Barton",
+     "duration_s": 433
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=w3IggL6W1Xw",
+     "title": "Domenico  Scarlatti - Sonata in B minor K87 (Christian Zacharias)",
+     "channel": "stigekalder",
+     "duration_s": 413
+    }
+   ]
+  },
+  {
+   "id": "bach_bwv808_gavotte1",
+   "set": "heldout",
+   "composer": "Bach",
+   "work": "English Suite No. 3 in G minor, BWV 808",
+   "movement": "5. Gavotte I",
+   "catalog": "BWV 808",
+   "score": {
+    "repo": "DCMLab/bach_en_fr_suites",
+    "commit": "9cd6d362ed8246ed8edfc425944862ed88ddf1a5",
+    "path": "MS3/BWV808_05_Gavotte_I.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bach_bwv808_gavotte1_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "0-7"
+    },
+    {
+     "id": "bach_bwv808_gavotte1_p2",
+     "measures": [
+      10,
+      17
+     ],
+     "bars": "X2-15"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=XhYGOR4iiSo",
+     "title": "Bach: Suite No. 3, “English”, Gavotte / Martha Argerich",
+     "channel": "Mannheimer Philharmoniker",
+     "duration_s": 237
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=GGlag3GHsaY",
+     "title": "J.S. Bach - English Suite no. 3 in G Minor - Gavotte I-II BWV 808",
+     "channel": "maciex47",
+     "duration_s": 232
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=7Mdzs-80xdk",
+     "title": "English Suite No. 3 in G minor, BWV 808: 5-6. Gavotte I & II",
+     "channel": "Ruoshi Sun",
+     "duration_s": 250
+    }
+   ]
+  },
+  {
+   "id": "bach_bwv817_allemande",
+   "set": "heldout",
+   "composer": "Bach",
+   "work": "French Suite No. 6 in E major, BWV 817",
+   "movement": "1. Allemande",
+   "catalog": "BWV 817",
+   "score": {
+    "repo": "DCMLab/bach_en_fr_suites",
+    "commit": "9cd6d362ed8246ed8edfc425944862ed88ddf1a5",
+    "path": "MS3/BWV817_01_Allemande.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bach_bwv817_allemande_p1",
+     "measures": [
+      0,
+      4
+     ],
+     "bars": "0-4"
+    },
+    {
+     "id": "bach_bwv817_allemande_p2",
+     "measures": [
+      13,
+      17
+     ],
+     "bars": "X1-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=sAmQYw6RrrQ",
+     "title": "Bach French Suite No.6 \"Allemande\" P. Barton, FEURICH 218 piano",
+     "channel": "Paul Barton",
+     "duration_s": 181
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=f_uB6ahSpRQ",
+     "title": "J S Bach French Suite 6 in E major BWV 817 Allemande Ingrid Haebler",
+     "channel": "mabbigeasy",
+     "duration_s": 195
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=0t6In2u0Oeo",
+     "title": "J. S. Bach - French Suite No. 6 in E Major BWV 817-1. Allemande",
+     "channel": "Inner Art of Music",
+     "duration_s": 182
+    }
+   ]
+  },
+  {
+   "id": "mozart_k330_1",
+   "set": "heldout",
+   "composer": "Mozart",
+   "work": "Piano Sonata No. 10 in C major, K. 330",
+   "movement": "1. Allegro moderato",
+   "catalog": "K. 330",
+   "score": {
+    "repo": "craigsapp/mozart-piano-sonatas",
+    "commit": "0f1f49d914494f8461709b2a2642153bb240c6da",
+    "path": "kern/sonata10-1.krn",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "mozart_k330_1_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "mozart_k330_1_p2",
+     "measures": [
+      18,
+      25
+     ],
+     "bars": "19-26"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=YJdSiEqJpTs",
+     "title": "Mozart- Piano Sonata in C major, K. 330- 1st mov. Allegro moderato",
+     "channel": "ClassicalMusic",
+     "duration_s": 374
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BrnTdzb6XHw",
+     "title": "Mozart - Famous Piano Sonata in C major, K.330",
+     "channel": "Traum Piano",
+     "duration_s": 281
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kFC5RO2USgI",
+     "title": "모차르트 소나타10번 1악장 Mozart Piano Sonata k.330 (1st Movement)",
+     "channel": "Sanfty 잔프티",
+     "duration_s": 386
+    }
+   ]
+  },
+  {
+   "id": "mozart_k570_1",
+   "set": "heldout",
+   "composer": "Mozart",
+   "work": "Piano Sonata No. 17 in B-flat major, K. 570",
+   "movement": "1. Allegro",
+   "catalog": "K. 570",
+   "score": {
+    "repo": "craigsapp/mozart-piano-sonatas",
+    "commit": "0f1f49d914494f8461709b2a2642153bb240c6da",
+    "path": "kern/sonata16-1.krn",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "mozart_k570_1_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "mozart_k570_1_p2",
+     "measures": [
+      22,
+      29
+     ],
+     "bars": "23-30"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=BwOj3a8FBE4",
+     "title": "Mozart- Piano Sonata in B flat major, K. 570- 1st mov. Allegro",
+     "channel": "ClassicalMusic",
+     "duration_s": 344
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cU-woTDlTUk",
+     "title": "Leon McCawley - Mozart Piano Sonata K570 (No. 17 in B flat major) - 1. Allegro",
+     "channel": "Jemimsa",
+     "duration_s": 392
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=i0yZgYg9M-M",
+     "title": "W.A. Mozart Piano Sonata in B-flat Major, K. 570 - 1st mov",
+     "channel": "원현정 HyunJungWon",
+     "duration_s": 325
+    }
+   ]
+  },
+  {
+   "id": "chopin_op64n2",
+   "set": "heldout",
+   "composer": "Chopin",
+   "work": "Waltz in C-sharp minor, Op. 64 No. 2",
+   "movement": "",
+   "catalog": "Op. 64",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/064-1a-BH-002.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op64n2_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "chopin_op64n2_p2",
+     "measures": [
+      33,
+      40
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=hOcryGEw1NY",
+     "title": "Chopin - Waltz Op. 64 No. 2 (Rubinstein)",
+     "channel": "ClassicalScores",
+     "duration_s": 225
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nvIzusRcdzw",
+     "title": "Chopin \"Waltz Op.64 No.2\" P. Barton FEURICH 133 piano",
+     "channel": "Paul Barton",
+     "duration_s": 280
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=SkdRNBfBqjo",
+     "title": "Chopin – Waltz Op. 64 No. 2",
+     "channel": "Kassia",
+     "duration_s": 242
+    }
+   ]
+  },
+  {
+   "id": "chopin_op28n15",
+   "set": "heldout",
+   "composer": "Chopin",
+   "work": "Prelude in D-flat major, Op. 28 No. 15",
+   "movement": "",
+   "catalog": "Op. 28",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/028-1-BH-015.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op28n15_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "chopin_op28n15_p2",
+     "measures": [
+      27,
+      34
+     ],
+     "bars": "28-35"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=pVLOcy253KI",
+     "title": "Chopin - \"Raindrop\" Prelude Op. 28 No. 15",
+     "channel": "Kassia",
+     "duration_s": 385
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=2SVAL5JfYRg",
+     "title": "Chopin “Raindrop Prelude” Op.28 No.15 with SCORE - P. Barton FEURICH piano",
+     "channel": "Paul Barton",
+     "duration_s": 441
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=tmXjrkdQatw",
+     "title": "Yundi - Chopin Prelude no.15 ‘Raindrop’, op.28",
+     "channel": "YundiMusic",
+     "duration_s": 289
+    }
+   ]
+  },
+  {
+   "id": "chopin_op55n1",
+   "set": "heldout",
+   "composer": "Chopin",
+   "work": "Nocturne in F minor, Op. 55 No. 1",
+   "movement": "",
+   "catalog": "Op. 55",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/055-1-BH-001.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op55n1_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "chopin_op55n1_p2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "16-23"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=olFHFbijAjM",
+     "title": "Chopin - Nocturne Op. 55 No. 1",
+     "channel": "Kassia",
+     "duration_s": 346
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NONg06Pf0v8",
+     "title": "Arthur Rubinstein - Chopin Nocturne Op. 55, No. 1 in F Minor",
+     "channel": "ArRubMusic",
+     "duration_s": 342
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HpZG9KnfMzw",
+     "title": "Alexander Ullman – Nocturne in F minor Op. 55 No. 1 (second stage)",
+     "channel": "Chopin Institute",
+     "duration_s": 302
+    }
+   ]
+  },
+  {
+   "id": "chopin_op34n2",
+   "set": "heldout",
+   "composer": "Chopin",
+   "work": "Waltz in A minor, Op. 34 No. 2",
+   "movement": "",
+   "catalog": "Op. 34",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/034_2-1-BH-002.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op34n2_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "chopin_op34n2_p2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=dAkzS1o00es",
+     "title": "Andrzej Wierciński – Waltz in A minor Op. 34 No. 2 (second stage)",
+     "channel": "Chopin Institute",
+     "duration_s": 323
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=PGdpRmL2XUc",
+     "title": "Arthur Rubinstein - Chopin \"Valse brillante\", Op. 34, No. 2 in A Minor",
+     "channel": "ArRubMusic",
+     "duration_s": 317
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=b05Krh4E_Kw",
+     "title": "Chopin Valse Brillante Op.34 No.2 - P. Barton, FEURICH piano",
+     "channel": "Paul Barton",
+     "duration_s": 382
+    }
+   ]
+  },
+  {
+   "id": "schumann_op15n7",
+   "set": "heldout",
+   "composer": "Schumann",
+   "work": "Kinderszenen, Op. 15",
+   "movement": "7. Träumerei",
+   "catalog": "Op. 15",
+   "score": {
+    "repo": "DCMLab/schumann_kinderszenen",
+    "commit": "ee929c1556bc937fe1ea7303cac4476e37caa4d1",
+    "path": "MS3/n07.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "schumann_op15n7_p1",
+     "measures": [
+      1,
+      4
+     ],
+     "bars": "1-4"
+    },
+    {
+     "id": "schumann_op15n7_p2",
+     "measures": [
+      9,
+      12
+     ],
+     "bars": "9-12"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=_RmuTuVWXy4",
+     "title": "Schumann: Kinderszenen Op.15 No.7, Träumerei (Horowitz)",
+     "channel": "Ashish Xiangyi Kumar",
+     "duration_s": 149
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=zaY3kxkUjcw",
+     "title": "Schumann - Träumerei (Kinderszenen)",
+     "channel": "Kassia",
+     "duration_s": 190
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=9zVQk0YviAA",
+     "title": "Lang Lang -- Träumerei (Kinderszenen, Op. 15 No. 7), Schumann",
+     "channel": "medici.tv",
+     "duration_s": 171
+    }
+   ]
+  },
+  {
+   "id": "grieg_op43n1",
+   "set": "heldout",
+   "composer": "Grieg",
+   "work": "Lyric Pieces, Op. 43",
+   "movement": "1. Butterfly",
+   "catalog": "Op. 43",
+   "score": {
+    "repo": "DCMLab/grieg_lyric_pieces",
+    "commit": "91a304563521f3f273b8c0aadec1ce2ede2d1384",
+    "path": "MS3/op43n01.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "grieg_op43n1_p1",
+     "measures": [
+      0,
+      3
+     ],
+     "bars": "1-4"
+    },
+    {
+     "id": "grieg_op43n1_p2",
+     "measures": [
+      6,
+      9
+     ],
+     "bars": "7-10"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=isGdxK0ST-w",
+     "title": "GRIEG: Lyric Pieces Op 43 No 1: Butterfly - Ivana Gavrić, piano",
+     "channel": "Ivana Gavrić",
+     "duration_s": 121
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=YPflFE_d50M",
+     "title": "Grieg Lyric Pieces Book III, Op.43 - 1. Butterfly",
+     "channel": "newFranzFerencLiszt",
+     "duration_s": 98
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=bKYfsvoSgqY",
+     "title": "Grieg: Butterfly, Op. 43 No. 1 - Alessandro Stella, piano",
+     "channel": "ayreclassics",
+     "duration_s": 120
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky_op37a_n10",
+   "set": "heldout",
+   "composer": "Tchaikovsky",
+   "work": "The Seasons, Op. 37a",
+   "movement": "10. October: Autumn Song",
+   "catalog": "Op. 37a",
+   "score": {
+    "repo": "DCMLab/tchaikovsky_seasons",
+    "commit": "5af15033c5f9c282f38fcf71234b86349e61e8c3",
+    "path": "MS3/op37a10.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "tchaikovsky_op37a_n10_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "tchaikovsky_op37a_n10_p2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=FnQgBOvgg6I",
+     "title": "Bruce Liu - Tchaikovsky: The Seasons, Op. 37a: X. October. Autumn Song (Official Music Video)",
+     "channel": "Deutsche Grammophon - DG",
+     "duration_s": 354
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=P_faR8r8k4g",
+     "title": "\"October - Autumn Song\" from Tchaikovsky's \"The Seasons\" (Olga Scheps live)",
+     "channel": null,
+     "duration_s": 299
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=N8pcv5HmL24",
+     "title": "Tchaikovsky: The Seasons: October. Autumn Song (Alexander Malofeev)",
+     "channel": null,
+     "duration_s": 286
+    }
+   ]
+  },
+  {
+   "id": "debussy_l75_n4",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Suite bergamasque, L. 75",
+   "movement": "4. Passepied",
+   "catalog": "L. 75",
+   "score": {
+    "repo": "DCMLab/debussy_suite_bergamasque",
+    "commit": "322ece590e536924308a551a69d9c1520248d3d5",
+    "path": "MS3/l075-04_suite_passepied.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l75_n4_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l75_n4_p2",
+     "measures": [
+      12,
+      19
+     ],
+     "bars": "13-20"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=uauBDkX20tY",
+     "title": "Debussy - Passepied - Suite Bergamasque - pianomaedaful",
+     "channel": "pianomaedaful",
+     "duration_s": 246
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xF22zMJD2Zw",
+     "title": "Giuseppe Albanese plays Debussy - Suite bergamasque: Passepied",
+     "channel": "Giuseppe Albanese",
+     "duration_s": 186
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hDWbVP-5DSA",
+     "title": "Claude Debussy - Suite Bergamasque - Passepied",
+     "channel": "Luciano Piano",
+     "duration_s": 221
+    }
+   ]
+  },
+  {
+   "id": "joplin_entertainer",
+   "set": "heldout",
+   "composer": "Joplin",
+   "work": "The Entertainer",
+   "movement": "",
+   "catalog": "The Entertainer",
+   "score": {
+    "repo": "craigsapp/joplin",
+    "commit": "ad0840eb97e89fac7e89a94325a3d7526b0dc200",
+    "path": "kern/entertainer.krn",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "joplin_entertainer_p1",
+     "measures": [
+      4,
+      11
+     ],
+     "bars": "5-12"
+    },
+    {
+     "id": "joplin_entertainer_p2",
+     "measures": [
+      21,
+      28
+     ],
+     "bars": "22-29"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=e01ulR5KMWI",
+     "title": "Scott Joplin \"The Entertainer\" Paul Barton, FEURICH HP piano",
+     "channel": "Paul Barton",
+     "duration_s": 317
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Yz0SVCJT6eg",
+     "title": "Scott Joplin: The Entertainer",
+     "channel": "Dario Ronchi",
+     "duration_s": 283
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=TSoXBkF832I",
+     "title": "Scott Joplin - The Entertainer",
+     "channel": "Toms Mucenieks",
+     "duration_s": 244
+    }
+   ]
+  },
+  {
+   "id": "mozart_k283_1",
+   "set": "reserve",
+   "composer": "Mozart",
+   "work": "Piano Sonata No. 5 in G major, K. 283",
+   "movement": "1. Allegro",
+   "catalog": "K. 283",
+   "score": {
+    "repo": "craigsapp/mozart-piano-sonatas",
+    "commit": "0f1f49d914494f8461709b2a2642153bb240c6da",
+    "path": "kern/sonata05-1.krn",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "mozart_k283_1_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "mozart_k283_1_p2",
+     "measures": [
+      22,
+      29
+     ],
+     "bars": "22-29"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=ymdcSsWKttU",
+     "title": "Chenyin Li plays Mozart Sonata No 5 in G K283 (first movement)",
+     "channel": "Pianist Magazine",
+     "duration_s": 200
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=4leUe-G6H58",
+     "title": "Mozart: sonata k.283 Mov.1",
+     "channel": "Kimberly Chen Afanasova 陳介涵",
+     "duration_s": 205
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Sxo2rPlcKnQ",
+     "title": "Mozart: Piano Sonata No. 5 in G major, K. 283 Mov. 1",
+     "channel": "ぷにクラ Puni's Classical Piano",
+     "duration_s": 192
+    }
+   ]
+  },
+  {
+   "id": "chopin_op68n2",
+   "set": "reserve",
+   "composer": "Chopin",
+   "work": "Mazurka in A minor, Op. 68 No. 2",
+   "movement": "",
+   "catalog": "Op. 68",
+   "score": {
+    "repo": "pl-wnifc/humdrum-chopin-first-editions",
+    "commit": "95dfb105c1669c72d10b04088566154f12d3dc1c",
+    "path": "kern/068-1-MEIf-002.krn",
+    "license": "CC BY 4.0"
+   },
+   "phrases": [
+    {
+     "id": "chopin_op68n2_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "chopin_op68n2_p2",
+     "measures": [
+      30,
+      37
+     ],
+     "bars": "30-37"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=OuVt4cyc42Y",
+     "title": "Arthur Rubinstein - Chopin Mazurka, Op. 68, No. 2 in A Minor",
+     "channel": "ArRubMusic",
+     "duration_s": 172
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8jA848iMTlc",
+     "title": "Chopin: Mazurka in A minor Op. 68 No. 2 - Jan Ekier, 1987",
+     "channel": "davidhertzberg",
+     "duration_s": 164
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=_AFZgwYOZCw",
+     "title": "Chenyin Li plays Chopin Mazurka in A minor op 68 no 2",
+     "channel": "Pianist Magazine",
+     "duration_s": 159
+    }
+   ]
+  },
+  {
+   "id": "schumann_op15n6",
+   "set": "reserve",
+   "composer": "Schumann",
+   "work": "Kinderszenen, Op. 15",
+   "movement": "6. Wichtige Begebenheit",
+   "catalog": "Op. 15",
+   "score": {
+    "repo": "DCMLab/schumann_kinderszenen",
+    "commit": "ee929c1556bc937fe1ea7303cac4476e37caa4d1",
+    "path": "MS3/n06.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "schumann_op15n6_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "schumann_op15n6_p2",
+     "measures": [
+      9,
+      17
+     ],
+     "bars": "X1-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=PnyTcXyQtBs",
+     "title": "Schumann - Kinderszenen Op.15, No. 6 - Wichtige Begebenheit (An Important Event) | Piano with Sheet",
+     "channel": "Stanislav Stanchev",
+     "duration_s": 57
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JFc7r1XyGyc",
+     "title": "Schumann: Kinderszenen Op. 15 - 6. Wichtige Begebenheit (HOROWITZ, Vladimir)",
+     "channel": "Classical Piano",
+     "duration_s": 52
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=O3xDPBbccJE",
+     "title": "Schumann - Kinderszenen Op.15, No. 6 Wichtige Begebenheit (An Important Event) Piano Classical Music",
+     "channel": "Close-up Piano Music",
+     "duration_s": 56
+    }
+   ]
+  },
+  {
+   "id": "schumann_op15n2",
+   "set": "reserve",
+   "composer": "Schumann",
+   "work": "Kinderszenen, Op. 15",
+   "movement": "2. Kuriose Geschichte",
+   "catalog": "Op. 15",
+   "score": {
+    "repo": "DCMLab/schumann_kinderszenen",
+    "commit": "ee929c1556bc937fe1ea7303cac4476e37caa4d1",
+    "path": "MS3/n02.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "schumann_op15n2_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "schumann_op15n2_p2",
+     "measures": [
+      17,
+      24
+     ],
+     "bars": "X1-23"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=wsuyKOrCMwM",
+     "title": "Schumann - Kinderszenen Op.15, No. 2 - Kuriose Geschichte (A Curious Story) | Piano with Sheet",
+     "channel": null,
+     "duration_s": 72
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Hu_rbyV6bfI",
+     "title": "Schumann: Kinderszenen, Op. 15, No. 2: Kuriose Geschichte",
+     "channel": null,
+     "duration_s": 72
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=A3ehkWdpO2w",
+     "title": "Schumann – Kinderszenen, Op. 15 No. 2 \"Kuriose Geschichte\"",
+     "channel": null,
+     "duration_s": 113
+    }
+   ]
+  },
+  {
+   "id": "grieg_op54n4",
+   "set": "reserve",
+   "composer": "Grieg",
+   "work": "Lyric Pieces, Op. 54",
+   "movement": "4. Notturno",
+   "catalog": "Op. 54",
+   "score": {
+    "repo": "DCMLab/grieg_lyric_pieces",
+    "commit": "91a304563521f3f273b8c0aadec1ce2ede2d1384",
+    "path": "MS3/op54n04.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "grieg_op54n4_p1",
+     "measures": [
+      0,
+      3
+     ],
+     "bars": "1-4"
+    },
+    {
+     "id": "grieg_op54n4_p2",
+     "measures": [
+      7,
+      10
+     ],
+     "bars": "8-11"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=_dDz-bvV2DM",
+     "title": "Grieg: Notturno, Op. 54 No. 4 - Alessandro Stella, piano",
+     "channel": "ayreclassics",
+     "duration_s": 266
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=mkoyF21A9YE",
+     "title": "Grieg Lyric Pieces Book V, Op.54 - 4. Notturno",
+     "channel": "newFranzFerencLiszt",
+     "duration_s": 184
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1DnArk2YB_s",
+     "title": "Grieg \"Notturno\" Op.54 No.4 - P. Barton, FEURICH piano",
+     "channel": "Paul Barton",
+     "duration_s": 287
+    }
+   ]
+  },
+  {
+   "id": "grieg_op65n6",
+   "set": "reserve",
+   "composer": "Grieg",
+   "work": "Lyric Pieces, Op. 65",
+   "movement": "6. Wedding Day at Troldhaugen",
+   "catalog": "Op. 65",
+   "score": {
+    "repo": "DCMLab/grieg_lyric_pieces",
+    "commit": "91a304563521f3f273b8c0aadec1ce2ede2d1384",
+    "path": "MS3/op65n06.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "grieg_op65n6_p1",
+     "measures": [
+      0,
+      5
+     ],
+     "bars": "1-6"
+    },
+    {
+     "id": "grieg_op65n6_p2",
+     "measures": [
+      20,
+      25
+     ],
+     "bars": "21-26"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=PDnDFvEl0Mc",
+     "title": "Lugansky - Grieg, Wedding Day at Troldhaugen, from Lyric Pieces",
+     "channel": "Enchanted Wanderer",
+     "duration_s": 365
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MnYyBfeK0oA",
+     "title": "Grieg \"Wedding Day at Troldhaugen\" P. Barton, FEURICH HP piano",
+     "channel": "Paul Barton",
+     "duration_s": 414
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gq83dUB37rI",
+     "title": "Grieg Lyric Pieces Book VIII, Op.65 - 6. Wedding-day",
+     "channel": "newFranzFerencLiszt",
+     "duration_s": 379
+    }
+   ]
+  },
+  {
+   "id": "grieg_op43n6",
+   "set": "reserve",
+   "composer": "Grieg",
+   "work": "Lyric Pieces, Op. 43",
+   "movement": "6. To Spring",
+   "catalog": "Op. 43",
+   "score": {
+    "repo": "DCMLab/grieg_lyric_pieces",
+    "commit": "91a304563521f3f273b8c0aadec1ce2ede2d1384",
+    "path": "MS3/op43n06.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "grieg_op43n6_p1",
+     "measures": [
+      2,
+      5
+     ],
+     "bars": "3-6"
+    },
+    {
+     "id": "grieg_op43n6_p2",
+     "measures": [
+      22,
+      25
+     ],
+     "bars": "23-26"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=ACc1x_GpAZk",
+     "title": "Grieg Lyric Pieces Book III, Op.43 - 6. To the spring",
+     "channel": "newFranzFerencLiszt",
+     "duration_s": 151
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Or0p5rSEIYQ",
+     "title": "Grieg To the Spring from Lyric Pieces Op. 43 No. 6 | Leon McCawley piano",
+     "channel": "Leon McCawley- Pianist",
+     "duration_s": 174
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=phUN-NRIug0",
+     "title": "Grieg - To the Spring Op. 43 No. 6 ( Til våren) - Grzegorz Niemczuk, Bechstein Concert Piano",
+     "channel": "Grzegorz (Greg) Niemczuk",
+     "duration_s": 222
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky_op37a_n4",
+   "set": "reserve",
+   "composer": "Tchaikovsky",
+   "work": "The Seasons, Op. 37a",
+   "movement": "4. April: Snowdrop",
+   "catalog": "Op. 37a",
+   "score": {
+    "repo": "DCMLab/tchaikovsky_seasons",
+    "commit": "5af15033c5f9c282f38fcf71234b86349e61e8c3",
+    "path": "MS3/op37a04.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "tchaikovsky_op37a_n4_p1",
+     "measures": [
+      0,
+      8
+     ],
+     "bars": "0-8"
+    },
+    {
+     "id": "tchaikovsky_op37a_n4_p2",
+     "measures": [
+      9,
+      16
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=DL_ER5M_1Ic",
+     "title": "Tchaikovsky - April: Snowdrop from The Seasons | Anna Vinnitskaya, piano",
+     "channel": "DW Classical Music",
+     "duration_s": 202
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=iJIv8haF0hI",
+     "title": "\"April - Snowdrop\" from Tchaikovsky's \"The Seasons\" (Olga Scheps live)",
+     "channel": "Olga Scheps",
+     "duration_s": 153
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=07KXmaHpzXo",
+     "title": "Tchaikovsky - The Seasons: April (\"Snowdrop\") - Vladimir Tropp",
+     "channel": "pianushko",
+     "duration_s": 185
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky_op37a_n1",
+   "set": "reserve",
+   "composer": "Tchaikovsky",
+   "work": "The Seasons, Op. 37a",
+   "movement": "1. January: At the Fireside",
+   "catalog": "Op. 37a",
+   "score": {
+    "repo": "DCMLab/tchaikovsky_seasons",
+    "commit": "5af15033c5f9c282f38fcf71234b86349e61e8c3",
+    "path": "MS3/op37a01.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "tchaikovsky_op37a_n1_p1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "tchaikovsky_op37a_n1_p2",
+     "measures": [
+      9,
+      16
+     ],
+     "bars": "10-17"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=P4lRfijGgm0",
+     "title": "\"January - At the Fireside\" from Tchaikovsky's \"The Seasons\" (Olga Scheps live)",
+     "channel": "Olga Scheps",
+     "duration_s": 292
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=IDUCeZW7Vqs",
+     "title": "Tchaikovsky: The Seasons: January. At the Fireside (Alexander Malofeev)",
+     "channel": "Mariinsky Theatre",
+     "duration_s": 298
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=7peiRbqTOtk",
+     "title": "Lev Oborin plays Tchaikovsky The Seasons: January \"By the Fireside\", op. 37bis.",
+     "channel": "iloveclassicalmusic",
+     "duration_s": 341
+    }
+   ]
+  },
+  {
+   "id": "debussy_l75_n1",
+   "set": "reserve",
+   "composer": "Debussy",
+   "work": "Suite bergamasque, L. 75",
+   "movement": "1. Prélude",
+   "catalog": "L. 75",
+   "score": {
+    "repo": "DCMLab/debussy_suite_bergamasque",
+    "commit": "322ece590e536924308a551a69d9c1520248d3d5",
+    "path": "MS3/l075-01_suite_prelude.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l75_n1_p1",
+     "measures": [
+      0,
+      5
+     ],
+     "bars": "1-6"
+    },
+    {
+     "id": "debussy_l75_n1_p2",
+     "measures": [
+      19,
+      26
+     ],
+     "bars": "20-27"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=4A6gsCcAzpc",
+     "title": "Maria João Pires | Claude Debussy: Suite bergamasque, L. 75 - I. Prélude",
+     "channel": "Menuhin Festival Gstaad",
+     "duration_s": 301
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=g9F4yAww9H0",
+     "title": "Debussy - Prélude from Suite Bergamasque (Crossley)",
+     "channel": "ClassicalScores",
+     "duration_s": 247
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=dykxTT8puHY",
+     "title": "Debussy - Prélude - Suite Bergamasque - pianomaedaful",
+     "channel": "pianomaedaful",
+     "duration_s": 286
+    }
+   ]
+  }
+ ]
+}

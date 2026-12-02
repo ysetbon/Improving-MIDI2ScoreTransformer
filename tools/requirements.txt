@@ -1,0 +1,14 @@
+# Data tools (phrase pipeline). Use a separate virtualenv from the model's:
+# the baseline pins its own music21 fork, and converter21 needs upstream music21.
+music21>=9.3
+converter21>=4.0          # Humdrum (.krn) -> music21 -> MusicXML
+mido>=1.3
+numpy>=1.26,<2.3          # partitura 1.9 still uses names removed in numpy 2.3
+partitura>=1.5
+parangonar>=3.0           # second-opinion note matcher
+verovio>=4.0              # score images for the review page
+yt-dlp                    # keep current: YouTube changes often
+imageio-ffmpeg            # bundled ffmpeg, used when none is on PATH
+transkun>=2.0             # audio -> MIDI; pulls in torch
+setuptools<81             # transkun imports pkg_resources
+audioop-lts; python_version >= "3.13"
