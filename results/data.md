@@ -57,3 +57,13 @@ ASAP pieces were used only as stand-ins to test the tools; none is in the test s
 **Also re-checked.** YouTube refused 2 of 6 stream lookups from the cloud address with its bot check, so the real build still has to run on a normal connection.
 
 **Kept:** yes.
+
+## 2026-12-02: first Windows run failed on install; fixed
+
+**What failed.** On the laptop (Windows, Python 3.12) `python build_data.py` stopped while installing: pip had to compile `ncls` from source (it has no Windows wheel for Python 3.12 or newer), and Windows refused to load Cython's compiler library ("An Application Control policy has blocked this file").
+
+**Fix.** `ncls` is listed by Transkun but used only in its training code. Transkun is now installed with `--no-deps` and its other dependencies are listed in `tools/requirements.txt`, so nothing needs compiling. `torchaudio` is now listed too, since CPU-only installs lacked it. `build_data.py` imports every compiled library once after installing, so a blocked library is reported before the build starts, with a pointer to a new README section.
+
+**Tested here (Linux, Python 3.13).** Clean install, no `ncls` installed; builder and review page work on two pieces; Transkun transcribed the synthesized Chopin op. 10/3 audio to 628 notes, the same count as with `ncls` installed. Not yet re-run on Windows.
+
+**Kept:** yes.

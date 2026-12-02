@@ -9,6 +9,21 @@ parangonar>=3.0           # second-opinion note matcher
 verovio>=4.0              # score images for the review page
 yt-dlp                    # keep current: YouTube changes often
 imageio-ffmpeg            # bundled ffmpeg, used when none is on PATH
-transkun>=2.0             # audio -> MIDI; pulls in torch
+# Transkun (audio -> MIDI) is installed with `pip install --no-deps transkun==2.0.1`,
+# because it lists ncls, which has no Windows wheel for Python 3.12+ and is only used
+# by its training code. These are its other dependencies:
+pretty-midi
+scipy
+mir-eval
+pydub
+seaborn
+matplotlib
+tensorboard
+tqdm
+torch-optimizer           # pulls in torch
+torchaudio
+sox
+soxr
+moduleconf
 setuptools<81             # transkun imports pkg_resources
 audioop-lts; python_version >= "3.13"

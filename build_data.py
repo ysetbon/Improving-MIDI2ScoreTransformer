@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 TORCH_INDEX = "https://download.pytorch.org/whl/cu128"     # the RTX 5050 needs CUDA 12.8 or newer
+TRANSKUN = "transkun==2.0.1"
 
 
 def say(text: str) -> None:
@@ -58,10 +59,27 @@ def setup(folder: Path) -> Path:
     else:
         print("No NVIDIA GPU found: transcription will run on the CPU (about half the length of the audio).",
               flush=True)
-    if run([py, "-m", "pip", "install", "--quiet", "-r", reqs]) != 0:
+    if run([py, "-m", "pip", "install", "--quiet", "--prefer-binary", "-r", reqs]) != 0:
         sys.exit("Installing tools/requirements.txt failed; see the pip messages above.")
+    # --no-deps skips ncls, which Transkun lists but only uses for training (see requirements.txt).
+    if run([py, "-m", "pip", "install", "--quiet", "--no-deps", TRANSKUN]) != 0:
+        sys.exit(f"Installing {TRANSKUN} failed; see the pip messages above.")
+    check_imports(py)
     stamp.write_text(digest)
     return py
+
+
+def check_imports(py: Path) -> None:
+    """Load every compiled library once, so a blocked or broken one shows up now, not mid-build."""
+    code = "import numpy, scipy, torch, torchaudio, music21, partitura, parangonar, verovio, mido, yt_dlp, transkun.transcribe"
+    proc = subprocess.run([str(py), "-c", code], cwd=ROOT, capture_output=True, text=True)
+    if proc.returncode == 0:
+        return
+    print(proc.stderr[-1500:])
+    if "Application Control" in proc.stderr or "blocked" in proc.stderr.lower():
+        sys.exit("\nWindows blocked one of the installed libraries (Smart App Control or an App Control policy).\n"
+                 "See the README section 'If Windows blocks a library' in tools/README.md.")
+    sys.exit("\nThe data tools installed but do not load; see the error above.")
 
 
 def main() -> None:
