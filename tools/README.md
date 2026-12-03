@@ -2,18 +2,31 @@
 
 Run everything from the repository root, in a virtualenv of its own (the model's environment pins a music21 fork that these tools cannot use).
 
+## The short way
+
+```
+python build_data.py
+```
+
+From the repository root, this one command creates the virtualenv, installs everything below (GPU PyTorch when an NVIDIA card is present), builds the phrases, writes the review page and opens it. Add `--pieces chopin_op9n2` to try a single piece first. The sections below are the same steps by hand.
+
 ## Setup
 
 ```
 python -m venv .venv-data
 .venv-data\Scripts\activate            (Windows; on Linux/macOS: source .venv-data/bin/activate)
 pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
-pip install -r tools/requirements.txt
+pip install --prefer-binary -r tools/requirements.txt
+pip install --no-deps transkun==2.0.1
 ```
 
 The first `pip` line gives Transkun the GPU. Skip it to transcribe on the CPU, which takes about half the length of the audio.
 
 You also need MuseScore 3 or 4 installed (the baseline needs it too): 23 of the 40 scores are MuseScore files. It is found automatically in the usual places; otherwise pass `--mscore PATH`.
+
+### If Windows blocks a library
+
+An error saying "An Application Control policy has blocked this file" comes from Windows, not from these tools: Smart App Control (Windows 11 home machines) or an App Control policy set by your organisation refused to load a downloaded library. `build_data.py` installs only ready-made packages to avoid compiling anything, which is what triggered the first block. If a block still happens, it is your decision how to handle it: Smart App Control can be switched off under Windows Security → App & browser control (Windows does not let you switch it back on without a reset), an organisation's policy needs its IT team, and the other route is to run the build on another machine or in WSL.
 
 If YouTube downloads fail with a message about a JavaScript runtime, install [Deno](https://deno.com) and update yt-dlp (`pip install -U yt-dlp`).
 
@@ -57,6 +70,7 @@ The page shows inputs and ground truth only, never model output, so checking hel
 | `align/phrase.py` | Writes a phrase folder; cross-checks every match with parangonar |
 | `align/midi.py` | Performance MIDI in and out |
 | `fixer/review.py`, `fixer/apply_checks.py` | The review page for the human check, and the script that records its decisions |
+| `fixer/audit.py` | Per-phrase numbers for the check: match rate, extra notes, tempo spread, weak bars |
 | `tests/` | Tooling tests, below |
 
 ## Tests

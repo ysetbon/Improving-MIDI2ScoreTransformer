@@ -7,6 +7,7 @@ to data/_cache/scores/.
 """
 from __future__ import annotations
 
+import copy
 import os
 import shutil
 import subprocess
@@ -168,10 +169,97 @@ def strip_annotations(path: Path) -> None:
         tree.write(path, encoding="UTF-8", xml_declaration=True)
 
 
+TREMOLO_TYPE = {1: "eighth", 2: "16th", 3: "32nd", 4: "64th"}
+
+
+def _split_note(note: ET.Element, first: bool, last: bool, dur: int, kind: str) -> ET.Element:
+    """One repetition of a note written as a single-note tremolo."""
+    n = copy.deepcopy(note)
+    n.find("duration").text = str(dur)
+    if n.find("type") is not None:
+        n.find("type").text = kind
+    for tag in ("dot", "beam"):
+        for el in n.findall(tag):
+            n.remove(el)
+    for tie in n.findall("tie"):
+        if (tie.get("type") == "stop" and not first) or (tie.get("type") == "start" and not last):
+            n.remove(tie)
+    for nt in n.findall("notations"):
+        for orn in nt.findall("ornaments"):
+            for tr in orn.findall("tremolo"):
+                orn.remove(tr)
+            if len(orn) == 0 or not first:
+                nt.remove(orn)
+        for el in list(nt):
+            kind_ = el.get("type")
+            keep = (el.tag == "tied" and ((kind_ == "stop" and first) or (kind_ == "start" and last))) or \
+                   (el.tag == "slur" and ((kind_ == "start" and first) or (kind_ == "stop" and last))) or \
+                   (el.tag not in ("tied", "slur") and first)
+            if not keep:
+                nt.remove(el)
+        if len(nt) == 0:
+            n.remove(nt)
+    return n
+
+
+def expand_tremolos(path: Path) -> int:
+    """Write out single-note tremolos (a long note or chord with slashes) as the repeated notes they stand for.
+
+    Older editions abbreviate repeated chords this way; a performance plays every repetition,
+    so the score is written out to match. Returns how many tremolos were expanded.
+    """
+    tree = ET.parse(path)
+    expanded = 0
+    for part in tree.getroot().findall("part"):
+        divisions = 1
+        for meas in part.findall("measure"):
+            for attrs in meas.iter("attributes"):
+                if attrs.find("divisions") is not None:
+                    divisions = int(attrs.find("divisions").text)
+            children = list(meas)
+            i = 0
+            while i < len(children):
+                el = children[i]
+                if el.tag != "note" or el.find("chord") is not None:
+                    i += 1
+                    continue
+                group = [el]
+                while i + len(group) < len(children) and children[i + len(group)].tag == "note" \
+                        and children[i + len(group)].find("chord") is not None:
+                    group.append(children[i + len(group)])
+                trem = [t for n in group for t in n.iter("tremolo") if t.get("type", "single") == "single"]
+                ok = trem and all(n.find("grace") is None and n.find("time-modification") is None
+                                  and n.find("duration") is not None for n in group)
+                if ok:
+                    slashes = int((trem[0].text or "1").strip() or 1)
+                    dur = int(group[0].find("duration").text)
+                    step = divisions / (2 ** slashes)            # one slash = eighth notes
+                    count = dur / step if step else 0
+                    if slashes in TREMOLO_TYPE and step == int(step) and count == int(count) and count >= 2:
+                        count, step = int(count), int(step)
+                        pos = list(meas).index(group[0])
+                        for n in group:
+                            meas.remove(n)
+                        new = [_split_note(n, k == 0, k == count - 1, step, TREMOLO_TYPE[slashes])
+                               for k in range(count) for n in group]
+                        for j, n in enumerate(new):
+                            meas.insert(pos + j, n)
+                        expanded += 1
+                i += len(group)
+    if expanded:
+        ET.indent(tree)
+        tree.write(path, encoding="UTF-8", xml_declaration=True)
+    return expanded
+
+
+SCORE_VERSION = "3"   # bump when the conversion changes, so cached scores are rebuilt
+
+
 def prepare(piece: dict, cache: Path, mscore: str | None = None, mirror: Path | None = None) -> Path:
     """Return the path of the piece's full-score MusicXML, building it if needed."""
     dest = cache / f"{piece['id']}.musicxml"
-    if dest.exists() and dest.stat().st_size > 0:
+    stamp = cache / f"{piece['id']}.version"
+    if dest.exists() and dest.stat().st_size > 0 and stamp.exists() and stamp.read_text().strip() == SCORE_VERSION:
         return dest
     src = download(piece, cache, mirror)
     tmp = dest.with_suffix(".tmp.musicxml")
@@ -186,5 +274,7 @@ def prepare(piece: dict, cache: Path, mscore: str | None = None, mirror: Path | 
     else:
         raise ValueError(f"unsupported score format: {src.suffix}")
     strip_annotations(tmp)
+    expand_tremolos(tmp)
     tmp.replace(dest)
+    stamp.write_text(SCORE_VERSION)
     return dest

@@ -23,6 +23,7 @@ import numpy as np
 HOP = 0.05            # seconds per performance frame
 MAX_CANDIDATES = 10
 BEND = 0.15           # extra DTW cost for a step that stretches or squeezes time
+STIFF_BEND = 0.5      # retry with this when the first time map squeezes a stretch of music to a point
 TEMPO_FACTORS = (0.6, 0.75, 0.93, 1.15, 1.43)
 
 
@@ -64,7 +65,7 @@ def _roll(onsets, durations, pitches, hop, n_frames, max_frames):
     return roll / np.maximum(norm, 1e-9)
 
 
-def _subsequence_dtw(cost):
+def _subsequence_dtw(cost, bend=BEND):
     """Accumulated cost for matching all rows against any stretch of columns.
 
     Steps that stretch or squeeze time (anything but the diagonal) pay BEND extra,
@@ -76,20 +77,20 @@ def _subsequence_dtw(cost):
     for i in range(1, n):
         prev = acc[i - 1]
         diag = np.concatenate(([np.inf], prev[:-1]))
-        enter = np.minimum(diag, prev + BEND) + cost[i]          # arrive from the row above
-        run = np.cumsum(cost[i] + BEND, dtype=np.float64)        # then slide along the row
+        enter = np.minimum(diag, prev + bend) + cost[i]          # arrive from the row above
+        run = np.cumsum(cost[i] + bend, dtype=np.float64)        # then slide along the row
         acc[i] = run + np.minimum.accumulate(enter - run)
     return acc
 
 
-def _backtrack(acc, cost, end):
+def _backtrack(acc, cost, end, bend=BEND):
     i, j = acc.shape[0] - 1, end
     path = [(i, j)]
     while i > 0:
-        options = [(acc[i - 1, j] + BEND, i - 1, j)]
+        options = [(acc[i - 1, j] + bend, i - 1, j)]
         if j > 0:
             options.append((acc[i - 1, j - 1], i - 1, j - 1))
-            options.append((acc[i, j - 1] + BEND, i, j - 1))
+            options.append((acc[i, j - 1] + bend, i, j - 1))
         _, i, j = min(options)
         path.append((i, j))
     return path[::-1]
@@ -313,6 +314,40 @@ def align_phrase(score_notes, perf_notes, pedal, q_core, spq_guess, q_piece0=0.0
     perf_roll = _roll([n.onset for n in perf_notes], [n.offset - n.onset for n in perf_notes],
                       [n.pitch for n in perf_notes], HOP, m, int(2.0 / HOP))
 
+    def choose(cands):
+        # Identical music can come back (a repeat, a reprise): take the earliest placement whose
+        # match rate is close to the best. The start-time bound rules out look-alike phrases
+        # that come earlier in the score.
+        top = max(c["rate"] for c in cands)
+        return min((c for c in cands if c["rate"] >= top - 0.05), key=lambda c: c["start"])
+
+    search = (score_notes, perf_notes, perf_roll, q_ctx0, q_ctx1, spq_guess, q_piece0, min_start_fraction)
+    candidates = _search(*search, bend=BEND)
+    if not candidates:
+        return Result(False, "phrase not found in the performance")
+    chosen = choose(candidates)
+    # Runs of identical chords can be squeezed onto one chord, which is cheaper for the DTW
+    # than following a free tempo. If that happened, search again with costlier bends.
+    # The retry wins only if it matches more notes.
+    if _collapsed(chosen, q_ctx0, q_ctx1):
+        stiff = _search(*search, bend=STIFF_BEND)
+        if stiff and choose(stiff)["rate"] > chosen["rate"]:
+            chosen = choose(stiff)
+            candidates += stiff
+    return _cut(score_notes, chosen, pedal, q_core, len(candidates))
+
+
+def _collapsed(cand, q0, q1, span=2.0):
+    """True if the time map gives some `span` quarters less than a fifth of the expected time."""
+    qs = np.arange(q0, max(q0, q1 - span) + 1e-9, 0.25)
+    if len(qs) == 0:
+        return False
+    gained = cand["base"](qs + span) - cand["base"](qs)
+    return bool(np.min(gained) < 0.2 * span * cand["spq"])
+
+
+def _search(score_notes, perf_notes, perf_roll, q_ctx0, q_ctx1, spq_guess, q_piece0, min_start_fraction, bend):
+    """Shortlist placements with subsequence DTW at a few tempi, then note-match each one."""
     scored = []
     for factor in TEMPO_FACTORS:
         spq = spq_guess * factor
@@ -326,11 +361,9 @@ def align_phrase(score_notes, perf_notes, pedal, q_core, spq_guess, q_piece0=0.0
         silent_s = ~score_roll.any(axis=1)
         silent_p = ~perf_roll.any(axis=1)
         cost[np.ix_(silent_s, silent_p)] = 0.3
-        acc = _subsequence_dtw(cost)
+        acc = _subsequence_dtw(cost, bend)
         for end in _candidates(acc):
             scored.append((acc[-1, end] / n_frames, end, acc, cost, hop_q))
-    if not scored:
-        return Result(False, "phrase too short or too long to locate")
     scored.sort(key=lambda s: s[0])
 
     # The context bars can differ between passes (a repeat sends the music elsewhere),
@@ -339,7 +372,7 @@ def align_phrase(score_notes, perf_notes, pedal, q_core, spq_guess, q_piece0=0.0
     for cost_n, end, acc, cost, hop_q in scored:
         if len(candidates) >= MAX_CANDIDATES:
             break
-        path = _backtrack(acc, cost, end)
+        path = _backtrack(acc, cost, end, bend)
         start_t = path[0][1] * HOP
         if any(abs(start_t - s) < 1.0 for s in seen):
             continue
@@ -352,14 +385,7 @@ def align_phrase(score_notes, perf_notes, pedal, q_core, spq_guess, q_piece0=0.0
         if cand:
             cand["spq"] = local_spq
             candidates.append(cand)
-    if not candidates:
-        return Result(False, "phrase not found in the performance")
-    # Identical music can come back (a repeat, a reprise): take the earliest placement whose
-    # match rate is close to the best. The start-time bound above already rules out
-    # look-alike phrases that come earlier in the score.
-    top = max(c["rate"] for c in candidates)
-    chosen = min((c for c in candidates if c["rate"] >= top - 0.05), key=lambda c: c["start"])
-    return _cut(score_notes, chosen, pedal, q_core, len(candidates))
+    return candidates
 
 
 def _cut(score_notes, cand, pedal, q_core, n_candidates):

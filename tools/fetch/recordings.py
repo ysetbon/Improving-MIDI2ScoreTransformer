@@ -40,7 +40,8 @@ def fetch_audio(url: str, cache: Path) -> tuple:
            "-o", str(cache / f"{vid}.src.%(ext)s"), "--print-json", "--no-simulate", url]
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=UTF8_ENV)
     if proc.returncode != 0:
-        raise RuntimeError(f"yt-dlp failed for {url}: {proc.stderr.strip()[-300:]}")
+        errors = [ln for ln in proc.stderr.replace("\r", " ").split("\n") if ln.startswith("ERROR")]
+        raise RuntimeError(f"yt-dlp: {(errors[-1] if errors else proc.stderr.strip()[-300:])[:300]}")
     meta = json.loads(proc.stdout.strip().splitlines()[-1])
     src = next(cache.glob(f"{vid}.src.*"))
     conv = subprocess.run([ffmpeg_exe(), "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "44100",

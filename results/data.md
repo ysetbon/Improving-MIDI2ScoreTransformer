@@ -47,3 +47,81 @@ ASAP pieces were used only as stand-ins to test the tools; none is in the test s
 - All phrases come from the first half of their pieces, half of them from the opening bars.
 
 **Kept:** yes, as the starting point for the baseline run.
+
+## 2026-12-02: one command for the laptop run
+
+**What and why.** `python build_data.py` at the repository root now does the whole laptop run: creates `.venv-data`, installs the data tools (GPU PyTorch when `nvidia-smi` is present), checks MuseScore is installed, builds the phrases, writes the review page and opens it. It replaces six commands that had to be pasted one by one.
+
+**Tested here (Linux, Python 3.13).** With stand-in performances for two pieces: 4 of 4 phrases built and the review page written. On the real path for one piece the download fails as before (YouTube's audio servers are outside this container's network allowlist), and the script reports it and finishes cleanly. Not tested on Windows.
+
+**Also re-checked.** YouTube refused 2 of 6 stream lookups from the cloud address with its bot check, so the real build still has to run on a normal connection.
+
+**Kept:** yes.
+
+## 2026-12-02: first Windows run failed on install; fixed
+
+**What failed.** On the laptop (Windows, Python 3.12) `python build_data.py` stopped while installing: pip had to compile `ncls` from source (it has no Windows wheel for Python 3.12 or newer), and Windows refused to load Cython's compiler library ("An Application Control policy has blocked this file").
+
+**Fix.** `ncls` is listed by Transkun but used only in its training code. Transkun is now installed with `--no-deps` and its other dependencies are listed in `tools/requirements.txt`, so nothing needs compiling. `torchaudio` is now listed too, since CPU-only installs lacked it. `build_data.py` imports every compiled library once after installing, so a blocked library is reported before the build starts, with a pointer to a new README section.
+
+**Tested here (Linux, Python 3.13).** Clean install, no `ncls` installed; builder and review page work on two pieces; Transkun transcribed the synthesized Chopin op. 10/3 audio to 628 notes, the same count as with `ncls` installed. Not yet re-run on Windows.
+
+**Kept:** yes.
+
+## 2026-12-03: first real build, and the phrase check of dev and reserve
+
+**Build (on the laptop).** `python build_data.py` built all 80 phrases from YouTube recordings, Transkun on the RTX 5050. Automatic verdict: dev 28 `ok` + 2 `needs_check`, held-out 29 + 1, reserve 17 + 3. Two recordings were refused by YouTube (HTTP 403); the next candidate was used.
+
+**Check of dev and reserve (Claude, from the files; not listened to).** The 50 dev and reserve phrase folders were sent as a zip and audited with `python -m tools.fixer.audit` and the review page. Held-out was not sent and not looked at (BRIEF: the held-out set is a judge, not a teacher); the user checks it.
+
+| Verdict | Phrases |
+| --- | --- |
+| Accept | 45: 28 dev, 17 reserve |
+| Reject | `tchaikovsky_op37a_n1_p2` (recording plays the last bar twice), `grieg_op43n6_p1` and `_p2` (placed at double speed in both candidate recordings) |
+| Rebuild | `chopin_op28n4_p1` and `_p2`, after the fix below |
+
+Decisions with a reason each: `results/checks_dev_reserve.json`. High extra-note counts in Scarlatti K. 1, K. 9 and Chopin op. 68/2 are trills and turns played out, which is real input the model must handle, so those were accepted.
+
+**Fix: tremolo shorthand in scores.** The Chopin first editions write repeated chords as one long chord with a slash through the stem (a single-note tremolo); the performer plays every repetition. In `chopin_op28n4_p1` this left 72 performance notes without a partner and pulled the whole time map off, so the cut started two bars late. Score conversion now writes these out as the repeated notes (`expand_tremolos` in `tools/fetch/scores.py`). It affects two pieces: Chopin op. 28/4 (dev, 20 tremolos) and op. 28/15 (held-out, 75). The fix was found on dev and is applied to every score the same way. Cached scores carry a version stamp, so the laptop rebuilds them on the next run.
+
+**Tests after the fix.** `--scores-only`: 80 of 80 ranges valid. `synthetic_check --seeds 2`: 158 of 160 (was 159); the new miss is `chopin_op28n15_p2`, seed 1, with 5 wrong and 3 missed pairs of 89, from the long runs of identical written-out chords. ASAP stand-in: unchanged, worst boundary 0.18 s. Not testable here: the real op. 28/4 phrases, because the laptop's full transcriptions are not in this container (re-aligning the old cut excerpt was inconclusive, since that excerpt was itself cut with the bad alignment).
+
+**Not fixed.**
+- Grieg op. 43/6: the cause of the double-speed placement is not found. Both reserve phrases are rejected.
+- Chopin op. 28/4 is the hardest piece in the set (repeated chords, very free tempo). If its rebuilt phrases still fail the audit, reject them; dev still has 28.
+
+**Kept:** yes.
+
+## 2026-12-03 (later): Chopin op. 28/4 rebuilt from the laptop's transcriptions
+
+**What.** The three Transkun transcriptions of op. 28/4 were sent from the laptop, and both dev phrases were rebuilt here with the tremolo fix.
+
+**Two more bugs found and fixed.**
+- The first tremolo fix wrote the repeated chords as quarter notes instead of eighths (one slash = eighth notes; the formula doubled it). Fixed; the converted score now matches the Humdrum source note for note except 2 bars that differ by one grace note. `SCORE_VERSION` is now 3, so the laptop rebuilds the score again.
+- With the score right, phrase 1 still skipped its first full bar in all three recordings: the DTW squeezed bar 2 (eight identical chords after a long pause on the upbeat) onto one chord, because that cost less than following the tempo. Now, when the chosen time map gives 2 quarters less than a fifth of the expected time, the search is repeated with a costlier bend (0.5 instead of 0.15), and the retry is kept only if it matches more notes. A first version kept the retry whenever it was close, which broke one synthetic case (`grieg_op43n6_p1`, seed 1); the "more notes" rule fixed it.
+
+**Results (recording 1, Eric Lu).** `chopin_op28n4_p1`: 204 of 211 notes matched, 3 extra, cut at 0.6–41.8 s (bar lines right). `chopin_op28n4_p2`: 221 of 225, 7 extra (the turn in bar 4). Both accepted; added to `results/checks_dev_reserve.json`. Dev now has 30 accepted phrases.
+
+**Tests.** `synthetic_check --seeds 4`: 319 of 320 (same as before any of today's changes; the one miss is the old `chopin_op40n1_p1`). ASAP stand-in: unchanged, worst boundary 0.18 s.
+
+**Note.** The held-out piece op. 28/15 was rebuilt on the laptop with the quarter-note bug, so it must be rebuilt again; the version stamp forces that.
+
+**Kept:** yes.
+
+## 2026-12-03 (later): held-out check from numbers only
+
+**How.** To keep the held-out set a fair judge, Claude did not see any held-out music. The user ran `python -m tools.fixer.audit data\heldout` on the laptop and pasted only its table of alignment numbers (match rate, extra notes, weak bars, tempo spread). No model output exists yet, so no held-out error was seen either.
+
+**Result.** All 30 held-out phrases were `ok`. Match rate 0.95 to 1.00, no bar under 75% matched, no backward time steps. 27 accepted from the numbers (`results/checks_heldout.json`). Three left for the user to look at and hear, only because they have more extra notes than the rest (most likely ornaments played out, as on dev): `mozart_k330_1_p1` (18 extra), `bach_bwv808_gavotte1_p2` (13), and `chopin_op34n2_p1` (11, last bar 80% matched, so the end of the cut may be early).
+
+## 2026-12-03 (end): test set finished
+
+The three doubtful held-out phrases (`mozart_k330_1_p1`, `bach_bwv808_gavotte1_p2`, `chopin_op34n2_p1`) were rejected by the user without listening; they were not needed. Claude did not open the review-page zip the user sent, since it held the held-out music.
+
+| Set | Accepted | Rejected |
+| --- | --- | --- |
+| Dev | 30 (15 pieces) | 0 |
+| Held-out | 27 (15 pieces) | 3 |
+| Reserve | 17 (10 pieces) | 3 |
+
+The plan's target of 25 dev and 25 held-out phrases is met. Next: the evaluation tool and the baseline run.
