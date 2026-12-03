@@ -91,3 +91,19 @@ Decisions with a reason each: `results/checks_dev_reserve.json`. High extra-note
 - Chopin op. 28/4 is the hardest piece in the set (repeated chords, very free tempo). If its rebuilt phrases still fail the audit, reject them; dev still has 28.
 
 **Kept:** yes.
+
+## 2026-12-03 (later): Chopin op. 28/4 rebuilt from the laptop's transcriptions
+
+**What.** The three Transkun transcriptions of op. 28/4 were sent from the laptop, and both dev phrases were rebuilt here with the tremolo fix.
+
+**Two more bugs found and fixed.**
+- The first tremolo fix wrote the repeated chords as quarter notes instead of eighths (one slash = eighth notes; the formula doubled it). Fixed; the converted score now matches the Humdrum source note for note except 2 bars that differ by one grace note. `SCORE_VERSION` is now 3, so the laptop rebuilds the score again.
+- With the score right, phrase 1 still skipped its first full bar in all three recordings: the DTW squeezed bar 2 (eight identical chords after a long pause on the upbeat) onto one chord, because that cost less than following the tempo. Now, when the chosen time map gives 2 quarters less than a fifth of the expected time, the search is repeated with a costlier bend (0.5 instead of 0.15), and the retry is kept only if it matches more notes. A first version kept the retry whenever it was close, which broke one synthetic case (`grieg_op43n6_p1`, seed 1); the "more notes" rule fixed it.
+
+**Results (recording 1, Eric Lu).** `chopin_op28n4_p1`: 204 of 211 notes matched, 3 extra, cut at 0.6–41.8 s (bar lines right). `chopin_op28n4_p2`: 221 of 225, 7 extra (the turn in bar 4). Both accepted; added to `results/checks_dev_reserve.json`. Dev now has 30 accepted phrases.
+
+**Tests.** `synthetic_check --seeds 4`: 319 of 320 (same as before any of today's changes; the one miss is the old `chopin_op40n1_p1`). ASAP stand-in: unchanged, worst boundary 0.18 s.
+
+**Note.** The held-out piece op. 28/15 was rebuilt on the laptop with the quarter-note bug, so it must be rebuilt again; the version stamp forces that.
+
+**Kept:** yes.

@@ -233,7 +233,7 @@ def expand_tremolos(path: Path) -> int:
                 if ok:
                     slashes = int((trem[0].text or "1").strip() or 1)
                     dur = int(group[0].find("duration").text)
-                    step = divisions * 2 / (2 ** slashes)        # one slash = eighth notes
+                    step = divisions / (2 ** slashes)            # one slash = eighth notes
                     count = dur / step if step else 0
                     if slashes in TREMOLO_TYPE and step == int(step) and count == int(count) and count >= 2:
                         count, step = int(count), int(step)
@@ -252,7 +252,7 @@ def expand_tremolos(path: Path) -> int:
     return expanded
 
 
-SCORE_VERSION = "2"   # bump when the conversion changes, so cached scores are rebuilt
+SCORE_VERSION = "3"   # bump when the conversion changes, so cached scores are rebuilt
 
 
 def prepare(piece: dict, cache: Path, mscore: str | None = None, mirror: Path | None = None) -> Path:

@@ -70,6 +70,7 @@ The page shows inputs and ground truth only, never model output, so checking hel
 | `align/phrase.py` | Writes a phrase folder; cross-checks every match with parangonar |
 | `align/midi.py` | Performance MIDI in and out |
 | `fixer/review.py`, `fixer/apply_checks.py` | The review page for the human check, and the script that records its decisions |
+| `fixer/audit.py` | Per-phrase numbers for the check: match rate, extra notes, tempo spread, weak bars |
 | `tests/` | Tooling tests, below |
 
 ## Tests
