@@ -1,0 +1,194 @@
+{
+ "bach_bwv812_sarabande_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "bach_bwv812_sarabande_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "bach_bwv816_gavotte_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "bach_bwv816_gavotte_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "chopin_op40n1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "chopin_op40n1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "chopin_op7n1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: Bar 5 is rushed and 3 of its notes are unmatched; the rest is clean."
+ },
+ "chopin_op7n1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "chopin_op9n2_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "chopin_op9n2_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "debussy_l75_n3_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "debussy_l75_n3_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "grieg_op12n1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "grieg_op12n1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "joplin_maple_leaf_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "joplin_maple_leaf_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "mozart_k333_1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "mozart_k333_1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "mozart_k545_1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "mozart_k545_1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "scarlatti_k1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: Extra notes are trills played out; alignment otherwise complete."
+ },
+ "scarlatti_k1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "scarlatti_k9_p1": {
+  "status": "accepted",
+  "note": "Claude audit: Extra notes are trills played out."
+ },
+ "scarlatti_k9_p2": {
+  "status": "accepted",
+  "note": "Claude audit: Trills played out. The one-note upbeat in bar 1 is missing from the cut performance (1 of 89 notes)."
+ },
+ "schumann_op15n1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "schumann_op15n1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "tchaikovsky_op37a_n6_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "tchaikovsky_op37a_n6_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "chopin_op68n2_p1": {
+  "status": "accepted",
+  "note": "Claude audit: Extra notes are the performer's ornaments (turns and trills), not alignment errors."
+ },
+ "chopin_op68n2_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "debussy_l75_n1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "debussy_l75_n1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "grieg_op43n6_p1": {
+  "status": "rejected",
+  "note": "Claude audit: Both candidate recordings placed at double speed (0.2 s per quarter for an Allegro 6/4); only 85% matched, unmatched notes cluster in bar 1."
+ },
+ "grieg_op43n6_p2": {
+  "status": "rejected",
+  "note": "Claude audit: Same double-speed placement as p1; bar 4 only 59% matched."
+ },
+ "grieg_op54n4_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "grieg_op54n4_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "grieg_op65n6_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "grieg_op65n6_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "mozart_k283_1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "mozart_k283_1_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "schumann_op15n2_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "schumann_op15n2_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "schumann_op15n6_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "schumann_op15n6_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "tchaikovsky_op37a_n1_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "tchaikovsky_op37a_n1_p2": {
+  "status": "rejected",
+  "note": "Claude audit: The recording plays the phrase's last bar twice; the score has it once. The cut takes the second playing, so the performance holds a bar the score does not."
+ },
+ "tchaikovsky_op37a_n4_p1": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ },
+ "tchaikovsky_op37a_n4_p2": {
+  "status": "accepted",
+  "note": "Claude audit: numbers and alignment picture clean."
+ }
+}

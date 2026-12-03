@@ -67,3 +67,27 @@ ASAP pieces were used only as stand-ins to test the tools; none is in the test s
 **Tested here (Linux, Python 3.13).** Clean install, no `ncls` installed; builder and review page work on two pieces; Transkun transcribed the synthesized Chopin op. 10/3 audio to 628 notes, the same count as with `ncls` installed. Not yet re-run on Windows.
 
 **Kept:** yes.
+
+## 2026-12-03: first real build, and the phrase check of dev and reserve
+
+**Build (on the laptop).** `python build_data.py` built all 80 phrases from YouTube recordings, Transkun on the RTX 5050. Automatic verdict: dev 28 `ok` + 2 `needs_check`, held-out 29 + 1, reserve 17 + 3. Two recordings were refused by YouTube (HTTP 403); the next candidate was used.
+
+**Check of dev and reserve (Claude, from the files; not listened to).** The 50 dev and reserve phrase folders were sent as a zip and audited with `python -m tools.fixer.audit` and the review page. Held-out was not sent and not looked at (BRIEF: the held-out set is a judge, not a teacher); the user checks it.
+
+| Verdict | Phrases |
+| --- | --- |
+| Accept | 45: 28 dev, 17 reserve |
+| Reject | `tchaikovsky_op37a_n1_p2` (recording plays the last bar twice), `grieg_op43n6_p1` and `_p2` (placed at double speed in both candidate recordings) |
+| Rebuild | `chopin_op28n4_p1` and `_p2`, after the fix below |
+
+Decisions with a reason each: `results/checks_dev_reserve.json`. High extra-note counts in Scarlatti K. 1, K. 9 and Chopin op. 68/2 are trills and turns played out, which is real input the model must handle, so those were accepted.
+
+**Fix: tremolo shorthand in scores.** The Chopin first editions write repeated chords as one long chord with a slash through the stem (a single-note tremolo); the performer plays every repetition. In `chopin_op28n4_p1` this left 72 performance notes without a partner and pulled the whole time map off, so the cut started two bars late. Score conversion now writes these out as the repeated notes (`expand_tremolos` in `tools/fetch/scores.py`). It affects two pieces: Chopin op. 28/4 (dev, 20 tremolos) and op. 28/15 (held-out, 75). The fix was found on dev and is applied to every score the same way. Cached scores carry a version stamp, so the laptop rebuilds them on the next run.
+
+**Tests after the fix.** `--scores-only`: 80 of 80 ranges valid. `synthetic_check --seeds 2`: 158 of 160 (was 159); the new miss is `chopin_op28n15_p2`, seed 1, with 5 wrong and 3 missed pairs of 89, from the long runs of identical written-out chords. ASAP stand-in: unchanged, worst boundary 0.18 s. Not testable here: the real op. 28/4 phrases, because the laptop's full transcriptions are not in this container (re-aligning the old cut excerpt was inconclusive, since that excerpt was itself cut with the bad alignment).
+
+**Not fixed.**
+- Grieg op. 43/6: the cause of the double-speed placement is not found. Both reserve phrases are rejected.
+- Chopin op. 28/4 is the hardest piece in the set (repeated chords, very free tempo). If its rebuilt phrases still fail the audit, reject them; dev still has 28.
+
+**Kept:** yes.
