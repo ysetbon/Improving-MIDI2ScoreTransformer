@@ -107,3 +107,9 @@ Decisions with a reason each: `results/checks_dev_reserve.json`. High extra-note
 **Note.** The held-out piece op. 28/15 was rebuilt on the laptop with the quarter-note bug, so it must be rebuilt again; the version stamp forces that.
 
 **Kept:** yes.
+
+## 2026-12-03 (later): held-out check from numbers only
+
+**How.** To keep the held-out set a fair judge, Claude did not see any held-out music. The user ran `python -m tools.fixer.audit data\heldout` on the laptop and pasted only its table of alignment numbers (match rate, extra notes, weak bars, tempo spread). No model output exists yet, so no held-out error was seen either.
+
+**Result.** All 30 held-out phrases were `ok`. Match rate 0.95 to 1.00, no bar under 75% matched, no backward time steps. 27 accepted from the numbers (`results/checks_heldout.json`). Three left for the user to look at and hear, only because they have more extra notes than the rest (most likely ornaments played out, as on dev): `mozart_k330_1_p1` (18 extra), `bach_bwv808_gavotte1_p2` (13), and `chopin_op34n2_p1` (11, last bar 80% matched, so the end of the cut may be early).

@@ -1,0 +1,110 @@
+{
+ "bach_bwv808_gavotte1_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "bach_bwv817_allemande_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "bach_bwv817_allemande_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "chopin_op28n15_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "chopin_op28n15_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "chopin_op34n2_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "chopin_op55n1_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "chopin_op55n1_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "chopin_op64n2_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "chopin_op64n2_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "debussy_l75_n4_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "debussy_l75_n4_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "grieg_op43n1_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "grieg_op43n1_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "joplin_entertainer_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "joplin_entertainer_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "mozart_k330_1_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "mozart_k570_1_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "mozart_k570_1_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "scarlatti_k27_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "scarlatti_k27_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "scarlatti_k87_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "scarlatti_k87_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "schumann_op15n7_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "schumann_op15n7_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "tchaikovsky_op37a_n10_p1": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ },
+ "tchaikovsky_op37a_n10_p2": {
+  "status": "accepted",
+  "note": "Claude audit from alignment numbers only (music not seen): 95% or more of notes matched, no weak bars, cut points clean."
+ }
+}
