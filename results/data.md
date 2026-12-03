@@ -113,3 +113,15 @@ Decisions with a reason each: `results/checks_dev_reserve.json`. High extra-note
 **How.** To keep the held-out set a fair judge, Claude did not see any held-out music. The user ran `python -m tools.fixer.audit data\heldout` on the laptop and pasted only its table of alignment numbers (match rate, extra notes, weak bars, tempo spread). No model output exists yet, so no held-out error was seen either.
 
 **Result.** All 30 held-out phrases were `ok`. Match rate 0.95 to 1.00, no bar under 75% matched, no backward time steps. 27 accepted from the numbers (`results/checks_heldout.json`). Three left for the user to look at and hear, only because they have more extra notes than the rest (most likely ornaments played out, as on dev): `mozart_k330_1_p1` (18 extra), `bach_bwv808_gavotte1_p2` (13), and `chopin_op34n2_p1` (11, last bar 80% matched, so the end of the cut may be early).
+
+## 2026-12-03 (end): test set finished
+
+The three doubtful held-out phrases (`mozart_k330_1_p1`, `bach_bwv808_gavotte1_p2`, `chopin_op34n2_p1`) were rejected by the user without listening; they were not needed. Claude did not open the review-page zip the user sent, since it held the held-out music.
+
+| Set | Accepted | Rejected |
+| --- | --- | --- |
+| Dev | 30 (15 pieces) | 0 |
+| Held-out | 27 (15 pieces) | 3 |
+| Reserve | 17 (10 pieces) | 3 |
+
+The plan's target of 25 dev and 25 held-out phrases is met. Next: the evaluation tool and the baseline run.
