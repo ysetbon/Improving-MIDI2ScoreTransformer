@@ -21,7 +21,6 @@ import shutil
 import subprocess
 import sys
 import urllib.request
-import venv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -74,6 +73,17 @@ def venv_python(folder: Path) -> Path:
     return folder / "bin" / "python"
 
 
+def model_python() -> str:
+    """A Python from 3.10 to 3.12: the paper's pinned tokenizers has no wheels for 3.13+."""
+    if (3, 10) <= sys.version_info[:2] <= (3, 12):
+        return sys.executable
+    for name in ("python3.12", "python3.11", "python3.10"):
+        if shutil.which(name):
+            return shutil.which(name)
+    sys.exit("The model needs Python 3.10 to 3.12 (this is %d.%d). Install one, e.g. "
+             "sudo apt-get install -y python3.12 python3.12-venv" % sys.version_info[:2])
+
+
 def setup_env(folder: Path) -> Path:
     py = venv_python(folder)
     reqs = ROOT / "tools" / "eval" / "requirements.txt"
@@ -85,7 +95,9 @@ def setup_env(folder: Path) -> Path:
         sys.exit("g++ is needed to build the MUSTER metric: install it (Ubuntu: sudo apt-get install -y g++).")
     if not py.exists():
         say(f"Creating the model virtualenv in {folder}")
-        venv.EnvBuilder(with_pip=True).create(folder)
+        base = model_python()
+        if run([base, "-m", "venv", folder]) != 0:
+            sys.exit(f"Could not create a virtualenv with {base} (Ubuntu: sudo apt-get install -y python3-venv).")
     say("Installing the model and the paper's metrics (several minutes the first time)")
     run([py, "-m", "pip", "install", "--quiet", "--upgrade", "pip"])
     if run([py, "-m", "pip", "install", "--quiet", "torch", "--index-url", TORCH_CPU_INDEX]) != 0:
