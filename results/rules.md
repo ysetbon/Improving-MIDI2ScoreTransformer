@@ -79,4 +79,4 @@ Fixed: Bach BWV 812 p1 95% to 10%, Chopin op. 28/4 p1 94% to 1%, Chopin op. 40/1
 
 Mean NoteDuration 56.06% to 42.85%. Overall verdict from `compare.py`: CLEAR WIN.
 
-**Next.** One held-out run, on the laptop (`LAPTOP_TASKS.md`, step 6): the held-out baseline first, then this candidate, then `compare.py`, which prints only totals.
+**Next.** One held-out run, on the laptop (`LAPTOP_TASKS.md`, step 5): the held-out baseline first, then this candidate, then `compare.py`, which prints only totals.
