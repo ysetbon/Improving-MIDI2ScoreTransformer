@@ -57,7 +57,7 @@ Report the summary lines it prints at the end:
 - `ASAP: N of 822 training performances have chunks (... pieces)`
 - `Our phrases: N clean training phrases from M pieces.`
 
-## 6. Held-out: baseline, then one candidate (totals only)
+## 5. Held-out: baseline, then one candidate (totals only)
 
 The candidate is the metric-level rule (`results/rules.md`, version 3): a clear win on dev. Run each line once:
 
@@ -69,11 +69,11 @@ python tools/eval/compare.py --set heldout baseline metric_v3
 
 Report only what these print (totals, phrases won, mean difference, verdict). Do not open `data/_eval/*/heldout.json` or print anything per phrase. Do not run the candidate a second time or with other settings.
 
-## 7. Hand back
+## 6. Hand back
 
 Report back to the lead session (paste into the cloud chat):
 
-1. The counts from steps 2 and 4, and the printed output of step 6.
+1. The counts from steps 2 and 4, and the printed output of step 5.
 2. Any errors, verbatim.
 3. GPU check, from the data-tools environment:
 
