@@ -9,6 +9,7 @@ align well, the next candidate recording is tried and the best one is kept.
     python -m tools.build_phrases --sets dev           # one set
     python -m tools.build_phrases --pieces chopin_op9n2 mozart_k545_1
     python -m tools.build_phrases --scores-only        # no downloads, just scores + range checks
+    python -m tools.build_phrases --manifest data/train_manifest.json --report-name train_report   # training phrases
 
 Output: data/<set>/<phrase id>/{performance.mid, score.musicxml, alignment.csv, check.json}
 and data/build_report.md. Nothing under data/ is committed except the manifest.
@@ -28,7 +29,7 @@ from tools.align.midi import read_performance
 from tools.align.musicxml import read_score
 from tools.align.phrase import build_phrase, validate_range
 from tools.fetch import recordings, scores
-from tools.fetch.leakage import check_against_asap
+from tools.fetch.leakage import check_against_asap, check_training_piece
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,7 +73,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--manifest", default=str(ROOT / "data" / "manifest.json"))
     ap.add_argument("--data", default=str(ROOT / "data"), help="output root")
-    ap.add_argument("--sets", nargs="*", default=None, help="dev, heldout, reserve (default: all)")
+    ap.add_argument("--sets", nargs="*", default=None, help="dev, heldout, reserve, train (default: all in the manifest)")
     ap.add_argument("--pieces", nargs="*", default=None, help="only these piece ids")
     ap.add_argument("--device", default="auto", help="Transkun device: auto, cuda or cpu")
     ap.add_argument("--mscore", default=None, help="path to the MuseScore executable (for .mscx scores)")
@@ -82,6 +83,7 @@ def main():
                     help="use <dir>/<piece id>.mid as the performance instead of downloading")
     ap.add_argument("--score-mirror", default=None, help="folder of local clones <owner>/<repo> of the score repos")
     ap.add_argument("--force", action="store_true", help="overwrite phrases a human has already checked")
+    ap.add_argument("--report-name", default="build_report", help="report file name in the data folder")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):          # titles can hold characters a Windows console cannot print
         sys.stdout.reconfigure(errors="replace")
@@ -99,7 +101,11 @@ def main():
 
     for n, piece in enumerate(pieces, 1):
         print(f"[{n}/{len(pieces)}] {piece['id']} ({piece['set']})", flush=True)
-        leak = check_against_asap(piece)
+        if piece["set"] == "train":     # training pieces may come from ASAP, but never from a test work
+            hits = check_training_piece(piece["composer"], piece["work"])
+            leak = f"same work as test piece {hits[0]}" if hits else None
+        else:                           # test pieces must be outside everything the checkpoint saw
+            leak = check_against_asap(piece)
         if leak:
             print(f"  SKIPPED, leakage: {leak}")
             report += [dict(phrase=ph["id"], set=piece["set"], status="leak", note=leak) for ph in piece["phrases"]]
@@ -169,10 +175,10 @@ def main():
                                match_rate=s.get("match_rate", ""), extra=s.get("insertions", ""),
                                low_confidence=s.get("low_confidence", ""), note=check.get("reason", "")))
 
-    write_report(data, report, time.time() - t0, args.scores_only)
+    write_report(data, report, time.time() - t0, args.scores_only, args.report_name)
 
 
-def write_report(data: Path, report: list, seconds: float, scores_only: bool) -> None:
+def write_report(data: Path, report: list, seconds: float, scores_only: bool, name: str = "build_report") -> None:
     lines = ["# Phrase build report", "",
              f"{len(report)} phrases processed in {seconds / 60:.1f} min.", "",
              "`ok` = at least 90% of score notes matched and at most 20% extra performance notes. "
@@ -194,13 +200,13 @@ def write_report(data: Path, report: list, seconds: float, scores_only: bool) ->
                       f"{r.get('recording', '')} |" for r in rows]
         lines.append("")
     data.mkdir(parents=True, exist_ok=True)
-    (data / "build_report.md").write_text("\n".join(lines), encoding="utf-8")
-    (data / "build_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    (data / f"{name}.md").write_text("\n".join(lines), encoding="utf-8")
+    (data / f"{name}.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     for name in sorted({r["set"] for r in report}):
         rows = [r for r in report if r["set"] == name]
         print(f"{name}: " + ", ".join(f"{sum(1 for r in rows if r['status'] == s)} {s}"
                                       for s in sorted({r['status'] for r in rows})))
-    print(f"report: {data / 'build_report.md'}")
+    print(f"report: {data / (name + '.md')}")
 
 
 if __name__ == "__main__":

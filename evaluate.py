@@ -41,7 +41,7 @@ def run(cmd: list, **kw) -> int:
 
 
 # ---------------------------------------------------------------- Windows: hand over to WSL
-def wsl_relay(argv: list) -> None:
+def wsl_relay(argv: list, script: str = "evaluate.py") -> None:
     if not shutil.which("wsl"):
         sys.exit(wsl_help("WSL is not installed."))
     distros = subprocess.run(["wsl", "-l", "-q"], capture_output=True).stdout.decode("utf-16-le", "ignore")
@@ -55,7 +55,7 @@ def wsl_relay(argv: list) -> None:
         sys.exit(wsl_help("Ubuntu in WSL still needs a compiler and Python's venv module.", setup_only=True))
     args = " ".join("'" + a.replace("'", "'\\''") + "'" for a in argv)
     say(f"Running inside WSL ({WSL_DISTRO})")
-    sys.exit(run(["wsl", "-d", WSL_DISTRO, "bash", "-lc", f"cd '{repo}' && python3 evaluate.py {args}"]))
+    sys.exit(run(["wsl", "-d", WSL_DISTRO, "bash", "-lc", f"cd '{repo}' && python3 {script} {args}"]))
 
 
 def wsl_help(problem: str, setup_only: bool = False) -> str:
