@@ -125,3 +125,19 @@ The three doubtful held-out phrases (`mozart_k330_1_p1`, `bach_bwv808_gavotte1_p
 | Reserve | 17 (10 pieces) | 3 |
 
 The plan's target of 25 dev and 25 held-out phrases is met. Next: the evaluation tool and the baseline run.
+
+## 2026-12-04: training data, recipe and tools
+
+**Goal.** Enough clean training data for fine-tuning, with no test work in it.
+
+**Two sources.**
+1. ASAP's training split (the paper's own training data): 822 performances of 176 pieces, chunked with the paper's own `chunker.py` (`prepare_training_data.py`). Tested here: chunking runs (about 1 s per performance alone).
+2. New phrases from our pipeline: `data/train_manifest.json`, built by `python -m tools.fetch.make_train_manifest --mirror <clones> --per-collection 40 --phrases 4`. 227 pieces, 815 phrases of 8 bars: Chopin 40, Scarlatti 40, Joplin 40, Bach 40, Grieg 39, Mozart 28. 220 pieces have 3 YouTube candidates, 7 have 1 or 2; pieces with no recording whose title names the catalogue number were dropped.
+
+**Leakage.** Every test work is excluded as a whole, by source file and catalogue number rather than title: craigsapp's `sonata16` is labelled K. 498a in its header but holds K. 570, so titles are not trusted. Checked after building: no training piece shares a score file, a catalogue number, a Scarlatti K number or a Mozart sonata file with any test piece (dev, held-out or reserve), and `tools.fetch.leakage.check_training_piece` finds no hit.
+
+**Clean data only.** No person checks training phrases, so `tools/train_data/phrases_to_chunks.py` keeps a phrase only if its automatic status is ok, at least 95% of score notes matched, at most 10% extra performance notes, and at least 97% agreement with parangonar. Anything else is left out, not repaired. On the 20 reserve phrases (format test only, never training data) this bar kept 10.
+
+**Format.** Same layout as ASAP after the paper's chunker: `performance.mid`, `xml_score.musicxml`, `performance_chunks.json` (beats of note indices into the tokenizer's orderings); beats are quarter notes, performance notes go to the beat of their matched score note.
+
+**Not done yet.** The phrases themselves: YouTube downloads and Transkun need the laptop. Steps for the laptop are in `LAPTOP_TASKS.md`.
