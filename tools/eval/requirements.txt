@@ -1,0 +1,18 @@
+# Model environment: Beyer & Dai's MIDI2ScoreTransformer and the paper's metrics.
+# Separate from tools/requirements.txt (the data tools need upstream music21).
+# PyTorch is installed first by evaluate.py (CPU build; any torch>=2.0 works).
+# Versions below are the ones the baseline was verified with on 2026-12-03.
+transformers==4.44.2      # newer releases break the paper's RoFormer subclass
+tokenizers==0.19.1
+lightning>=2.0,<3
+pandas
+joblib
+numba
+pretty_midi
+beautifulsoup4            # needed by score_transformer, not declared there
+lxml
+# The paper's own forks, pinned to the commits its requirements.txt names:
+music21 @ git+https://github.com/TimFelixBeyer/music21@0ed70bb38f2017dc04cb19aada24e88a141517e2
+score_transformer @ git+https://github.com/TimFelixBeyer/ScoreTransformer@934a228ee33e5731dde6c7b22a2cf13a0825b18f
+# MUSTER, compiled with g++ at install time (Linux and macOS only):
+muster @ git+https://github.com/TimFelixBeyer/amtevaluation.github.io@4ef1165edda1f719068c4c699bd8ab2076e4d7ec

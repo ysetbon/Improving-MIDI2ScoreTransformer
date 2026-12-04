@@ -83,8 +83,27 @@ python -m tools.tests.asap_standin DIR               # real performances against
 
 `synthetic_check` plays each score with repeats, tempo drift, timing jitter, dropped and wrong notes, and checks that every phrase is found and paired correctly. `asap_standin` needs a folder per piece holding ASAP's `score.musicxml`, a performance as `perf.mid` and its annotations as `ann.txt`; ASAP pieces are only ever used to test the tools.
 
+## Score a model
+
+```
+python evaluate.py
+```
+
+Scores Beyer's released checkpoint on the accepted dev and held-out phrases with the paper's own metrics (MUSTER and ScoreSimilarity, through the paper's `eval` function), exactly as its `evaluation/run_eval.py` transcribes: chunk 512, overlap 64, greedy, seed 42. It sets up its own virtualenv (the paper's code needs a music21 fork and `transformers==4.44.2`), fetches the paper's code at a pinned commit and the checkpoint (checked by SHA-256). On Windows it runs itself inside WSL, because MUSTER is C++ built with `g++` and run with `bash`; the first run prints the one-time WSL setup.
+
+Results: `data/_eval/<name>/<set>.json`. For dev, the model's output scores are also saved, for the errors thread. For held-out, only totals are printed.
+
+Comparisons use two of the paper's errors per phrase, both lower-is-better percentages: MUSTER's mean error rate (`MeanER`: pitch, missing, extra, onset, offset) and ScoreSimilarity's `NoteDuration`. Both are needed: MUSTER rescales time before comparing, so it cannot see a phrase written entirely at half or double the right note values, which is the most common baseline error on short phrases (18 of 30 dev phrases). Compare a candidate with the baseline, phrase by phrase:
+
+```
+python tools/eval/compare.py --set heldout baseline my_fix
+```
+
+For each error it prints phrases won by each, the mean difference with its standard error, and whether that is a clear win (more phrases won than lost, and a mean difference below zero by more than two standard errors) or a clear loss. The verdict is a clear win only with a clear win on at least one error and a clear loss on neither.
+
+`StemDirection` is averaged only over phrases whose score marks stem directions: the Humdrum-sourced scores (Chopin, Mozart, Scarlatti K. 1, Joplin) have none, so every stem would count as wrong.
+
 ## Still planned
 
 - `fixer/`: one-click fixes (re-link a note, swap the hand, mark an ornament, edit a duration); today the page only reviews
-- `eval/`: runs a checkpoint on a phrase set with the paper's metrics, and paired comparison
 - `rules/`: decoding constraints applied at output time
