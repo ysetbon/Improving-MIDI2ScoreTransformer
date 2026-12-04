@@ -65,3 +65,18 @@ Fixed: Bach BWV 812 p1 95% to 10%, Chopin op. 28/4 p1 94% to 1%, Chopin op. 40/1
 **Implementation gap found.** The prior chose to rescale 12 phrases, but `rescale()` refused 4: Chopin op. 28/4 p2 and Scarlatti K. 9 p2 (both would be fixed), Tchaikovsky June p2, Schumann op. 15/1 p2. Causes: notes that restart at offset 0 late in a bar without a bar-line token (the model's own quirk), and a bar whose first half would be empty. Making `rescale()` handle these is the next step for this rule; it is a code gap, not a setting to tune.
 
 **Decision.** Not a clear win on dev, so no held-out run.
+
+## 2026-12-04: attempt 3, version 3: rescale() gaps fixed; CLEAR WIN on dev, candidate for held-out
+
+**Change (code only; prior, bandwidth 0.35 and margin 0.5 unchanged from version 2).** `rescale()` now (a) treats a drop of half a bar or more in the model's offsets as the start of a bar of the same length (the model sometimes restarts a bar without writing the bar-line token), (b) lets the bar before absorb an empty first half, and (c) allows the last bar to be longer than the token grid allows, since its length is never written. It refuses 1 of the 12 phrases the prior picks on dev (Scarlatti K. 9 p2, a mid-phrase bar would be too long), against 4 before. The double-then-halve round trip still returns the original tokens on 8 dev phrases (unchanged).
+
+**Dev, paired against `baseline_trim`** (`run_model.py --rule metric_level --margin 0.5`, name `metric_v3`):
+
+| Error | Won / lost / tied | Mean difference | Verdict |
+| --- | --- | --- | --- |
+| MUSTER MeanER | 4 / 5 / 21 | +0.14 (SE 0.13) | no clear difference |
+| ScoreSim NoteDuration | 8 / 3 / 19 | -13.2 points (SE 6.2) | clear win |
+
+Mean NoteDuration 56.06% to 42.85%. Overall verdict from `compare.py`: CLEAR WIN.
+
+**Next.** One held-out run, on the laptop (`LAPTOP_TASKS.md`, step 6): the held-out baseline first, then this candidate, then `compare.py`, which prints only totals.

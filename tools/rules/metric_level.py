@@ -58,47 +58,66 @@ def bars(idx: dict) -> list:
     lengths = [int(idx["downbeat"][i]) - 1 for i in starts[1:]]
     lengths.append(lengths[-1] if lengths else 96)
     ends = starts[1:] + [n]
-    return list(zip(starts, ends, lengths))
+    # The model sometimes restarts the offsets at the top of a bar without writing a bar
+    # line (its generate() only half enforces one). Such a drop of half a bar or more
+    # starts a bar of the same length.
+    out = []
+    for s, e, length in zip(starts, ends, lengths):
+        cut = s
+        for i in range(s + 1, e):
+            if int(idx["offset"][i]) + length / 2 <= int(idx["offset"][i - 1]):
+                out.append((cut, i, length))
+                cut = i
+        out.append((cut, e, length))
+    return out
 
 
-def rescale(y: dict, scale: float) -> dict | None:
+def rescale(y: dict, scale: float, why: list | None = None) -> dict | None:
     """The same notes at `scale` times their written values, with bars re-cut so each keeps its length.
 
     Doubling splits every bar in two; halving merges bars in pairs. Returns None if the
-    result does not fit the token grid.
+    result does not fit the token grid; `why`, if given, receives the reason.
     """
+    def refuse(reason):
+        if why is not None:
+            why.append(reason)
+        return None
+
     if scale == 1.0:
         return y
     idx = _indices(y)
     n = len(idx["offset"])
     if n == 0:
-        return None
+        return refuse("does not fit the token grid")
     segs = bars(idx)
     off, dur, db = idx["offset"].clone(), idx["duration"].clone(), torch.zeros_like(idx["downbeat"])
     if scale == 2.0:
         carry = None                       # length to write on the next bar's first note
-        for s, e, length in segs:
+        for k, (s, e, length) in enumerate(segs):
+            last = k == len(segs) - 1
             if s > 0:
                 db[s] = carry + 1
             late = [i for i in range(s, e) if int(idx["offset"][i]) * 2 >= length]
             if late:
                 split = late[0]
                 if any(int(idx["offset"][i]) * 2 < length for i in range(split, e)):
-                    return None            # notes out of order around the new bar line
+                    return refuse("notes out of order around the new bar line")
                 if split > s:
                     db[split] = length + 1
-                elif s > 0:
-                    return None            # empty first half: a bar the tokens cannot express
+                elif s > 0:                # empty first half: the bar before absorbs it as a longer bar
+                    if carry + length > MAX["downbeat"] - 1:
+                        return refuse("empty first half and the bar before would be too long")
+                    db[s] = carry + length + 1
                 carry = length
             else:
                 carry = 2 * length         # nothing in the second half: one long bar
-                if carry > MAX["downbeat"] - 1:
-                    return None
+                if carry > MAX["downbeat"] - 1 and not last:     # the last bar's length is never written
+                    return refuse("bar with an empty second half would be too long")
             for i in range(s, e):
                 o = int(idx["offset"][i]) * 2
                 o = o - length if o >= length else o
                 if o >= length or o > MAX["offset"]:
-                    return None
+                    return refuse("a note lies past the end of its bar")
                 off[i] = o
             dur[s:e] = (dur[s:e] * 2).clamp(max=MAX["duration"])
     elif scale == 0.5:
@@ -115,16 +134,16 @@ def rescale(y: dict, scale: float) -> dict | None:
             for i in range(s, e):
                 o = int(off[i]) + shift
                 if o % 2:
-                    return None            # would need 1/48-quarter resolution
+                    return refuse("would need 1/48-quarter resolution")
                 off[i] = o // 2
             if any(int(d) % 2 for d in dur[s:e]):
-                return None
+                return refuse("does not fit the token grid")
             dur[s:e] = dur[s:e] // 2
             pending = pair_len // 2 if not first else length // 2
             if not first and pair_len % 2:
-                return None
+                return refuse("does not fit the token grid")
             if first and k == len(segs) - 1 and length % 2:
-                return None
+                return refuse("does not fit the token grid")
     else:
         raise ValueError(scale)
     return _rebuild(y, dict(offset=off, duration=dur, downbeat=db))
