@@ -69,7 +69,7 @@ python tools/eval/compare.py --set heldout baseline metric_v3
 
 Report only what these print (totals, phrases won, mean difference, verdict). Do not open `data/_eval/*/heldout.json` or print anything per phrase. Do not run the candidate a second time or with other settings.
 
-## 5. Hand back
+## 7. Hand back
 
 Report back to the lead session (paste into the cloud chat):
 
