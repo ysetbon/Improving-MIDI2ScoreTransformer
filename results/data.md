@@ -141,3 +141,9 @@ The plan's target of 25 dev and 25 held-out phrases is met. Next: the evaluation
 **Format.** Same layout as ASAP after the paper's chunker: `performance.mid`, `xml_score.musicxml`, `performance_chunks.json` (beats of note indices into the tokenizer's orderings); beats are quarter notes, performance notes go to the beat of their matched score note.
 
 **Not done yet.** The phrases themselves: YouTube downloads and Transkun need the laptop. Steps for the laptop are in `LAPTOP_TASKS.md`.
+
+## 2026-12-04: ASAP training split chunked (cloud)
+
+The paper's `chunker.py`, unchanged, run on its training split (Beyer's ASAP fork at `8cba199`, ACPAS metadata) with 1 worker instead of 16 (16 runs out of memory here): **822 of 822 training performances chunked, 416,671 beats, 2,509,983 performance notes**, 82 minutes on one CPU core. This is the real-performance part of the data the checkpoint was trained on, in its training format, so fine-tuning has a full-size base set without any new data. `prepare_training_data.py` does the same on the laptop, where training will run.
+
+New phrases (`data/train_manifest.json`, 815 phrases) are being built on the laptop (`LAPTOP_TASKS.md`).
