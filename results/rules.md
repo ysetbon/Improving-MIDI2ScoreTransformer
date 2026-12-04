@@ -46,3 +46,22 @@ When the rule fires right, the fix is large: Bach BWV 812 p1 NoteDuration 95% to
 
 **What would make it fire more often and more safely (not tried yet):** a tempo estimate that does not depend on the model's own bar lines (for example a beat tracker on the performance), more ASAP windows (every performance, not one per piece), and features of the bar structure (where accents and long notes fall).
 
+
+## 2026-12-04: attempt 3, version 2 (more data, clean windows only): better, still not a clear win on dev
+
+**Data, clean only.** Windows every 8 bars before the first repeat, at most 8 per performance; a window is kept only if the performance has within 20% of the score's note count (wrong cuts, skipped or repeated passages and heavy ornamentation are dropped, not repaired). Prior: every ASAP training performance, 5,647 windows, 5,524 clean. Test of the rule: ASAP validation (16 pieces never trained on, 86 performances), 575 windows, 565 clean: 319 at 1x, 77 at 0.5x, 78 at 2x, 91 other.
+
+**Choosing the setting (ASAP validation only).** 7 feature sets x 3 bandwidths x 4 margins compared by fixed minus broken. Best: spq + density, bandwidth 0.35, margin 0.5: fixes 91 of 155 windows at the wrong scale, breaks 20 of 319 right ones. Safer (bandwidth 0.5, margin 1.0): fixes 66, breaks 7. The new features (mean note length, share of short or long notes) did not beat spq + density. `tools/rules/metric_prior.json` is now version 2 (5,524 points).
+
+**Dev, paired against `baseline_trim`** (`run_model.py --rule metric_level --margin 0.5`, name `metric_v2`):
+
+| Error | Won / lost / tied | Mean difference | Verdict |
+| --- | --- | --- | --- |
+| MUSTER MeanER | 3 / 4 / 23 | +0.12 (SE 0.12) | no clear difference |
+| ScoreSim NoteDuration | 5 / 3 / 22 | -9.6 points (SE 5.6) | no clear difference |
+
+Fixed: Bach BWV 812 p1 95% to 10%, Chopin op. 28/4 p1 94% to 1%, Chopin op. 40/1 p1 70% to 16%, Joplin p2 83% to 19%, Tchaikovsky June p1 83% to 16%. Broken: Grieg op. 12/1 p1 14% to 62% and p2 38% to 61% (a slow piece really written in long notes). Schumann op. 15/1 p1 slightly worse (a 0.38x phrase that doubling cannot fix).
+
+**Implementation gap found.** The prior chose to rescale 12 phrases, but `rescale()` refused 4: Chopin op. 28/4 p2 and Scarlatti K. 9 p2 (both would be fixed), Tchaikovsky June p2, Schumann op. 15/1 p2. Causes: notes that restart at offset 0 late in a bar without a bar-line token (the model's own quirk), and a bar whose first half would be empty. Making `rescale()` handle these is the next step for this rule; it is a code gap, not a setting to tune.
+
+**Decision.** Not a clear win on dev, so no held-out run.
