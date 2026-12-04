@@ -70,6 +70,28 @@ def print_totals(name: str, set_name: str, agg: dict, n: int, failed: int) -> No
         print(f"StemDirection uses only the {agg['sim.StemDirection.n']} phrases whose score marks stem directions.")
 
 
+def apply_metric_level(y, folder, tokenizer, postprocess, margin):
+    """Rescale the output's note values if another metric level looks more like real notation."""
+    import tempfile
+    import music21
+    from tools.rules import metric_level
+    from tools.align.midi import read_performance
+    with tempfile.TemporaryDirectory() as tmp:
+        score = postprocess(tokenizer.detokenize_mxl(y), inPlace=True)
+        score.write("musicxml", f"{tmp}/out.musicxml", makeNotation=False)
+        s = music21.converter.parse(f"{tmp}/out.musicxml", forceSource=True).stripTies(preserveVoices=False)
+        onsets_q = [float(n.getOffsetInHierarchy(s)) for n in s.recurse().notes]
+    perf = [n.onset for n in read_performance(str(folder / "performance.mid"))[0]]
+    scale, _ = metric_level.prior_scale(onsets_q, perf, margin)
+    if scale == 1.0:
+        return y, 1.0
+    yb = {k: v.unsqueeze(0) for k, v in y.items()}
+    new = metric_level.rescale(yb, scale)
+    if new is None:                     # the other reading does not fit the token grid: keep the original
+        return y, 1.0
+    return {k: v[0] for k, v in new.items()}, scale
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--code", required=True, help="Beyer's midi2scoretransformer package folder")
@@ -79,10 +101,15 @@ def main():
     ap.add_argument("--name", required=True, help="name of this variant, e.g. baseline")
     ap.add_argument("--include-unchecked", action="store_true", help="also run phrases nobody has checked yet")
     ap.add_argument("--device", default="auto", help="auto, cpu or cuda")
+    ap.add_argument("--rule", default=None, choices=["metric_level"],
+                    help="decoding rule applied to the output (see tools/rules/)")
+    ap.add_argument("--margin", type=float, default=1.0, help="metric_level: log-density margin to change the scale")
     args = ap.parse_args()
 
     code = Path(args.code).resolve()
+    args.checkpoint = str(Path(args.checkpoint).resolve())             # before chdir below
     sys.path.insert(0, str(code))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))     # for tools.rules
     os.chdir(code)                      # the paper's code reads some files relative to itself
     warnings.filterwarnings("ignore")
     import torch
@@ -120,6 +147,8 @@ def main():
                 y = infer(x, model, overlap=64, chunk=512, kv_cache=True, verbose=False)
             n = x["pitch"].shape[0]
             y = {k: v[:n] for k, v in y.items()}       # as run_eval.py does: keep one output per input note
+            if args.rule == "metric_level":
+                y, row["scale"] = apply_metric_level(y, folder, MultistreamTokenizer, postprocess_score, args.margin)
             with contextlib.redirect_stdout(io.StringIO()):
                 sims = paper_eval(y, str(folder / "score.musicxml"))
             row["sim"] = sims["mxl <-> gt_mxl"]
@@ -141,6 +170,7 @@ def main():
 
     agg = aggregate(rows)
     result = dict(name=args.name, set=args.set, checkpoint=str(Path(args.checkpoint).name), device=device,
+                  rule=args.rule, margin=args.margin if args.rule else None,
                   primary_error=".".join(PRIMARY), seconds=round(time.time() - t0, 1),
                   n=len(rows), failed=failed, aggregate=agg, phrases=rows)
     (out_dir / f"{args.set}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")

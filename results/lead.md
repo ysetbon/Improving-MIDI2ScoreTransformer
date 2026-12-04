@@ -10,17 +10,17 @@
 python3 evaluate.py --sets dev --name baseline
 ```
 
-**Result (dev, 30 phrases, 0 failed, 5 minutes on 4 CPU cores).**
+**Result (dev, 30 phrases, 0 failed, 5 minutes on 4 CPU cores).** Corrected on 2026-12-04: the first run passed the model's padded 512-token output to the scorer, and on 8 phrases the model marks a few padding positions as notes, which counted as extra notes. `run_model.py` now trims to one output per input note, as the paper's `run_eval.py` does; the numbers below are from that run (MeanER was 6.64 before, NoteInsertion 3.41, ExtraRate 3.38).
 
 | MUSTER (%) | PitchER | MissRate | ExtraRate | OnsetER | OffsetER | MeanER |
 | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 0.39 | 2.73 | 3.38 | 7.24 | 19.46 | 6.64 |
+| baseline | 0.39 | 2.72 | 2.94 | 7.20 | 19.37 | 6.52 |
 
 | ScoreSim (%) | NoteDeletion | NoteInsertion | NoteDuration | StaffAssignment | StemDirection | NoteSpelling |
 | --- | --- | --- | --- | --- | --- | --- |
-| baseline | 4.53 | 3.41 | 56.06 | 7.45 | 46.25 (23 phrases) | 0.91 |
+| baseline | 4.54 | 3.11 | 56.06 | 7.45 | 46.23 (23 phrases) | 0.91 |
 
-**First finding: halved note values.** NoteDuration is bimodal: under 18% on 10 phrases, over 50% on 18. On the high ones the model writes the phrase at half the right note values throughout (Bach BWV 816 gavotte: quarters written as eighths; Chopin op. 28/4: eighth chords as sixteenths). MUSTER cannot see this: it rescales time before comparing, so the same phrases score low on MeanER (Chopin op. 28/4 p1: MeanER 0.86, NoteDuration 94%). It is not caused by the phrases being short: on the paper's full ASAP test pieces the same metric is also bimodal (40 of 59 performances over 50%, 9 under 20%; see below). It is the largest error on dev and a first target for the errors thread.
+**First finding: halved note values.** NoteDuration is bimodal: under 18% on 10 phrases, over 50% on 18. On the high ones the model writes the phrase at half the right note values throughout (Bach BWV 816 gavotte: quarters written as eighths; Chopin op. 28/4: eighth chords as sixteenths). MUSTER cannot see this: it rescales time before comparing, so the same phrases score low on MeanER (Chopin op. 28/4 p1: MeanER under 1%, NoteDuration 94%). It is not caused by the phrases being short: on the paper's full ASAP test pieces the same metric is also bimodal (40 of 59 performances over 50%, 9 under 20%; see below). It is the largest error on dev and a first target for the errors thread.
 
 **Consequence for scoring.** `tools/eval/compare.py` now judges a fix on both MeanER and NoteDuration: a clear win on at least one, a clear loss on neither. With MeanER alone, a fix for the halved note values would score as no change.
 

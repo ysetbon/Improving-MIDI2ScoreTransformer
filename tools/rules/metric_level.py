@@ -1,5 +1,15 @@
 """Rule: re-choose the metric level (the scale of the written note values).
 
+Two parts: `rescale()` rewrites the model's tokens at 2x or 0.5x note values, and
+`prior_scale()` decides whether to, by asking which reading (as written, doubled,
+halved) looks most like real notation of the same performance: its tempo in seconds per
+quarter together with its note density per quarter, scored against the same two numbers
+measured on true scores of ASAP training pieces (metric_prior.json). The written reading
+is kept unless another is more likely by more than MARGIN (log density).
+
+An earlier version let the model itself judge the readings by likelihood; the model always
+prefers its first choice, so that is kept only as `choose()` for the record (results/rules.md).
+
 The baseline often writes a phrase at half the right note values: it puts a bar line at
 only every other real bar line, so each of its bars holds two real bars and every note
 gets half its value. The music sounds the same; the notation is wrong.
@@ -21,6 +31,8 @@ import torch
 import torch.nn.functional as F
 
 SCALES = (1.0, 2.0, 0.5)
+PRIOR_PATH = __import__("pathlib").Path(__file__).with_name("metric_prior.json")
+_PRIOR = None
 MAX = {"offset": 144, "duration": 96, "downbeat": 145}
 
 
@@ -151,3 +163,49 @@ def choose(model, x: dict, y: dict) -> tuple:
     best = max(scores, key=scores.get)
     out = {k: v[0].cpu() for k, v in candidates[best].items()}
     return out, best, scores
+
+
+def _prior():
+    global _PRIOR
+    if _PRIOR is None:
+        import json
+        import numpy as np
+        doc = json.loads(PRIOR_PATH.read_text())
+        pts = np.array(doc["points"], dtype=float)
+        mu, sd = pts.mean(0), pts.std(0)
+        _PRIOR = ((pts - mu) / sd, mu, sd, doc["bandwidth"])
+    return _PRIOR
+
+
+def prior_logp(spq: float, onsets_per_q: float) -> float:
+    """Log kernel density of (log spq, log onsets per quarter) under the ASAP prior."""
+    import math
+    import numpy as np
+    z_pts, mu, sd, bw = _prior()
+    z = (np.array([math.log(spq), math.log(onsets_per_q)]) - mu) / sd
+    d2 = ((z_pts - z) ** 2).sum(1) / (2 * bw * bw)
+    return float(np.log(np.exp(-d2).mean() + 1e-300))
+
+
+def reading_features(onsets_q: list, perf_onsets_s: list) -> tuple:
+    """(seconds per quarter, distinct onsets per quarter) of a written reading."""
+    q = sorted({round(o, 4) for o in onsets_q})
+    t = sorted(perf_onsets_s)
+    span_q, span_s = (q[-1] - q[0]) if len(q) > 1 else 0.0, (t[-1] - t[0]) if len(t) > 1 else 0.0
+    if span_q <= 0 or span_s <= 0:
+        return None, None
+    return span_s / span_q, len(q) / span_q
+
+
+def prior_scale(onsets_q: list, perf_onsets_s: list, margin: float) -> tuple:
+    """The scale (1, 2 or 0.5) to apply to the written note values, and the log-density gain."""
+    spq, dens = reading_features(onsets_q, perf_onsets_s)
+    if spq is None:
+        return 1.0, 0.0
+    base = prior_logp(spq, dens)
+    best, gain = 1.0, 0.0
+    for s in (2.0, 0.5):                      # doubling the note values halves spq and density
+        g = prior_logp(spq / s, dens / s) - base
+        if g > margin and g > gain:
+            best, gain = s, g
+    return best, gain
