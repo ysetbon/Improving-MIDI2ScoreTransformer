@@ -93,13 +93,13 @@ Scores Beyer's released checkpoint on the accepted dev and held-out phrases with
 
 Results: `data/_eval/<name>/<set>.json`. For dev, the model's output scores are also saved, for the errors thread. For held-out, only totals are printed.
 
-The per-phrase error used for comparisons is MUSTER's mean error rate (`MeanER`, lower is better). Compare a candidate with the baseline, phrase by phrase:
+Comparisons use two of the paper's errors per phrase, both lower-is-better percentages: MUSTER's mean error rate (`MeanER`: pitch, missing, extra, onset, offset) and ScoreSimilarity's `NoteDuration`. Both are needed: MUSTER rescales time before comparing, so it cannot see a phrase written entirely at half or double the right note values, which is the most common baseline error on short phrases (18 of 30 dev phrases). Compare a candidate with the baseline, phrase by phrase:
 
 ```
 python tools/eval/compare.py --set heldout baseline my_fix
 ```
 
-It prints phrases won by each, the mean difference with its standard error, and a verdict: a clear win needs more phrases won than lost and a mean difference below zero by more than two standard errors.
+For each error it prints phrases won by each, the mean difference with its standard error, and whether that is a clear win (more phrases won than lost, and a mean difference below zero by more than two standard errors) or a clear loss. The verdict is a clear win only with a clear win on at least one error and a clear loss on neither.
 
 `StemDirection` is averaged only over phrases whose score marks stem directions: the Humdrum-sourced scores (Chopin, Mozart, Scarlatti K. 1, Joplin) have none, so every stem would count as wrong.
 
