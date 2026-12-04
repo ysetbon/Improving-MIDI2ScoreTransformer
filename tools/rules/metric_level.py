@@ -1,0 +1,153 @@
+"""Rule: re-choose the metric level (the scale of the written note values).
+
+The baseline often writes a phrase at half the right note values: it puts a bar line at
+only every other real bar line, so each of its bars holds two real bars and every note
+gets half its value. The music sounds the same; the notation is wrong.
+
+This rule builds two more readings of the model's own output, with every onset and
+duration doubled (each bar split in two) and halved (pairs of bars merged), scores all
+three with the model itself (teacher-forced log-likelihood of the output tokens given the
+performance), and keeps the most likely one. It changes nothing else, uses no training,
+and runs at output time.
+
+Token layout (Beyer & Dai's tokenizer, PARAMS there): per note, "offset" is the position
+inside its bar in 1/24 quarters (0..144) and "duration" is in 1/24 quarters (0..96).
+"downbeat" is 0 except on the first note of a new bar, where it is 1 + 24 * (length in
+quarters of the bar that just ended). The very first note has 0.
+"""
+from __future__ import annotations
+
+import torch
+import torch.nn.functional as F
+
+SCALES = (1.0, 2.0, 0.5)
+MAX = {"offset": 144, "duration": 96, "downbeat": 145}
+
+
+def _indices(y: dict) -> dict:
+    return {k: y[k][0].argmax(-1).clone() for k in ("offset", "duration", "downbeat")}
+
+
+def _rebuild(y: dict, idx: dict) -> dict:
+    out = {k: v.clone() for k, v in y.items()}
+    for k, ix in idx.items():
+        out[k] = F.one_hot(ix.clamp(0, y[k].shape[-1] - 1), num_classes=y[k].shape[-1]).unsqueeze(0).to(y[k].dtype)
+    return out
+
+
+def bars(idx: dict) -> list:
+    """(first note, last note + 1, length in 1/24 quarters) for each bar, in note order.
+
+    A bar's length is written on the first note of the next bar; the last bar is
+    assumed as long as the one before it.
+    """
+    n = len(idx["offset"])
+    starts = [0] + [i for i in range(1, n) if int(idx["downbeat"][i]) > 0]
+    lengths = [int(idx["downbeat"][i]) - 1 for i in starts[1:]]
+    lengths.append(lengths[-1] if lengths else 96)
+    ends = starts[1:] + [n]
+    return list(zip(starts, ends, lengths))
+
+
+def rescale(y: dict, scale: float) -> dict | None:
+    """The same notes at `scale` times their written values, with bars re-cut so each keeps its length.
+
+    Doubling splits every bar in two; halving merges bars in pairs. Returns None if the
+    result does not fit the token grid.
+    """
+    if scale == 1.0:
+        return y
+    idx = _indices(y)
+    n = len(idx["offset"])
+    if n == 0:
+        return None
+    segs = bars(idx)
+    off, dur, db = idx["offset"].clone(), idx["duration"].clone(), torch.zeros_like(idx["downbeat"])
+    if scale == 2.0:
+        carry = None                       # length to write on the next bar's first note
+        for s, e, length in segs:
+            if s > 0:
+                db[s] = carry + 1
+            late = [i for i in range(s, e) if int(idx["offset"][i]) * 2 >= length]
+            if late:
+                split = late[0]
+                if any(int(idx["offset"][i]) * 2 < length for i in range(split, e)):
+                    return None            # notes out of order around the new bar line
+                if split > s:
+                    db[split] = length + 1
+                elif s > 0:
+                    return None            # empty first half: a bar the tokens cannot express
+                carry = length
+            else:
+                carry = 2 * length         # nothing in the second half: one long bar
+                if carry > MAX["downbeat"] - 1:
+                    return None
+            for i in range(s, e):
+                o = int(idx["offset"][i]) * 2
+                o = o - length if o >= length else o
+                if o >= length or o > MAX["offset"]:
+                    return None
+                off[i] = o
+            dur[s:e] = (dur[s:e] * 2).clamp(max=MAX["duration"])
+    elif scale == 0.5:
+        pending = None
+        for k, (s, e, length) in enumerate(segs):
+            first = k % 2 == 0
+            if first:
+                if s > 0:
+                    db[s] = pending + 1
+                shift, pair_len = 0, length
+            else:
+                shift = segs[k - 1][2]
+                pair_len = segs[k - 1][2] + length
+            for i in range(s, e):
+                o = int(off[i]) + shift
+                if o % 2:
+                    return None            # would need 1/48-quarter resolution
+                off[i] = o // 2
+            if any(int(d) % 2 for d in dur[s:e]):
+                return None
+            dur[s:e] = dur[s:e] // 2
+            pending = pair_len // 2 if not first else length // 2
+            if not first and pair_len % 2:
+                return None
+            if first and k == len(segs) - 1 and length % 2:
+                return None
+    else:
+        raise ValueError(scale)
+    return _rebuild(y, dict(offset=off, duration=dur, downbeat=db))
+
+
+@torch.no_grad()
+def log_likelihood(model, x: dict, y: dict) -> float:
+    """Sum over notes and output streams of log p(token | performance, earlier tokens)."""
+    target = {k: v for k, v in y.items() if k != "pad"}
+    target["pad"] = y["pad"].squeeze(-1).long() if y["pad"].ndim == 3 else y["pad"].long()
+    logits = model.forward(x, target)
+    total = 0.0
+    for k, v in target.items():
+        if k == "pad" or k not in logits:
+            continue
+        lp = F.log_softmax(logits[k].float(), dim=-1)
+        total += float((lp * v.float()).sum())
+    return total
+
+
+def choose(model, x: dict, y: dict) -> tuple:
+    """The most likely of the original, doubled and halved readings: (tokens, scale, scores)."""
+    n = x["pitch"].shape[0]                                 # infer() pads its output to the chunk length
+    xb = {k: v.unsqueeze(0) for k, v in x.items()}          # unbatched tokenizer output
+    yb = {k: v[:n].unsqueeze(0) for k, v in y.items()}      # unbatched infer() output, real notes only
+    xb = {k: v.to(model.device) for k, v in xb.items()}
+    yb = {k: v.to(model.device) for k, v in yb.items()}
+    scores = {}
+    candidates = {}
+    for s in SCALES:
+        cand = rescale(yb, s)
+        if cand is None:
+            continue
+        candidates[s] = cand
+        scores[s] = log_likelihood(model, xb, cand)
+    best = max(scores, key=scores.get)
+    out = {k: v[0].cpu() for k, v in candidates[best].items()}
+    return out, best, scores

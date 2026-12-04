@@ -118,6 +118,8 @@ def main():
             x = MultistreamTokenizer.tokenize_midi(str(folder / "performance.mid"))
             with torch.no_grad():
                 y = infer(x, model, overlap=64, chunk=512, kv_cache=True, verbose=False)
+            n = x["pitch"].shape[0]
+            y = {k: v[:n] for k, v in y.items()}       # as run_eval.py does: keep one output per input note
             with contextlib.redirect_stdout(io.StringIO()):
                 sims = paper_eval(y, str(folder / "score.musicxml"))
             row["sim"] = sims["mxl <-> gt_mxl"]
