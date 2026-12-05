@@ -1,0 +1,3039 @@
+{
+ "about": "Proposed extra held-out pieces (2026-12-05, laptop): scores pinned to a commit, 8-bar phrase ranges (0-based measure indices, inclusive) and YouTube candidates. None is in ASAP, the test set or a training manifest. Built by tools/fetch/make_heldout_manifest.py into a separate data root until the lead decides.",
+ "pieces": [
+  {
+   "id": "dvorak_op08n01",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "1. Allegro feroce",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n01.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n01_h1",
+     "measures": [
+      1,
+      8
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n01_h2",
+     "measures": [
+      17,
+      24
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=kNx1g_ZRnc8",
+     "title": "A. Dvořák – Silhouettes, Op. 8 (Firkušný)",
+     "channel": "Slavic Spoon",
+     "duration_s": 1089
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Aw6atEJFcZY",
+     "title": "Silhouettes, Op.8 #2 - Antonin Dvorak (1880)",
+     "channel": "Karl Spork",
+     "duration_s": 66
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JwOGOEkjmdE",
+     "title": "Silhouettes Op. 8 B 98 - Allegro II",
+     "channel": "Ivo Kahánek - Topic",
+     "duration_s": 89
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n02",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "2. Andantino",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n02.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n02_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=KYkcmG-OA5A",
+     "title": "Antonín Dvořák Silhouettes Op.8, Radoslav Kvapil",
+     "channel": "HarpsichordA6",
+     "duration_s": 1229
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BmBecbOJjzQ",
+     "title": "Antonin Dvorak:   Silhouettes op.  8 for piano",
+     "channel": "Fabio Poletti",
+     "duration_s": 1348
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KLqa-l8FfjI",
+     "title": "Dvořák Silhouettes Op. 8 Nos. 2 & 3. Daniel Grimwood - Piano",
+     "channel": "Daniel Grimwood",
+     "duration_s": 177
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n03",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "3. Allegretto",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n03.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n03_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n03_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=KLqa-l8FfjI",
+     "title": "Dvořák Silhouettes Op. 8 Nos. 2 & 3. Daniel Grimwood - Piano",
+     "channel": "Daniel Grimwood",
+     "duration_s": 177
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BmBecbOJjzQ",
+     "title": "Antonin Dvorak:   Silhouettes op.  8 for piano",
+     "channel": "Fabio Poletti",
+     "duration_s": 1348
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hzAJHxXSeOE",
+     "title": "Silhouettes Op. 8 B 98 - Allegretto",
+     "channel": "Ivo Kahánek - Topic",
+     "duration_s": 104
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n04",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "4. Vivace",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n04.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n04_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n04_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=kNx1g_ZRnc8",
+     "title": "A. Dvořák – Silhouettes, Op. 8 (Firkušný)",
+     "channel": "Slavic Spoon",
+     "duration_s": 1089
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=S-3Yo-MwylA",
+     "title": "Silhouettes, Op.8, 4 Vivace",
+     "channel": "PSMmusic - Topic",
+     "duration_s": 90
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=O5mJEMyuq84",
+     "title": "Silhouettes Op. 8 B 98 - Vivace",
+     "channel": "Ivo Kahánek - Topic",
+     "duration_s": 76
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n05",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "5. Presto",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n05.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n05_h1",
+     "measures": [
+      1,
+      8
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n05_h2",
+     "measures": [
+      33,
+      40
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=v4UxkFebfTU",
+     "title": "Silhouettes, Op. 8, B. 32: No. 5, Presto",
+     "channel": "Kai Adomeit - Topic",
+     "duration_s": 66
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kNx1g_ZRnc8",
+     "title": "A. Dvořák – Silhouettes, Op. 8 (Firkušný)",
+     "channel": "Slavic Spoon",
+     "duration_s": 1089
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hzAJHxXSeOE",
+     "title": "Silhouettes Op. 8 B 98 - Allegretto",
+     "channel": "Ivo Kahánek - Topic",
+     "duration_s": 104
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n06",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "6. Poco sostenuto",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n06.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n06_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n06_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=kNx1g_ZRnc8",
+     "title": "A. Dvořák – Silhouettes, Op. 8 (Firkušný)",
+     "channel": "Slavic Spoon",
+     "duration_s": 1089
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BmBecbOJjzQ",
+     "title": "Antonin Dvorak:   Silhouettes op.  8 for piano",
+     "channel": "Fabio Poletti",
+     "duration_s": 1348
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=J8AlOaHBFJU",
+     "title": "Silhouettes Op. 8 B 98 - Poco sostenuto",
+     "channel": "Ivo Kahánek - Topic",
+     "duration_s": 170
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n07",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "7. Allegro",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n07.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n07_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n07_h2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=kNx1g_ZRnc8",
+     "title": "A. Dvořák – Silhouettes, Op. 8 (Firkušný)",
+     "channel": "Slavic Spoon",
+     "duration_s": 1089
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=fyrQhJUkBn0",
+     "title": "Dvorak - Silhouettes, Op. 8, No. 5",
+     "channel": "Fake Your Death18",
+     "duration_s": 81
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KLqa-l8FfjI",
+     "title": "Dvořák Silhouettes Op. 8 Nos. 2 & 3. Daniel Grimwood - Piano",
+     "channel": "Daniel Grimwood",
+     "duration_s": 177
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n08",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "8. Allegretto",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n08.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n08_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n08_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=KLqa-l8FfjI",
+     "title": "Dvořák Silhouettes Op. 8 Nos. 2 & 3. Daniel Grimwood - Piano",
+     "channel": "Daniel Grimwood",
+     "duration_s": 177
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BmBecbOJjzQ",
+     "title": "Antonin Dvorak:   Silhouettes op.  8 for piano",
+     "channel": "Fabio Poletti",
+     "duration_s": 1348
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hzAJHxXSeOE",
+     "title": "Silhouettes Op. 8 B 98 - Allegretto",
+     "channel": "Ivo Kahánek - Topic",
+     "duration_s": 104
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n09",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "9. Allegro",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n09.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n09_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n09_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=kNx1g_ZRnc8",
+     "title": "A. Dvořák – Silhouettes, Op. 8 (Firkušný)",
+     "channel": "Slavic Spoon",
+     "duration_s": 1089
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KLqa-l8FfjI",
+     "title": "Dvořák Silhouettes Op. 8 Nos. 2 & 3. Daniel Grimwood - Piano",
+     "channel": "Daniel Grimwood",
+     "duration_s": 177
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hzAJHxXSeOE",
+     "title": "Silhouettes Op. 8 B 98 - Allegretto",
+     "channel": "Ivo Kahánek - Topic",
+     "duration_s": 104
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n10",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "10. Allegretto grazioso",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n10.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n10_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n10_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=KLqa-l8FfjI",
+     "title": "Dvořák Silhouettes Op. 8 Nos. 2 & 3. Daniel Grimwood - Piano",
+     "channel": null,
+     "duration_s": 177
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=fEJbGZRNrsU",
+     "title": "Silhouettes Op. 8 B 98 - Allegretto grazioso",
+     "channel": null,
+     "duration_s": 121
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hzAJHxXSeOE",
+     "title": "Silhouettes Op. 8 B 98 - Allegretto",
+     "channel": null,
+     "duration_s": 104
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n11",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "11. Allegro moderato",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n11.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n11_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n11_h2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=kNx1g_ZRnc8",
+     "title": "A. Dvořák – Silhouettes, Op. 8 (Firkušný)",
+     "channel": "Slavic Spoon",
+     "duration_s": 1089
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BmBecbOJjzQ",
+     "title": "Antonin Dvorak:   Silhouettes op.  8 for piano",
+     "channel": "Fabio Poletti",
+     "duration_s": 1348
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hzAJHxXSeOE",
+     "title": "Silhouettes Op. 8 B 98 - Allegretto",
+     "channel": "Ivo Kahánek - Topic",
+     "duration_s": 104
+    }
+   ]
+  },
+  {
+   "id": "dvorak_op08n12",
+   "set": "heldout",
+   "composer": "Dvorak",
+   "work": "Silhouettes, Op. 8",
+   "movement": "12. Allegro feroce",
+   "catalog": "Op. 8",
+   "score": {
+    "repo": "DCMLab/dvorak_silhouettes",
+    "commit": "f228006fcd8696c809cfc8e701ed215cec3d07f1",
+    "path": "MS3/op08n12.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "dvorak_op08n12_h1",
+     "measures": [
+      1,
+      8
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "dvorak_op08n12_h2",
+     "measures": [
+      33,
+      40
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=kNx1g_ZRnc8",
+     "title": "A. Dvořák – Silhouettes, Op. 8 (Firkušný)",
+     "channel": "Slavic Spoon",
+     "duration_s": 1089
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Aw6atEJFcZY",
+     "title": "Silhouettes, Op.8 #2 - Antonin Dvorak (1880)",
+     "channel": "Karl Spork",
+     "duration_s": 66
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KLqa-l8FfjI",
+     "title": "Dvořák Silhouettes Op. 8 Nos. 2 & 3. Daniel Grimwood - Piano",
+     "channel": "Daniel Grimwood",
+     "duration_s": 177
+    }
+   ]
+  },
+  {
+   "id": "debussy_l113_1",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Children's Corner, L. 113",
+   "movement": "Doctor Gradus ad Parnassum",
+   "catalog": "L. 113",
+   "score": {
+    "repo": "DCMLab/debussy_childrens_corner",
+    "commit": "f4bf168540a369a360550c9136fe2954cc8402d5",
+    "path": "MS3/l113-01_childrens_doctor.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l113_1_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l113_1_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=VdaYiXepn7Q",
+     "title": "Lang Lang – Debussy: Children's Corner, L. 113: 1. Doctor Gradus ad Parnassum",
+     "channel": "Deutsche Grammophon - DG",
+     "duration_s": 159
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=J2ECNLziz64",
+     "title": "Debussy: Children's Corner, CD 119: I. Doctor Gradus Ad Parnassum",
+     "channel": "Seong-Jin Cho",
+     "duration_s": 142
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=W9YrFVwwuus",
+     "title": "Claude Debussy plays Children's Corner in 1913",
+     "channel": "Above the Mists",
+     "duration_s": 808
+    }
+   ]
+  },
+  {
+   "id": "debussy_l113_2",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Children's Corner, L. 113",
+   "movement": "Jimbo's Lullaby",
+   "catalog": "L. 113",
+   "score": {
+    "repo": "DCMLab/debussy_childrens_corner",
+    "commit": "f4bf168540a369a360550c9136fe2954cc8402d5",
+    "path": "MS3/l113-02_childrens_jimbos.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l113_2_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l113_2_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=rEFYa2eLK30",
+     "title": "Debussy: Children's Corner, CD 119: II. Jimbo's Lullaby",
+     "channel": "Seong-Jin Cho",
+     "duration_s": 221
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=mnTy8A-feQM",
+     "title": "BORIS BERMAN plays C. DEBUSSY Childrens corner II \"Jimbo's Lullaby\"",
+     "channel": "nertamanagement",
+     "duration_s": 222
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1xGNglFRUj8",
+     "title": "Debussy plays Children's Corner: II. Jimbo's Lullaby",
+     "channel": "Milbourn Music [Scores]",
+     "duration_s": 163
+    }
+   ]
+  },
+  {
+   "id": "debussy_l113_3",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Children's Corner, L. 113",
+   "movement": "Serenade for the Doll",
+   "catalog": "L. 113",
+   "score": {
+    "repo": "DCMLab/debussy_childrens_corner",
+    "commit": "f4bf168540a369a360550c9136fe2954cc8402d5",
+    "path": "MS3/l113-03_childrens_serenade.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l113_3_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l113_3_h2",
+     "measures": [
+      56,
+      63
+     ],
+     "bars": "57-64"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=X1JrrbAeJzI",
+     "title": "Debussy: Children's Corner, CD 119: III. Serenade for the Doll",
+     "channel": "Seong-Jin Cho",
+     "duration_s": 163
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nHXVNPpg4u8",
+     "title": "Michelangeli - Debussy, Children's Corner, L.113, III Serenade for the Doll (1962)",
+     "channel": "Arturo Benedetti Michelangeli",
+     "duration_s": 158
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=aYUhZ0tJ-k4",
+     "title": "Debussy: Children's Corner - Arturo Benedetti Michelangeli",
+     "channel": "Daniele Derelli",
+     "duration_s": 1008
+    }
+   ]
+  },
+  {
+   "id": "debussy_l113_4",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Children's Corner, L. 113",
+   "movement": "The Snow is Dancing",
+   "catalog": "L. 113",
+   "score": {
+    "repo": "DCMLab/debussy_childrens_corner",
+    "commit": "f4bf168540a369a360550c9136fe2954cc8402d5",
+    "path": "MS3/l113-04_childrens_snow.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l113_4_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l113_4_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=NAQVniJtwms",
+     "title": "Debussy: Children's Corner, CD 119: IV. The Snow is Dancing",
+     "channel": "Seong-Jin Cho",
+     "duration_s": 150
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FOCKFeyhstg",
+     "title": "Debussy: Children's Corner, CD 119: IV. The Snow Is Dancing",
+     "channel": "Jean-Yves Thibaudet",
+     "duration_s": 143
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=7RAwy6gP61A",
+     "title": "Michelangeli - Debussy, Children's Corner, L.113, IV The Snow is Dancing (1962)",
+     "channel": "Arturo Benedetti Michelangeli",
+     "duration_s": 164
+    }
+   ]
+  },
+  {
+   "id": "debussy_l113_5",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Children's Corner, L. 113",
+   "movement": "The Little Shepherd",
+   "catalog": "L. 113",
+   "score": {
+    "repo": "DCMLab/debussy_childrens_corner",
+    "commit": "f4bf168540a369a360550c9136fe2954cc8402d5",
+    "path": "MS3/l113-05_childrens_little.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l113_5_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l113_5_h2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=F1SWz_ERfUQ",
+     "title": "Debussy: Children's Corner, CD 119: V. The Little Shepherd",
+     "channel": null,
+     "duration_s": 174
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=l5Nkd18b0ow",
+     "title": "Debussy - The Little Shepherd (Children's Corner L.113 - No. 5)",
+     "channel": null,
+     "duration_s": 163
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gobbt50guKw",
+     "title": "Debussy: Children's Corner, CD 119: V. The Little Shepherd",
+     "channel": null,
+     "duration_s": 120
+    }
+   ]
+  },
+  {
+   "id": "debussy_l113_6",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Children's Corner, L. 113",
+   "movement": "Golliwogg's Cakewalk",
+   "catalog": "L. 113",
+   "score": {
+    "repo": "DCMLab/debussy_childrens_corner",
+    "commit": "f4bf168540a369a360550c9136fe2954cc8402d5",
+    "path": "MS3/l113-06_childrens_golliwoggs.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l113_6_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l113_6_h2",
+     "measures": [
+      48,
+      55
+     ],
+     "bars": "49-56"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=p5Rhv1E3tEM",
+     "title": "Seong-Jin Cho - Debussy: Golliwog's Cakewalk (Children's Corner, L. 113)",
+     "channel": null,
+     "duration_s": 178
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=UdJvHYHZnZc",
+     "title": "Debussy - Golliwogg's Cakewalk (from Children's Corner) - Cyprien Katsaris Piano (Live)",
+     "channel": null,
+     "duration_s": 177
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=uy56HkuxJ1o",
+     "title": "Evgeny Kissin - Debussy: Golliwog's Cakewalk from Children's Corner, L. 113 No. 6",
+     "channel": null,
+     "duration_s": 185
+    }
+   ]
+  },
+  {
+   "id": "debussy_l66_1",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Deux arabesques, L. 66",
+   "movement": "Arabesque No. 1",
+   "catalog": "L. 66",
+   "score": {
+    "repo": "DCMLab/debussy_deux_arabesques",
+    "commit": "acf40ce6ec0da1175c767bfaef4b5fde63f3d7e4",
+    "path": "MS3/l066-01_arabesques_premiere.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l66_1_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l66_1_h2",
+     "measures": [
+      48,
+      55
+     ],
+     "bars": "49-56"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=cVYH-7QGE-A",
+     "title": "Debussy - Arabesque No. 1",
+     "channel": "Rousseau",
+     "duration_s": 315
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JCTQTp1PdnA",
+     "title": "Maria João Pires | Claude Debussy: Arabesque No. 1",
+     "channel": "Menuhin Festival Gstaad",
+     "duration_s": 281
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Ind6GMuIEeA",
+     "title": "2 Arabesques, L. 66: No. 1 in E Major",
+     "channel": "Noriko Ogawa - Topic",
+     "duration_s": 305
+    }
+   ]
+  },
+  {
+   "id": "debussy_l66_2",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Deux arabesques, L. 66",
+   "movement": "Arabesque No. 2",
+   "catalog": "L. 66",
+   "score": {
+    "repo": "DCMLab/debussy_deux_arabesques",
+    "commit": "acf40ce6ec0da1175c767bfaef4b5fde63f3d7e4",
+    "path": "MS3/l066-02_arabesques_deuxieme.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l66_2_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l66_2_h2",
+     "measures": [
+      56,
+      63
+     ],
+     "bars": "57-64"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=KAFZ-yLjca4",
+     "title": "Debussy Arabesque No.2 - P. Barton FEURICH 218 harmonic pedal piano",
+     "channel": "Paul Barton",
+     "duration_s": 223
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KKHeEw7whUQ",
+     "title": "Debussy - Arabesque No. 2 (Ciccolini)",
+     "channel": "ClassicalScores",
+     "duration_s": 193
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=9Fle2CP8gR0",
+     "title": "Debussy - Arabesque No.1 and No.2",
+     "channel": "Top Classical Music",
+     "duration_s": 470
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_1",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 1 (danseuses)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-01_preludes_danseuses.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_1_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_1_h2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=n3gol6a2CPQ",
+     "title": "Danseuses de Delphes (Prelude 1 / Book 1) - Claude Debussy (w/ score)",
+     "channel": "Ariel Jara",
+     "duration_s": 194
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=CWdr3f6gu4A",
+     "title": "Debussy: Préludes, Book 1, CD 125: I. Danseuses de Delphes",
+     "channel": "Daniel Barenboim",
+     "duration_s": 213
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KzikhRTWDKI",
+     "title": "Artis Wodehouse pianist Debussy Prelude Les fées sont d'exquises danseuses",
+     "channel": "Artis Wodehouse",
+     "duration_s": 166
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_2",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 2 (voiles)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-02_preludes_voiles.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_2_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_2_h2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=FVV0jkZC4jI",
+     "title": "Debussy - Voiles",
+     "channel": "allarmunumralla",
+     "duration_s": 222
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=VrVyQhUM5C4",
+     "title": "Michelangeli - Debussy - Voiles",
+     "channel": "caprottimusic",
+     "duration_s": 277
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=a15gE1qu30c",
+     "title": "Anna Tsybuleva plays Claude Debussy \"Voiles\"",
+     "channel": "Anna Tsybuleva",
+     "duration_s": 240
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_3",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 3 (vent)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-03_preludes_vent.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_3_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_3_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=deR7Je457aw",
+     "title": "Michelangeli - Debussy - Ce qu'a vu le vent d'Ouest",
+     "channel": "caprottimusic",
+     "duration_s": 236
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=yMO5MjskewU",
+     "title": "Debussy. Preludios. Libro I. Preludio nº 3 Le vent dans la plaine",
+     "channel": "Musicnetmaterials",
+     "duration_s": 152
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=zaDFh5EFPto",
+     "title": "Claude Debussy : Ce qu'a vu le vent d'Ouest (Nour Ayadi)",
+     "channel": "France Musique concerts",
+     "duration_s": 207
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_4",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 4 (sons)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-04_preludes_sons.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_4_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_4_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=SPT_Yz4T4B4",
+     "title": "Debussy: Préludes / Book 1, L.117: 4. Les sons et les parfums tournent dans l'air du soir (Live)",
+     "channel": "Krystian Zimerman - Topic",
+     "duration_s": 235
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=0ka61YBmOD0",
+     "title": "C. Debussy - Prelude No.4: Les sons et les parfums tournent dans l'air du soir - Krystian Zimerman",
+     "channel": "EvaYoungPianist",
+     "duration_s": 236
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1gUFEdVTOxo",
+     "title": "Debussy: Preludes for Piano, Book I: \"Les sons et les parfums tournent dans l'air du soir\"",
+     "channel": "Paul Jacobs - Topic",
+     "duration_s": 277
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_5",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 5 (collines)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-05_preludes_collines.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_5_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_5_h2",
+     "measures": [
+      40,
+      47
+     ],
+     "bars": "41-48"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=Cv3m9r2w7HA",
+     "title": "Michelangeli - Debussy - Les collines d'Anacapri",
+     "channel": "caprottimusic",
+     "duration_s": 210
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=WFfXnhJ5GzU",
+     "title": "Debussy. Preludios. Libro I. Preludio nº 5 Les collines d'Anacapri",
+     "channel": "Musicnetmaterials",
+     "duration_s": 179
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Y5WsXqMQjFk",
+     "title": "Debussy: Preludes for Piano, Book I: Les Collines d' Anacapri",
+     "channel": "Paul Jacobs - Topic",
+     "duration_s": 195
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_6",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 6 (pas)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-06_preludes_pas.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_6_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_6_h2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=5ZpysYzdIrk",
+     "title": "Debussy “Des pas sur la neige” P. Barton FEURICH HP piano",
+     "channel": "Paul Barton",
+     "duration_s": 287
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=fFijt5NSg04",
+     "title": "Sokolov - Debussy: Prélude \"Des pas sur la neige\", L 117/6",
+     "channel": "Takeshi Ryougi",
+     "duration_s": 240
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Iq0x_gM8tZg",
+     "title": "Daniel Barenboim: Debussy - Des pas sur la neige (Préludes - Book I)",
+     "channel": "EuroArtsChannel",
+     "duration_s": 280
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_7",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 7 (ce)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-07_preludes_ce.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_7_h1",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "22-29"
+    },
+    {
+     "id": "debussy_l117_7_h2",
+     "measures": [
+      48,
+      55
+     ],
+     "bars": "44-51"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=deR7Je457aw",
+     "title": "Michelangeli - Debussy - Ce qu'a vu le vent d'Ouest",
+     "channel": "caprottimusic",
+     "duration_s": 236
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rybgaafCL-0",
+     "title": "Claude Debussy : Prélude VII, \"Ce qu'a vu le vent d'ouest\" (Gianluca Cascioli, piano)",
+     "channel": "CONCINNITAS1",
+     "duration_s": 211
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=sQznwleUNww",
+     "title": "Debussy: Préludes / Book 1, L.117: 7. Ce qu'a vu le vent d'ouest (Live)",
+     "channel": "Krystian Zimerman - Topic",
+     "duration_s": 194
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_8",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 8 (fille)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-08_preludes_fille.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_8_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_8_h2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=3uAA1NbLzG4",
+     "title": "ABRSM 2025 & 2026 - Grade 8 Piano Exam - B:1 ~ La fille aux cheveux de lin ~ Claude Debussy",
+     "channel": "Master Keyz",
+     "duration_s": 201
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KYLjHziapRs",
+     "title": "Debussy. Preludios. Libro I. Preludio nº 8 La fille aux cheveux de lin",
+     "channel": "Musicnetmaterials",
+     "duration_s": 176
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=KmXKSz38g88",
+     "title": "Debussy: Préludes, Book 1, CD 125: VIII. La fille aux cheveux de lin",
+     "channel": "Daniel Barenboim",
+     "duration_s": 152
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_9",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 9 (serenade)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-09_preludes_serenade.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_9_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_9_h2",
+     "measures": [
+      72,
+      79
+     ],
+     "bars": "73-80"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=8dzToTknolk",
+     "title": "Michelangeli - Debussy - La Serenade interrompue",
+     "channel": "caprottimusic",
+     "duration_s": 181
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=1viUagdHYRA",
+     "title": "Ständchen (Serenade) | SCHUBERT | Luke Faulkner",
+     "channel": "Luke Faulkner",
+     "duration_s": 246
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=pELZ7uJbFU8",
+     "title": "Debussy “Serenade for the Doll” Paul Barton, FEURICH HP piano",
+     "channel": "Paul Barton",
+     "duration_s": 178
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_10",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 10 (cathedrale)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-10_preludes_cathedrale.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_10_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_10_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=9tWacxTF7rk",
+     "title": "Debussy: Preludes for Piano, Book I: La Cathedrale engloutie",
+     "channel": "Paul Jacobs - Topic",
+     "duration_s": 373
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=b7vYNSlp_bo",
+     "title": "Préludes, Book 1, L. 117: No. 10: La cathedrale engloutie",
+     "channel": "François-Joël Thiollier - Topic",
+     "duration_s": 353
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_11",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 11 (danse)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-11_preludes_danse.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_11_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_11_h2",
+     "measures": [
+      40,
+      47
+     ],
+     "bars": "41-48"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=n3gol6a2CPQ",
+     "title": "Danseuses de Delphes (Prelude 1 / Book 1) - Claude Debussy (w/ score)",
+     "channel": "Ariel Jara",
+     "duration_s": 194
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=GFrsOfSBkOc",
+     "title": "Michelangeli - Debussy - Danseuse de Delphes",
+     "channel": "caprottimusic",
+     "duration_s": 222
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Vc32-bFg80Y",
+     "title": "Debussy. Preludios. Libro I. Preludio nº 11 La danse de Puck",
+     "channel": "Musicnetmaterials",
+     "duration_s": 175
+    }
+   ]
+  },
+  {
+   "id": "debussy_l117_12",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 1, L. 117",
+   "movement": "No. 12 (minstrels)",
+   "catalog": "L. 117",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l117-12_preludes_minstrels.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l117_12_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l117_12_h2",
+     "measures": [
+      48,
+      55
+     ],
+     "bars": "49-56"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=Jt_KjsVzoLc",
+     "title": "BORIS BERMAN plays C. DEBUSSY \"Minstrels\" Prelude Libro I No 12",
+     "channel": "nertamanagement",
+     "duration_s": 163
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HX065QRAtPM",
+     "title": "Debussy. Preludios. Libro I. Preludio nº 12 Minstrels",
+     "channel": "Musicnetmaterials",
+     "duration_s": 135
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nhleaHWt3ww",
+     "title": "Michelangeli - Debussy - Minstrels",
+     "channel": "caprottimusic",
+     "duration_s": 158
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_1",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 1 (brouillards)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-01_preludes_brouillards.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_1_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_1_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=GBVYNIttXmo",
+     "title": "Debussy Preludios Segundo Libro  Preludio 1. Brouillards. Partitura. Audición.",
+     "channel": "Musicnetmaterials",
+     "duration_s": 206
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8kVt_-WPsBg",
+     "title": "Debussy Préludes • Brouillards • Anna Tsybuleva",
+     "channel": "Knight Classical ",
+     "duration_s": 217
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-Eg1V4j9nVQ",
+     "title": "Debussy \"Brouillards\" n°1 from the 2nd book of Preludes",
+     "channel": "cernat huillet",
+     "duration_s": 237
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_2",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 2 (feuilles)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-02_preludes_feuilles.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_2_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_2_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=IXv4hJ-v9Vo",
+     "title": "Debussy Preludios Segundo Libro  Preludio 2. Feuilles mortes. Partitura. Audición.",
+     "channel": "Musicnetmaterials",
+     "duration_s": 234
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xTakp9nxroI",
+     "title": "DEBUSSY Feuilles mortes - Célimène DAUDET, piano",
+     "channel": "Célimène Daudet",
+     "duration_s": 202
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=XWiuzOLOPgQ",
+     "title": "Debussy Préludes • Feuilles mortes • Anna Tsybuleva",
+     "channel": "Knight Classical ",
+     "duration_s": 185
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_3",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 3 (puerta)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-03_preludes_puerta.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_3_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_3_h2",
+     "measures": [
+      40,
+      47
+     ],
+     "bars": "41-48"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=fnQDAR83K5E",
+     "title": "Watch Chenyin Li play Debussy's Prélude – La Puerta del Vino",
+     "channel": "Pianist Magazine",
+     "duration_s": 249
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gaEBT6deHxY",
+     "title": "Debussy - La puerta del vino",
+     "channel": "allarmunumralla",
+     "duration_s": 221
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=L3d9_5eNG0w",
+     "title": "Debussy Préludes • La puerta del Vino • Anna Tsybuleva",
+     "channel": "Knight Classical ",
+     "duration_s": 191
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_5",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 5 (bruyeres)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-05_preludes_bruyeres.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_5_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_5_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=o5M6suerhRg",
+     "title": "C. Debussy - Prelude no. 5, Book 2: \"Bruyeres\"",
+     "channel": "Listen to musical notes",
+     "duration_s": 176
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_6",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 6 (general)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-06_preludes_general.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_6_h1",
+     "measures": [
+      1,
+      8
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_6_h2",
+     "measures": [
+      49,
+      56
+     ],
+     "bars": "49-56"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=-In9hXI_8vM",
+     "title": "DEBUSSY General Lavine eccentric - Célimène DAUDET, piano",
+     "channel": "Célimène Daudet",
+     "duration_s": 183
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qe_LM0nvpf0",
+     "title": "Debussy - Prelude General  Lavine - eccentric",
+     "channel": "Irina Morgulis",
+     "duration_s": 173
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kRAb6omcAnU",
+     "title": "Debussy: Préludes - Book 2, L.123: 6. \"General Lavine\" - eccentric (Live)",
+     "channel": "Krystian Zimerman - Topic",
+     "duration_s": 158
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_7",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 7 (terrasse)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-07_preludes_terrasse.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_7_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_7_h2",
+     "measures": [
+      24,
+      31
+     ],
+     "bars": "25-32"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=r8J2dvpmyE0",
+     "title": "Debussy: Preludes for Piano, Book II: La Terrasse des audiences du clair de lune",
+     "channel": "Paul Jacobs - Topic",
+     "duration_s": 328
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=pOX46MTQUIQ",
+     "title": "Claude Debussy - Prelude, La terrasse des audiences du clair de lune, Milton Stern, piano - acetate",
+     "channel": "Greg Sandell",
+     "duration_s": 216
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=e_T6K3kba4o",
+     "title": "Debussy Preludio 7 II  La terrasse des audiences du clair de lune. Partitura. Audición.",
+     "channel": "Musicnetmaterials",
+     "duration_s": 270
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_8",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 8 (ondine)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-08_preludes_ondine.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_8_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_8_h2",
+     "measures": [
+      40,
+      47
+     ],
+     "bars": "41-48"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=ZAqj2NrCfg0",
+     "title": "Debussy. Piano. Preludes. Libro II Preludio 8. Ondine. Partitura. Audición.",
+     "channel": "Musicnetmaterials",
+     "duration_s": 203
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=6bZvyztT8lk",
+     "title": "Debussy: Ondine (Préludes for Piano, Book 2) played by Ben Schoeman",
+     "channel": "Ben Schoeman piano",
+     "duration_s": 218
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5WEB_uMqQyg",
+     "title": "Seong-Jin Cho - Ravel: Gaspard de la Nuit: I. Ondine (Live from Carnegie Hall)",
+     "channel": "Deutsche Grammophon - DG",
+     "duration_s": 387
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_9",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 9 (hommage)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-09_preludes_hommage.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_9_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_9_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=a1NPxinW7Eo",
+     "title": "Debussy. Piano. Preludes. Libro II Preludio 9.Hommage a S. Pickwick Esq. P.P.M.P.C.",
+     "channel": "Musicnetmaterials",
+     "duration_s": 144
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=oEOXlAldNtY",
+     "title": "Debussy - Hommage a S. Pickwick Esq. P.P.M.P.C. (Prelude Book 2, No, 9)",
+     "channel": "yağız",
+     "duration_s": 146
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ViHQc5JonqY",
+     "title": "Debussy, Hommage à Haydn (mai 1909)",
+     "channel": "huakinthoi",
+     "duration_s": 147
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_10",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 10 (canope)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-10_preludes_canope.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_10_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_10_h2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=z0CsXLZJ2qk",
+     "title": "Debussy - Canope Prélude  - Roland Grlica, piano",
+     "channel": null,
+     "duration_s": 168
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-LmhvNdbN7A",
+     "title": "Debussy. Piano. Preludes. Libro II Preludio 10. Canope. Partitura. Audición.",
+     "channel": null,
+     "duration_s": 193
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=zDicZxLP2R4",
+     "title": "Debussy: Canope",
+     "channel": null,
+     "duration_s": 232
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_11",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 11 (tierces)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-11_preludes_tierces.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_11_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_11_h2",
+     "measures": [
+      72,
+      79
+     ],
+     "bars": "73-80"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=MyRqsr_1ieg",
+     "title": "C. Debussy: Les tierces alternées / Alfonso Gómez, piano",
+     "channel": "agomezmusic",
+     "duration_s": 165
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=wRnXFhpDZ9s",
+     "title": "Debussy \"Les tierces alternées\" n°11 from the 2nd book of Preludes",
+     "channel": "cernat huillet",
+     "duration_s": 195
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=pHR0VyEKOqs",
+     "title": "Debussy - Les tierces alternées",
+     "channel": "allarmunumralla",
+     "duration_s": 168
+    }
+   ]
+  },
+  {
+   "id": "debussy_l123_12",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Preludes, Book 2, L. 123",
+   "movement": "No. 12 (feux)",
+   "catalog": "L. 123",
+   "score": {
+    "repo": "DCMLab/debussy_preludes",
+    "commit": "1d3d5d2fad9bc80029bce10aa8af486efe983b7f",
+    "path": "MS3/l123-12_preludes_feux.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l123_12_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l123_12_h2",
+     "measures": [
+      48,
+      55
+     ],
+     "bars": "49-56"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=SZ0kqHUbvTc",
+     "title": "Debussy Prelude Feux d'artifice  & Chopin Scherzo #2. Op. 31 by Bella Chen",
+     "channel": "GulabyanPiano",
+     "duration_s": 951
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BQ35FyszOeY",
+     "title": "Angel Stanislav Wang: DEBUSSY \"Feux d'artifice\" from Préludes, Book II – CLIBURN SCORE & SOUND",
+     "channel": "The Cliburn",
+     "duration_s": 306
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=WHG9afAjpwM",
+     "title": "Debussy \"Feux d'Artifice\" n°12 from the 2nd book of Preludes",
+     "channel": "cernat huillet",
+     "duration_s": 342
+    }
+   ]
+  },
+  {
+   "id": "debussy_l100_1",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Estampes, L. 100",
+   "movement": "No. 1 (pagode)",
+   "catalog": "L. 100",
+   "score": {
+    "repo": "DCMLab/debussy_estampes",
+    "commit": "7fff184fb6a24eaeb9923c69fe5ae058db92f29a",
+    "path": "MS3/l100-01_estampes_pagode.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l100_1_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l100_1_h2",
+     "measures": [
+      40,
+      47
+     ],
+     "bars": "41-48"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=Uy-7JeBINNI",
+     "title": "Debussy Estampes \"Pagodes\"--Performed by ChopinLisztian",
+     "channel": "C.L Piano",
+     "duration_s": 352
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=hcvsm8sr9Uk",
+     "title": "Debussy - Estampes L.100 - Pagodes - Mia Pečnik Piano",
+     "channel": "Art Of Sound And Vision",
+     "duration_s": 345
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lswHSnJ0Rlw",
+     "title": "Debussy, Estampes (1903) - 1. Pagodes",
+     "channel": "huakinthoi",
+     "duration_s": 306
+    }
+   ]
+  },
+  {
+   "id": "debussy_l100_2",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Estampes, L. 100",
+   "movement": "No. 2 (soiree)",
+   "catalog": "L. 100",
+   "score": {
+    "repo": "DCMLab/debussy_estampes",
+    "commit": "7fff184fb6a24eaeb9923c69fe5ae058db92f29a",
+    "path": "MS3/l100-02_estampes_soiree.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l100_2_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l100_2_h2",
+     "measures": [
+      64,
+      71
+     ],
+     "bars": "65-72"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=-we9YBBH2jM",
+     "title": "Debussy plays Debussy - Estampes: No. 2. La soiree dans Grenade (Evening in Granada)",
+     "channel": "Milbourn Music [Scores]",
+     "duration_s": 334
+    }
+   ]
+  },
+  {
+   "id": "debussy_l100_3",
+   "set": "heldout",
+   "composer": "Debussy",
+   "work": "Estampes, L. 100",
+   "movement": "No. 3 (jardins)",
+   "catalog": "L. 100",
+   "score": {
+    "repo": "DCMLab/debussy_estampes",
+    "commit": "7fff184fb6a24eaeb9923c69fe5ae058db92f29a",
+    "path": "MS3/l100-03_estampes_jardins.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "debussy_l100_3_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "debussy_l100_3_h2",
+     "measures": [
+      72,
+      79
+     ],
+     "bars": "73-80"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=_dFCHx2C6vc",
+     "title": "Debussy - Estampes L.100 - Jardins sous la pluie - Mia Pečnik, piano",
+     "channel": "Art Of Sound And Vision",
+     "duration_s": 232
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=yV7Z3j7WPvo",
+     "title": "Debussy: Estampes \"Jardins sous la pluie\"",
+     "channel": "Kawaz",
+     "duration_s": 246
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=w-1ERRRUM-c",
+     "title": "Debussy: Estampes - Jardins sous la Pluie (Gieseking)",
+     "channel": "Pianoplayer002",
+     "duration_s": 199
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n1",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "1. Molto sostenuto",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n01.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n1_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=ihoHgwMN530",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 1, Molto sostenuto",
+     "channel": "Ferenc Bognar - Topic",
+     "duration_s": 85
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=YLyQR5HK4jI",
+     "title": "Béla Bartók | 14 Bagatelles, Op. 6: No. 1, Molto Sostenuto | performed by Faraz Haider",
+     "channel": "Faraz Haider",
+     "duration_s": 65
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MYG3vRjXmY4",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 1: Molto Sostenuto",
+     "channel": "Terry Eder - Topic",
+     "duration_s": 96
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n2",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "2. Allegro giocoso",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n02.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n2_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n2_h2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=BXtfnXWjGGI",
+     "title": "Bagatelle, Op. 6, No. 2 by Bartók",
+     "channel": "Margaret Denton Piano",
+     "duration_s": 51
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=K4d2Pd_phYo",
+     "title": "Bella Bartok Bagatelle, Op.6 No.2 — Charlotte Hayes (age 12)",
+     "channel": "Charlotte Hayes Piano",
+     "duration_s": 56
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=gqD271yX5vs",
+     "title": "AMEB Piano Series 19 Grade 7 D1 Bartok Bagatelle Op.6 No.2",
+     "channel": "Alan Chan",
+     "duration_s": 63
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n3",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "3. Andante",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n03.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n3_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n3_h2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=-QcXSoh3wHg",
+     "title": "Bela Bartok 14 Bagatelles Op. 6 No. 3",
+     "channel": "PianoPracticeDiary",
+     "duration_s": 41
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=yu1fJcL4qbE",
+     "title": "Béla Bartók - 14 Bagatelles, op. 6 No. 3. Andante | Piano [OLD VERSION - See Description for Update]",
+     "channel": "Piano Path",
+     "duration_s": 67
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qDLHNPCUcOk",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 3. Andante",
+     "channel": "Andreas Bach - Topic",
+     "duration_s": 62
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n4",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "4. Grave",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n04.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n4_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=szBX0uLtuzI",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 4. Grave",
+     "channel": "Sylvia Parker - Topic",
+     "duration_s": 54
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BL5_KNfBEFE",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 4. Grave",
+     "channel": "Andreas Bach - Topic",
+     "duration_s": 88
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=3VyqPK9YNI8",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 4, Grave",
+     "channel": "Ferenc Bognar - Topic",
+     "duration_s": 86
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n5",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "5. Vivo",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n05.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n5_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n5_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=oL5Z64j2rBM",
+     "title": "Bartok - Bagatelle, Op. 6 No. 5",
+     "channel": null,
+     "duration_s": 71
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=CmHS132ql94",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 5. Vivo",
+     "channel": null,
+     "duration_s": 67
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-VgwUuXK1Nw",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 5. Vivo",
+     "channel": null,
+     "duration_s": 80
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n6",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "6. Lento",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n06.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n6_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n6_h2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=sBhgmw5Rq-Y",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 6. Lento",
+     "channel": "Andreas Bach - Topic",
+     "duration_s": 103
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n7",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "7. Allegretto molto capriccioso",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n07.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n7_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n7_h2",
+     "measures": [
+      48,
+      55
+     ],
+     "bars": "49-56"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=XmsrZySxBqA",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 7. Allegretto molto capriccioso",
+     "channel": "Andreas Bach - Topic",
+     "duration_s": 145
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=qYKDWO_G4K0",
+     "title": "14 Bagatelles, Op.6, Sz. 38: No. 7. Allegretto molto capriccioso",
+     "channel": "Claudio Colombo",
+     "duration_s": 139
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Wd5-vp5gS-Q",
+     "title": "【HKYPA】HKSMF 126 Graded Piano Solo｜Bartok《Bagatelles, Op 6 No 1 and No 7》｜ Ming Kwong",
+     "channel": "HKYPA",
+     "duration_s": 214
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n8",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "8. Andante sostenuto",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n08.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n8_h1",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=aquYGdiOR8w",
+     "title": "Bartok - 14 Bagatelles, Op.6 - no 8. Jesse Bruce Fournier (piano)",
+     "channel": "Jesse Fournier",
+     "duration_s": 93
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rCm6TGM7lyQ",
+     "title": "14 Bagatelles, Op.6, Sz. 38: No. 8. Andante sostenuto",
+     "channel": "Claudio Colombo",
+     "duration_s": 143
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Qy-K8pavVMw",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 8, Andante sostenuto",
+     "channel": "Francesco Pasqualotto - Topic",
+     "duration_s": 130
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n9",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "9. Allegretto grazioso",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n09.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n9_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n9_h2",
+     "measures": [
+      32,
+      39
+     ],
+     "bars": "33-40"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=nK7zewD7sPc",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 9: Allegretto Grazioso",
+     "channel": "Terry Eder - Topic",
+     "duration_s": 135
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=0zN3XyXWW4g",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 9, Allegretto grazioso",
+     "channel": "Ferenc Bognar - Topic",
+     "duration_s": 135
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=_LbGoJLKj4U",
+     "title": "14 Bagatelles, Op.6, Sz. 38: No. 9. Allegretto grazioso",
+     "channel": "Claudio Colombo",
+     "duration_s": 191
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n10",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "10. Allegro",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n10.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n10_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n10_h2",
+     "measures": [
+      40,
+      47
+     ],
+     "bars": "41-48"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=7iUmw79AbeY",
+     "title": "Bartok Fourteen Bagatelles Op. 6 No. 10",
+     "channel": "Serena Young",
+     "duration_s": 154
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=G0ZwW6umqoY",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 10. Allegro",
+     "channel": "Jenő Jandó - Topic",
+     "duration_s": 140
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=khdAHY4SXnE",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 10. Allegro",
+     "channel": "Andreas Bach - Topic",
+     "duration_s": 159
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n11",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "11. Allegretto molto rubato",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n11.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n11_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n11_h2",
+     "measures": [
+      40,
+      47
+     ],
+     "bars": "41-48"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=8RERXyJtyi0",
+     "title": "Bela Bartok, Bagatelles op. 6 (Nr 11 et 14)",
+     "channel": "David Samuel Baltuch",
+     "duration_s": 267
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=x5i7sn-aTfs",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 11, Allegretto molto rubato",
+     "channel": "Francesco Pasqualotto - Topic",
+     "duration_s": 130
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n12",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "12. Rubato",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n12.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n12_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n12_h2",
+     "measures": [
+      16,
+      23
+     ],
+     "bars": "17-24"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=L0jM-E7h9ic",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 12, Rubato",
+     "channel": "Ferenc Bognar - Topic",
+     "duration_s": 259
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=VIDcXGPZ9gw",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 12, Rubato",
+     "channel": "Orion Weiss - Topic",
+     "duration_s": 217
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=EZd6t2b5_gU",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 12. Rubato",
+     "channel": "Andreas Bach - Topic",
+     "duration_s": 333
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n13",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "13. Elle est morte",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n13.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n13_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n13_h2",
+     "measures": [
+      8,
+      15
+     ],
+     "bars": "9-16"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=4ZkK3VjozjE",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 13. (Elle est morte…) : Lento funebre",
+     "channel": "Andreas Bach - Topic",
+     "duration_s": 135
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Ip5cavFlJPM",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 13. (Elle est morte…) : Lento funebre",
+     "channel": "Jenő Jandó - Topic",
+     "duration_s": 126
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FV_xMA8Uhkw",
+     "title": "14 Bagatelles, Op. 6, Sz. 38: No. 13: Elle Est Morte: Lento Funebre",
+     "channel": "Terry Eder - Topic",
+     "duration_s": 152
+    }
+   ]
+  },
+  {
+   "id": "bartok_op6n14",
+   "set": "heldout",
+   "composer": "Bartok",
+   "work": "14 Bagatelles, Op. 6",
+   "movement": "14. Valse: ma mie quie danse",
+   "catalog": "Op. 6",
+   "score": {
+    "repo": "DCMLab/bartok_bagatelles",
+    "commit": "c6221f6ecb4dbcd476e827f6bf8705bdcb15c8a9",
+    "path": "MS3/op06n14.mscx",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "phrases": [
+    {
+     "id": "bartok_op6n14_h1",
+     "measures": [
+      0,
+      7
+     ],
+     "bars": "1-8"
+    },
+    {
+     "id": "bartok_op6n14_h2",
+     "measures": [
+      104,
+      111
+     ],
+     "bars": "105-112"
+    }
+   ],
+   "recordings": [
+    {
+     "url": "https://www.youtube.com/watch?v=4CJmWZP1hB8",
+     "title": "Piotr Anderszewski – Bartók: 14 Bagatelles, Op. 6, Sz. 38: No. 14, Valse. Ma mie qui danse - Presto",
+     "channel": "Warner Classics",
+     "duration_s": 129
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ksDSyIpS4VU",
+     "title": "14 Bagatelles, Op. 6, BB 50: No. 14. Valse (M'amie qui danse…) : Presto",
+     "channel": "Andreas Bach - Topic",
+     "duration_s": 138
+    }
+   ]
+  }
+ ]
+}

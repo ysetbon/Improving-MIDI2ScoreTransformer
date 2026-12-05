@@ -42,3 +42,65 @@ Grieg | Lyric Pieces, Op. 43 | 6. To Spring | reserve
 Tchaikovsky | The Seasons, Op. 37a | 4. April: Snowdrop | reserve
 Tchaikovsky | The Seasons, Op. 37a | 1. January: At the Fireside | reserve
 Debussy | Suite bergamasque, L. 75 | 1. Prélude | reserve
+# heldout2: proposed extra held-out pieces (2026-12-05, laptop, data/heldout2_manifest.json); the lead decides
+# whether they join held-out. Listed now so no training data can use them in the meantime.
+Dvorak | Silhouettes, Op. 8 | 1. Allegro feroce | heldout2
+Dvorak | Silhouettes, Op. 8 | 2. Andantino | heldout2
+Dvorak | Silhouettes, Op. 8 | 3. Allegretto | heldout2
+Dvorak | Silhouettes, Op. 8 | 4. Vivace | heldout2
+Dvorak | Silhouettes, Op. 8 | 5. Presto | heldout2
+Dvorak | Silhouettes, Op. 8 | 6. Poco sostenuto | heldout2
+Dvorak | Silhouettes, Op. 8 | 7. Allegro | heldout2
+Dvorak | Silhouettes, Op. 8 | 8. Allegretto | heldout2
+Dvorak | Silhouettes, Op. 8 | 9. Allegro | heldout2
+Dvorak | Silhouettes, Op. 8 | 10. Allegretto grazioso | heldout2
+Dvorak | Silhouettes, Op. 8 | 11. Allegro moderato | heldout2
+Dvorak | Silhouettes, Op. 8 | 12. Allegro feroce | heldout2
+Debussy | Children's Corner, L. 113 | Doctor Gradus ad Parnassum | heldout2
+Debussy | Children's Corner, L. 113 | Jimbo's Lullaby | heldout2
+Debussy | Children's Corner, L. 113 | Serenade for the Doll | heldout2
+Debussy | Children's Corner, L. 113 | The Snow is Dancing | heldout2
+Debussy | Children's Corner, L. 113 | The Little Shepherd | heldout2
+Debussy | Children's Corner, L. 113 | Golliwogg's Cakewalk | heldout2
+Debussy | Deux arabesques, L. 66 | Arabesque No. 1 | heldout2
+Debussy | Deux arabesques, L. 66 | Arabesque No. 2 | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 1 (danseuses) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 2 (voiles) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 3 (vent) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 4 (sons) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 5 (collines) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 6 (pas) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 7 (ce) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 8 (fille) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 9 (serenade) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 10 (cathedrale) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 11 (danse) | heldout2
+Debussy | Preludes, Book 1, L. 117 | No. 12 (minstrels) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 1 (brouillards) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 2 (feuilles) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 3 (puerta) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 5 (bruyeres) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 6 (general) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 7 (terrasse) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 8 (ondine) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 9 (hommage) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 10 (canope) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 11 (tierces) | heldout2
+Debussy | Preludes, Book 2, L. 123 | No. 12 (feux) | heldout2
+Debussy | Estampes, L. 100 | No. 1 (pagode) | heldout2
+Debussy | Estampes, L. 100 | No. 2 (soiree) | heldout2
+Debussy | Estampes, L. 100 | No. 3 (jardins) | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 1. Molto sostenuto | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 2. Allegro giocoso | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 3. Andante | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 4. Grave | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 5. Vivo | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 6. Lento | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 7. Allegretto molto capriccioso | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 8. Andante sostenuto | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 9. Allegretto grazioso | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 10. Allegro | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 11. Allegretto molto rubato | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 12. Rubato | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 13. Elle est morte | heldout2
+Bartok | 14 Bagatelles, Op. 6 | 14. Valse: ma mie quie danse | heldout2
