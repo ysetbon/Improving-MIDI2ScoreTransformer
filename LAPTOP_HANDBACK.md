@@ -106,3 +106,4 @@ Not kept.
 - Result: `data/heldout2_manifest.json` (local; `data/` rule) with 60 pieces, 116 phrases (8-bar, 2 per piece).
 - The 60 pieces are appended to the laptop's `data/test_pieces.txt` as set `heldout2`, so no training manifest can take them. This file is under `data/` and so not committed: please add the same rows on the branch (regenerate with the script, or ask for the lines). Both training manifests still pass with the rows added.
 - Next on the laptop: build them into a separate data root and have the user check them on the review page, as for the original test set. Nothing is scored on them until the lead decides how they join held-out (and every compared version is rescored on the new set).
+- Built (`build_data.py --manifest data/heldout2_manifest.json --data data/_heldout2`): 116 phrases, 98 ok, 18 needs_check. Review page `data/_heldout2/review/index.html`, waiting for the user's check. No model has been run on them.
