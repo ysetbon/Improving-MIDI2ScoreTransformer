@@ -80,3 +80,16 @@ Fixed: Bach BWV 812 p1 95% to 10%, Chopin op. 28/4 p1 94% to 1%, Chopin op. 40/1
 Mean NoteDuration 56.06% to 42.85%. Overall verdict from `compare.py`: CLEAR WIN.
 
 **Next.** One held-out run, on the laptop (`LAPTOP_TASKS.md`, step 5): the held-out baseline first, then this candidate, then `compare.py`, which prints only totals.
+
+## 2026-12-05: version 3 on held-out (one run, laptop): CLEAR WIN, kept
+
+Run once on the laptop (`LAPTOP_TASKS.md` step 5; WSL Ubuntu 24.04). Totals only, as printed by `compare.py --set heldout baseline metric_v3`:
+
+| Error | Won / lost / tied | Mean (baseline, metric_v3) | Mean difference | Verdict |
+| --- | --- | --- | --- | --- |
+| MUSTER MeanER | 2 / 3 / 22 | 6.090, 6.149 | +0.059 (SE 0.048) | no clear difference |
+| ScoreSim NoteDuration | 6 / 0 / 21 | 61.674, 48.836 | -12.838 points (SE 5.168) | clear win |
+
+No failed phrases either side. Overall verdict: **CLEAR WIN**. Same direction and size as on dev (-13.2 NoteDuration), and MeanER unchanged, as expected (MUSTER is scale-invariant).
+
+**Kept.** From now on the baseline is the released checkpoint followed by this rule (`--rule metric_level --margin 0.5`); see `results/lead.md`. Prior, bandwidth and margin are frozen; no further held-out runs of this rule.

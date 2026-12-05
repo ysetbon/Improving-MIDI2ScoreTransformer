@@ -1,13 +1,17 @@
-# Laptop tasks: build the training data
+# Laptop tasks, round 2: ft02 (more training phrases, same recipe)
 
-For a Claude Code session running on the laptop (Windows, RTX 5050), or for a person.
+For the Claude Code session running on the laptop (Windows, RTX 5050), or for a person.
 Read `BRIEF.md` first. Hard rules that matter here:
 
-- Never commit or push anything under `data/`, any recording, MIDI or score file. Only the lead (cloud) session commits.
-- Never open, print or summarise anything about held-out phrases (`data/heldout/`) beyond totals.
-- If a step fails, stop and report the exact error. Do not work around a failure by skipping clean-data checks.
+- Never commit or push anything under `data/` except `data/train_manifest_v2.json`, and never a recording, MIDI, score or checkpoint file.
+- Never open, print or summarise anything about held-out phrases (`data/heldout/`, `data/_eval/*/heldout.json`) beyond the totals `compare.py` prints.
+- One held-out run for ft02, at the end. No second run, no other settings.
+- If a step fails, stop and report the exact error. Do not get round a failure by loosening the clean-data checks.
 
-Run everything from the repository root (`C:\Users\yonatan\Documents\Cursor\Improving-MIDI2ScoreTransformer`) in PowerShell.
+Round 1 (done, see `LAPTOP_HANDBACK.md`): metric_v3 won on held-out and is the new baseline
+(`results/lead.md`). ft01 was not a clear win on held-out.
+
+Run everything from the repository root in PowerShell unless a step says WSL.
 
 ## 1. Get the latest tools
 
@@ -16,69 +20,66 @@ git fetch origin
 git checkout -B claude/modest-curie-yjunnn origin/claude/modest-curie-yjunnn
 ```
 
-## 2. Build the training phrases (YouTube + Transkun on the GPU)
+## 2. The larger phrase manifest
+
+If `data/train_manifest_v2.json` is not there yet, make it from the round-1 manifest, reusing
+its pieces and recordings (the `--mirror` folder is the one used in round 1):
 
 ```
-python build_data.py --manifest data/train_manifest.json --report-name train_report --no-open
+.venv-data\Scripts\python.exe -m tools.fetch.make_train_manifest --mirror <clones folder> --base data/train_manifest.json --out data/train_manifest_v2.json --extend --phrases 16
 ```
 
-This reads `data/train_manifest.json` (about 240 training pieces, none of them a test work), downloads one recording per piece (trying up to three), transcribes it with Transkun on the GPU, and writes phrase folders to `data/train/`. It can be stopped and restarted; downloads and transcriptions are cached. Expect a few hours. Some YouTube downloads fail with 403 or a bot check: that is normal, the next candidate is tried.
+Report the number of pieces and phrases it ends with.
 
-Afterwards, report the last lines it prints (counts of `ok` / `needs_check` per set) and the size of `data/train/`:
-
-```
-(Get-ChildItem data\train -Directory).Count
-```
-
-## 3. One-time WSL setup (skip if `python evaluate.py` already works)
-
-The paper's tools need Linux. In PowerShell **as administrator**:
+## 3. Build and convert
 
 ```
-wsl --install -d Ubuntu-24.04
-```
-
-Restart Windows when asked; open Ubuntu once from the Start menu and choose a user name and password. Then, in normal PowerShell:
-
-```
-wsl -d Ubuntu-24.04 -- sudo apt-get install -y python3-venv python3-dev g++ git
-```
-
-## 4. Convert to the paper's training format
-
-```
+python build_data.py --manifest data/train_manifest_v2.json --report-name train_report_v2 --no-open
 python prepare_training_data.py
 ```
 
-It runs itself inside WSL. It fetches ASAP (the paper's fork and commit) and the ACPAS metadata, chunks ASAP's 822 training performances with the paper's own `chunker.py`, and converts the clean phrases from `data/train/` into `data/train_set/`, leaving unclean ones out. Expect an hour or two the first time.
+Downloads and transcriptions from round 1 are cached, so only new phrase folders are built.
+Report the counts lines both print (`ok` / `needs_check`, `Our phrases: N clean training phrases from M pieces`).
 
-Report the summary lines it prints at the end:
+## 4. Train ft02 (WSL, training venv as in round 1)
 
-- `ASAP: N of 822 training performances have chunks (... pieces)`
-- `Our phrases: N clean training phrases from M pieces.`
-
-## 5. Held-out: baseline, then one candidate (totals only)
-
-The candidate is the metric-level rule (`results/rules.md`, version 3): a clear win on dev. Run each line once:
+Same recipe as ft01; only the data changes:
 
 ```
-python evaluate.py --sets heldout --name baseline
-python evaluate.py --sets heldout --name metric_v3 --rule metric_level --margin 0.5
-python tools/eval/compare.py --set heldout baseline metric_v3
+python tools/train/finetune.py --name ft02 --steps 2000 --eval-every 200 --lr 3e-5 --seed 1234
 ```
 
-Report only what these print (totals, phrases won, mean difference, verdict). Do not open `data/_eval/*/heldout.json` or print anything per phrase. Do not run the candidate a second time or with other settings.
+## 5. Dev: pick one checkpoint
 
-## 6. Hand back
-
-Report back to the lead session (paste into the cloud chat):
-
-1. The counts from steps 2 and 4, and the printed output of step 5.
-2. Any errors, verbatim.
-3. GPU check, from the data-tools environment:
+Score candidate checkpoints on **dev only**, each with the kept rule on top so the weights are
+the only difference from the baseline. First, if `data/_eval/metric_v3/dev.json` does not exist
+on the laptop yet, score the baseline on dev once:
 
 ```
-.venv-data\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '-')"
+python evaluate.py --sets dev --name metric_v3 --rule metric_level --margin 0.5
 ```
 
-Do not send any files unless the lead session asks for a specific one.
+Then for each candidate checkpoint:
+
+```
+python evaluate.py --sets dev --name ft02_s<N> --checkpoint checkpoints/ft02/step<N>.ckpt --rule metric_level --margin 0.5
+python tools/eval/compare.py --set dev metric_v3 ft02_s<N>
+```
+
+Try at most three checkpoints from the validation curve; pick one. If none is a clear win on
+dev against `metric_v3`, stop here and hand back (no held-out run).
+
+## 6. Held-out: one run of the chosen checkpoint
+
+```
+python evaluate.py --sets heldout --name ft02 --checkpoint checkpoints/ft02/step<N>.ckpt --rule metric_level --margin 0.5
+python tools/eval/compare.py --set heldout metric_v3 ft02
+```
+
+## 7. Hand back
+
+Add an ft02 entry to `results/train.md` in the same shape as ft01 (data counts, command,
+curve, dev tables, the chosen step and why, held-out totals and verdict, kept or not), update
+`LAPTOP_HANDBACK.md`, then commit only code, `results/`, `LAPTOP_HANDBACK.md` and
+`data/train_manifest_v2.json`, push to `claude/modest-curie-yjunnn`, and leave a one-line
+comment on the pull request saying it is there.

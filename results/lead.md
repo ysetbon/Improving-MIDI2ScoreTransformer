@@ -45,3 +45,18 @@ python3 evaluate.py --sets dev --name baseline
 **Not yet checked against the paper.** The paper's tables could not be read from the cloud container (arxiv.org is blocked). Next step: compare these numbers with the paper's Table 3 and 4.
 
 **Note.** NoteDuration on full pieces is 56%, the same as on the dev phrases, and per performance it is mostly over 50%. So the halved note values are a property of the model (or of how ScoreSim counts durations), not of short phrases.
+
+## 2026-12-05: new baseline = released checkpoint + metric-level rule v3
+
+The metric-level rule (`results/rules.md`, version 3) won on held-out by a clear margin (NoteDuration -12.8 points, SE 5.2; MeanER no clear difference), so it is kept. The baseline every later candidate is compared against is now the released checkpoint with `--rule metric_level --margin 0.5`, evaluation name `metric_v3`:
+
+| Set | MeanER | NoteDuration |
+| --- | --- | --- |
+| dev (30) | 6.66 | 42.85 |
+| held-out (27) | 6.15 | 48.84 |
+
+A candidate that changes the weights (the train thread) is scored with the same rule on top, so the only difference from the baseline is the weights: `python evaluate.py --name <cand> --checkpoint <ckpt> --rule metric_level --margin 0.5`, then `compare.py --set <set> metric_v3 <cand>`.
+
+**ft01** (`results/train.md`) was compared against the old baseline (no rule) and was not a clear win on held-out, so it is not kept and is not re-run against the new baseline (no second held-out run for a candidate).
+
+**Training data, state on 2026-12-05 (laptop):** ASAP train, 822 of 822 performances chunked (176 pieces); our clean phrases, 534 from 190 pieces (63,597 performance notes), 265 left out by the cleanliness bar. Enough to fine-tune (ft01 trained 2,000 steps and moved dev clearly); ft02 grows our phrases about 4x with the stricter filter.
