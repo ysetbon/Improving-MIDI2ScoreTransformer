@@ -17,7 +17,9 @@ unmatched one to the beat of the nearest matched note in time.
 
 Cleanliness bar (no human checked these phrases, so it is strict): automatic status ok,
 at least 95% of score notes matched, at most 10% extra performance notes, and at least
-97% agreement with parangonar. Anything below is left out, not repaired.
+97% agreement with parangonar; and (added 2026-12-05) mean alignment confidence at least 0.85,
+at most 10% low-confidence notes, and a tempo within 0.5x to 2x of the median of the piece's
+other clean phrases. Anything below is left out, not repaired.
 """
 from __future__ import annotations
 
@@ -32,9 +34,28 @@ import warnings
 from pathlib import Path
 
 MIN_MATCH, MAX_EXTRA, MIN_AGREE = 0.95, 0.10, 0.97
+# Added 2026-12-05 (laptop): alignment confidence and tempo sanity. Chosen by hand from the
+# distribution over training phrases; they drop the 6% least certain of the phrases above.
+MIN_MEAN_CONF, MAX_LOW_CONF_SHARE, TEMPO_RATIO = 0.85, 0.10, (0.5, 2.0)
 
 
-def clean(check: dict) -> str | None:
+def clean(check: dict, piece_tempo: float | None = None) -> str | None:
+    s = check.get("stats") or {}
+    why = clean_basic(check)
+    if why:
+        return why
+    if s.get("mean_confidence", 1.0) < MIN_MEAN_CONF:
+        return f"mean alignment confidence {s.get('mean_confidence')}"
+    if s.get("low_confidence", 0) / max(s.get("matched", 1), 1) > MAX_LOW_CONF_SHARE:
+        return f"low-confidence notes {s.get('low_confidence')} of {s.get('matched')}"
+    if piece_tempo and s.get("seconds_per_quarter"):
+        r = s["seconds_per_quarter"] / piece_tempo
+        if not TEMPO_RATIO[0] <= r <= TEMPO_RATIO[1]:
+            return f"tempo {r:.2f}x the piece's median (likely the wrong place in the recording)"
+    return None
+
+
+def clean_basic(check: dict) -> str | None:
     s = check.get("stats") or {}
     if check.get("auto_status") != "ok":
         return f"automatic status {check.get('auto_status')}"
@@ -111,13 +132,20 @@ def main():
     from tools.align.midi import read_performance
     from tools.align.musicxml import read_score
 
-    kept, dropped = [], {}
+    import statistics
+    checks = {}
     for folder in sorted((data / "train").glob("*")):
-        check_path = folder / "check.json"
-        if not check_path.exists():
-            continue
-        check = json.loads(check_path.read_text(encoding="utf-8"))
-        why = clean(check)
+        if (folder / "check.json").exists():
+            checks[folder] = json.loads((folder / "check.json").read_text(encoding="utf-8"))
+    tempos = {}
+    for c in checks.values():
+        if clean_basic(c) is None and (c.get("stats") or {}).get("seconds_per_quarter"):
+            tempos.setdefault(c.get("piece"), []).append(c["stats"]["seconds_per_quarter"])
+    piece_tempo = {p: statistics.median(v) for p, v in tempos.items() if len(v) >= 3}
+
+    kept, dropped = [], {}
+    for folder, check in checks.items():
+        why = clean(check, piece_tempo.get(check.get("piece")))
         if why is None:
             try:
                 chunks = chunks_for(folder, MultistreamTokenizer, read_score, read_performance)

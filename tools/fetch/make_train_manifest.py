@@ -193,6 +193,10 @@ def main():
     ap.add_argument("--per-collection", type=int, default=40, help="pieces kept per composer")
     ap.add_argument("--phrases", type=int, default=4, help="phrases per piece")
     ap.add_argument("--no-search", action="store_true", help="skip YouTube (recordings left empty)")
+    ap.add_argument("--base", default=None, help="manifest whose pieces are reused (default: --out)")
+    ap.add_argument("--extend", action="store_true",
+                    help="also give reused pieces every other clean 8-bar range on the same grid, up to --phrases; "
+                         "added phrases are named <piece>_m<first bar> so existing _t<n> ids keep their bars")
     args = ap.parse_args()
     mirror = Path(args.mirror)
     test = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))["pieces"]
@@ -208,8 +212,9 @@ def main():
     print(f"{len(cands)} candidate pieces before leakage and range checks", flush=True)
 
     existing = {}
-    if Path(args.out).exists():
-        existing = {p["id"]: p for p in json.loads(Path(args.out).read_text(encoding="utf-8"))["pieces"]}
+    base = Path(args.base or args.out)
+    if base.exists():
+        existing = {p["id"]: p for p in json.loads(base.read_text(encoding="utf-8"))["pieces"]}
     kept, per = [], {}
     for c in cands:
         if per.get(c["composer"], 0) >= args.per_collection:
@@ -219,7 +224,19 @@ def main():
             print(f"  skip {c['id']}: same work as test piece {hits[0]}")
             continue
         if c["id"] in existing and existing[c["id"]].get("recordings"):
-            kept.append(existing[c["id"]])
+            p = existing[c["id"]]
+            if args.extend:
+                try:
+                    full = read_score(str(scores.prepare(c, ROOT / "data" / "_cache" / "scores", mirror=mirror)))
+                    have = {tuple(ph["measures"]) for ph in p["phrases"]}
+                    extra = [dict(id=f"{c['id']}_m{full.measures[a].number}", measures=[a, b],
+                                  bars=f"{full.measures[a].number}-{full.measures[b].number}")
+                             for a, b in phrase_ranges(full, args.phrases) if (a, b) not in have]
+                    p = dict(p, phrases=p["phrases"] + extra[:max(0, args.phrases - len(p["phrases"]))])
+                    print(f"  {c['id']}: {len(p['phrases'])} phrases (reused, +{len(p['phrases']) - len(have)})", flush=True)
+                except Exception as e:
+                    print(f"  {c['id']}: kept as is, score failed ({str(e)[:80]})")
+            kept.append(p)
             per[c["composer"]] = per.get(c["composer"], 0) + 1
             continue
         try:

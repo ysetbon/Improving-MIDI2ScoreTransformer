@@ -46,7 +46,7 @@ for i in range(len(q.metadata)):
     else:
         todo.append((m, os.path.join(os.path.dirname(m), "xml_score.musicxml"), save))
 print(f"{len(q.metadata)} training performances; {done} already chunked, {len(todo)} to go", flush=True)
-Parallel(n_jobs=int(sys.argv[1]), verbose=5)(delayed(chunker.handle_file)(a, b, c) for a, b, c in todo)
+Parallel(n_jobs=int(sys.argv[1]), backend="multiprocessing", verbose=5)(delayed(chunker.handle_file)(a, b, c) for a, b, c in todo)
 ok = [m for m in q.metadata["performance_MIDI_external"]
       if os.path.exists(m.replace("{ASAP}", "./data/asap-dataset").replace(".mid", "_chunks.json"))]
 print(f"ASAP: {len(ok)} of {len(q.metadata)} training performances have chunks "
