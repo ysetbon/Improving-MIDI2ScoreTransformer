@@ -13,6 +13,7 @@ train/          fine-tuning phrases, never from a test piece
 _cache/         downloaded scores, audio and transcribed MIDI (safe to delete)
 build_report.md what the last build produced, phrase by phrase
 review/         the review page for the human check (python -m tools.fixer.review)
+aligner/        phrases saved from the Phrase Aligner page (python aligner.py), one folder each
 ```
 
 Build everything with `python -m tools.build_phrases` (see `tools/README.md`).

@@ -102,7 +102,7 @@ Rough pace: about a week for setup and reproduction, about another week for the 
 BRIEF.md     shared rules for every Fable session and sub-agent
 CLAUDE.md    points Claude Code sessions at BRIEF.md
 data/        phrase pairs: dev/, heldout/, reserve/, final/ (contents not committed), plus manifest.json
-tools/       pipeline, alignment, fixing UI, evaluation
+tools/       pipeline, alignment, fixing UI, evaluation, the Phrase Aligner page (python aligner.py)
 results/     one log per thread: every variant, command, seed, result
 ```
 
