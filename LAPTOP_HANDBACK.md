@@ -72,3 +72,39 @@ metric_v3 vs baseline on heldout (lower error is better)
 ## 6. Train thread: ft01 (details in results/train.md)
 
 Fine-tuned the released checkpoint (tools/train/finetune.py) on ASAP train plus our 534 clean phrases, 2,000 steps at 3e-5. Step 1000: dev CLEAR WIN (MeanER 6.52 -> 5.52, NoteDuration 56.06 -> 40.11). Held-out, one run: MeanER 6.09 -> 5.63, NoteDuration 61.67 -> 52.42, not a clear win (both within 2 SE). Not kept as the new model. Next: ft02, same recipe on the larger phrase set (data/train_manifest_v2.json, stricter filter in phrases_to_chunks.py).
+
+## 7. Round 2: ft02 (details in results/train.md)
+
+- Manifest v2 (`data/train_manifest_v2.json`, committed): 336 pieces, 2,815 phrases (109 new pieces; 80 candidates skipped as test works, 15 with no recording, 7 with score problems).
+- Build: 2,432 ok, 286 needs_check, 97 no recording. Converted with the stricter filter in `tools/train_data/phrases_to_chunks.py` (not `prepare_training_data.py`'s default, into `data/train_set_v2/`): 1,684 clean phrases from 295 pieces. Leakage: 0 hits.
+- Trained `--train-set train_set_v2`, otherwise the round-2 command; 19 minutes. Validation loss lowest at step 800 (0.544), flat after.
+- Dev vs metric_v3 (kept rule on top): steps 800, 1400 and 2000 all CLEAR WIN. Chose step 2000 (MeanER 6.67 -> 5.03, NoteDuration 42.85 -> 29.37, both clear).
+- Held-out, one run, step 2000 vs metric_v3:
+
+```
+  muster MeanER: 27 paired phrases
+    mean: metric_v3 6.149, ft02 5.975
+    phrases won: ft02 16, metric_v3 10, tied 1
+    mean difference (ft02 - metric_v3): -0.174 points, standard error 0.246
+    no clear difference
+  sim NoteDuration: 27 paired phrases
+    mean: metric_v3 48.836, ft02 45.265
+    phrases won: ft02 10, metric_v3 12, tied 5
+    mean difference (ft02 - metric_v3): -3.572 points, standard error 5.617
+    no clear difference
+  failed phrases: metric_v3 0, ft02 0
+  VERDICT: not a clear win
+```
+
+Not kept.
+
+## 8. Proposal: a larger held-out set (asked for by the user; the lead decides)
+
+27 held-out phrases cannot separate gains below about 1 MeanER point from luck. On the user's request the laptop has started collecting extra held-out pieces, kept apart from `data/heldout/`:
+
+- `tools/fetch/make_heldout_manifest.py` (committed) takes pieces from DCML collections not used before (Dvorak Silhouettes, Debussy Preludes, Estampes, Children's Corner, Arabesques, Bartok Bagatelles; pinned commits in the script). It drops any work in ASAP, in `data/test_pieces.txt` (any set; matched by catalogue number as well as title) or in a training manifest. Kinderszenen, The Seasons and Suite bergamasque are dropped whole as test works; most Chopin mazurkas as training works.
+- Result: `data/heldout2_manifest.json` (local; `data/` rule) with 60 pieces, 116 phrases (8-bar, 2 per piece).
+- The 60 pieces are appended to the laptop's `data/test_pieces.txt` as set `heldout2`, so no training manifest can take them. This file is under `data/` and so not committed: please add the same rows on the branch (regenerate with the script, or ask for the lines). Both training manifests still pass with the rows added.
+- Next on the laptop: build them into a separate data root and have the user check them on the review page, as for the original test set. Nothing is scored on them until the lead decides how they join held-out (and every compared version is rescored on the new set).
+- Built (`build_data.py --manifest data/heldout2_manifest.json --data data/_heldout2`): 116 phrases, 98 ok, 18 needs_check. Review page `data/_heldout2/review/index.html`, waiting for the user's check. No model has been run on them.
+- Human check (the user, on the review page, now with a plain-language guide, worked examples from training phrases and phrases grouped by coloured marks): 56 accepted (39 pieces: Debussy 27, Bartok 19, Dvorak 10), 11 rejected, 49 not checked. With the current 27, held-out could grow to 83 phrases. Waiting for the lead's decision on how they join held-out; nothing has been scored on them.
