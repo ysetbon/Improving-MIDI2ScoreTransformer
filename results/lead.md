@@ -60,3 +60,21 @@ A candidate that changes the weights (the train thread) is scored with the same 
 **ft01** (`results/train.md`) was compared against the old baseline (no rule) and was not a clear win on held-out, so it is not kept and is not re-run against the new baseline (no second held-out run for a candidate).
 
 **Training data, state on 2026-12-05 (laptop):** ASAP train, 822 of 822 performances chunked (176 pieces); our clean phrases, 534 from 190 pieces (63,597 performance notes), 265 left out by the cleanliness bar. Enough to fine-tune (ft01 trained 2,000 steps and moved dev clearly); ft02 grows our phrases about 4x with the stricter filter.
+
+## 2026-12-05: ft02 not kept; held-out grows to 83 phrases (pooled); round 3
+
+**ft02.** Not kept (`results/train.md`): clear win on dev, not on held-out. Its verdict is final.
+
+**Why the dev gain did not carry over: not (only) the small held-out set.** On MeanER, held-out measured ft02 at -0.17 with a standard error of 0.25, so a real gain of 1 point would have shown as a clear win there. Dev said -1.63 (SE 0.47), and all three dev checkpoints said -1.5 to -1.8, so picking among three is not the cause either. The two numbers differ by about 2.7 combined standard errors. The likelier reason is that the paired standard error treats phrases as independent while they come in pairs from the same piece, so both sets really hold about 15 independent pieces, and a fine-tune's effect varies a lot from piece to piece. More pieces is the cure, which is what the new set adds (39 pieces). On NoteDuration (SE about 5.6) the small set is a real limit.
+
+**Decision a: the 56 accepted heldout2 phrases join held-out, pooled.** From now on a held-out run means scoring both `data/heldout/` (27 phrases, 15 pieces) and `data/_heldout2/heldout/` (56 phrases, 39 pieces: Debussy 27 phrases, Bartok 19, Dvorak 10), and the verdict is the pooled paired comparison over all 83 (`compare.py --data data --data data/_heldout2`, which prints each part for the record and then the pool). The files stay in two roots so that the old 27 remain comparable with earlier rounds and so that a gain confined to one part (heldout2 is Debussy-heavy; the 27 are Baroque to Romantic) can be seen. Same clear-win rule as before. Decided before any model has run on the new phrases.
+
+The set is frozen at whatever is accepted when the laptop records it (round 3, step 3): the user may first check the 49 unchecked phrases, never after. The decisions file goes in `results/checks_heldout2.json`. The 60 heldout2 pieces are test pieces (`data/test_pieces.txt`, set `heldout2`) for every later training manifest.
+
+**Decision b: only the two reference versions are scored on heldout2.** `baseline` (the released checkpoint, which the project has to beat) and `metric_v3` (the current kept version and the reference for every candidate) each get one run on heldout2, totals only. Those runs are their one run on the new set. ft01 and ft02 are **not** scored on it: each already had its one held-out run and lost, and a run on new phrases would be a second chance, which the one-run rule exists to prevent. Their result is "not kept", and the question they leave (does fine-tuning help on unseen pieces?) is answered by the next fine-tune candidate, which gets its one run on the pooled 83. Saves about 3 hours of laptop time.
+
+metric_v3 against baseline on heldout2 and on the pool is a confirmation of the kept rule, recorded as such. It stays kept unless it is a clear loss on the pool; in that case the lead reviews it on dev before anything else is compared against it.
+
+**Decision c: merge PR #5.** Code (`make_heldout_manifest.py`, review page), `data/train_manifest_v2.json` and the logs; nothing under `data/` that may not be committed. The round-3 branch is built on it.
+
+**Protocol for the next fine-tune.** Whatever its one change is, its checkpoint is the one with the lowest validation loss, fixed before training, instead of the best of three on dev, so its dev number stays an honest estimate. This is not a reason to re-run ft02 at step 800: that would be ft02 again.

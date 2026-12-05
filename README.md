@@ -43,7 +43,7 @@ Split the 50 phrases by **piece**, never by phrase, so no piece lands on both si
 | Set | Phrases | Who sees what |
 | --- | --- | --- |
 | Dev | 25 | Fable sees every output and every error, and works from them |
-| Held-out | 25 | Fable sees only the total score, never the outputs |
+| Held-out | 25 (27 built); since 2026-12-05 plus 56 from 39 more pieces, 83 pooled (`results/lead.md`) | Fable sees only the total score, never the outputs |
 | Final check | about 20, built later | Run once at the end, like the Yaniv "held-out check, run once" |
 
 - **Baseline:** first reproduce one number from the paper on the ASAP test split, to confirm the setup matches theirs. Then run the checkpoint on all 50 phrases and record each phrase's error.
