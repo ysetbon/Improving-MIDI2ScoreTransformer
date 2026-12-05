@@ -1,0 +1,203 @@
+"""The Phrase Aligner: a local web page for lining a MIDI performance up with its bar lines.
+
+    python aligner.py                 # opens http://127.0.0.1:8765 in the browser
+
+The page (tools/app/index.html) does all the editing in the browser. This server only
+serves it and keeps what you save, one folder per phrase under data/aligner/ (never
+committed):
+
+    data/aligner/<name>/session.json     everything needed to carry on later
+    data/aligner/<name>/aligned.mid      notes on the grid, your tempo kept, one track per hand
+    data/aligner/<name>/performance.mid  the MIDI file you opened, untouched
+
+The model is not connected yet (GET /api/info says "model": false). When it is, it will
+read performance.mid plus the bar lines and hands from session.json.
+
+Standard library only, so any Python 3.9+ runs it. It listens on this computer only.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import binascii
+import datetime
+import json
+import re
+import sys
+import threading
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+ROOT = Path(__file__).resolve().parents[2]
+PAGE = Path(__file__).resolve().parent / "index.html"
+MAX_BODY = 32 * 1024 * 1024
+NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
+
+
+class BadRequest(Exception):
+    def __init__(self, message: str, status: int = 400):
+        super().__init__(message)
+        self.status = status
+
+
+def safe_name(name) -> str:
+    """A folder name made only of letters, digits, dot, dash and underscore, or a BadRequest."""
+    if not isinstance(name, str) or not NAME.match(name) or ".." in name:
+        raise BadRequest("The name may only use letters, digits, dots, dashes and underscores.")
+    return name
+
+
+def decode_midi(text, what: str) -> bytes:
+    try:
+        data = base64.b64decode(text, validate=True)
+    except (binascii.Error, ValueError, TypeError):
+        raise BadRequest(f"The {what} is not valid base64.")
+    if data[:4] != b"MThd":
+        raise BadRequest(f"The {what} is not a MIDI file.")
+    return data
+
+
+def save(folder: Path, body: dict) -> Path:
+    name = safe_name(body.get("name"))
+    session = body.get("session")
+    if not isinstance(session, dict) or session.get("app") != "phrase-aligner":
+        raise BadRequest("That is not a Phrase Aligner session.")
+    midi = decode_midi(body["midi"], "aligned MIDI") if body.get("midi") else None
+    source = (session.get("source") or {}).get("b64")
+    performance = decode_midi(source, "performance MIDI") if source else None
+    dest = folder / name
+    dest.mkdir(parents=True, exist_ok=True)
+    session["saved_at"] = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    (dest / "session.json").write_text(json.dumps(session), encoding="utf-8")
+    if midi:
+        (dest / "aligned.mid").write_bytes(midi)
+    if performance:
+        (dest / "performance.mid").write_bytes(performance)
+    return dest
+
+
+def sessions(folder: Path) -> list:
+    found = [p for p in folder.glob("*/session.json") if NAME.match(p.parent.name)]
+    found.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return [dict(name=p.parent.name,
+                 saved_at=datetime.datetime.fromtimestamp(p.stat().st_mtime).astimezone().isoformat(timespec="seconds"))
+            for p in found]
+
+
+def make_handler(folder: Path):
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "PhraseAligner/1"
+
+        def log_message(self, fmt, *args):          # one quiet line per save is enough; see do_POST
+            pass
+
+        def own_host(self) -> bool:
+            """Only answer requests addressed to this computer by name: stops another site
+            from reaching the server through a made-up host name."""
+            host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+            return host in ("127.0.0.1", "localhost")
+
+        def reply(self, status: int, payload, content_type: str = "application/json") -> None:
+            data = payload if isinstance(payload, bytes) else json.dumps(payload).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            try:
+                if not self.own_host():
+                    raise BadRequest("Open the page at http://127.0.0.1 on this computer.", 403)
+                url = urlparse(self.path)
+                if url.path in ("/", "/index.html"):
+                    return self.reply(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+                if url.path == "/api/info":
+                    try:
+                        shown = folder.relative_to(ROOT).as_posix()
+                    except ValueError:
+                        shown = str(folder)
+                    return self.reply(200, dict(app="phrase-aligner", model=False, save_dir=shown))
+                if url.path == "/api/sessions":
+                    return self.reply(200, dict(sessions=sessions(folder)))
+                if url.path == "/api/session":
+                    name = safe_name((parse_qs(url.query).get("name") or [""])[0])
+                    path = folder / name / "session.json"
+                    if not path.exists():
+                        raise BadRequest(f"There is no saved session called {name}.", 404)
+                    return self.reply(200, path.read_bytes())
+                raise BadRequest("Not found.", 404)
+            except BadRequest as e:
+                self.reply(e.status, dict(error=str(e)))
+
+        def do_POST(self):
+            try:
+                if not self.own_host():
+                    raise BadRequest("Open the page at http://127.0.0.1 on this computer.", 403)
+                origin = self.headers.get("Origin")
+                if origin and urlparse(origin).hostname not in ("127.0.0.1", "localhost"):
+                    raise BadRequest("Saving is only allowed from the page itself.", 403)
+                # A JSON content type cannot be sent by another site's form or simple request.
+                if (self.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
+                    raise BadRequest("Send JSON.", 415)
+                if urlparse(self.path).path != "/api/save":
+                    raise BadRequest("Not found.", 404)
+                try:
+                    length = int(self.headers.get("Content-Length") or 0)
+                except ValueError:
+                    raise BadRequest("Bad Content-Length.")
+                if length <= 0 or length > MAX_BODY:
+                    raise BadRequest("The session is empty or too large to save.", 413)
+                try:
+                    body = json.loads(self.rfile.read(length).decode("utf-8"))
+                except (ValueError, UnicodeDecodeError):
+                    raise BadRequest("The session is not valid JSON.")
+                if not isinstance(body, dict):
+                    raise BadRequest("The session is not valid JSON.")
+                dest = save(folder, body)
+                try:
+                    shown = dest.relative_to(ROOT).as_posix()
+                except ValueError:
+                    shown = str(dest)
+                print(f"saved {shown}", flush=True)
+                self.reply(200, dict(folder=shown))
+            except BadRequest as e:
+                self.reply(e.status, dict(error=str(e)))
+
+    return Handler
+
+
+def serve(folder: Path, port: int) -> ThreadingHTTPServer:
+    """Start listening on this computer only. Port 0 picks a free port (used by the check)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    return ThreadingHTTPServer(("127.0.0.1", port), make_handler(folder))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--data", default=str(ROOT / "data" / "aligner"), help="where sessions are saved")
+    ap.add_argument("--no-open", action="store_true", help="do not open the browser")
+    args = ap.parse_args()
+    try:
+        httpd = serve(Path(args.data), args.port)
+    except OSError as e:
+        sys.exit(f"Could not listen on port {args.port} ({e}). Is the aligner already running? "
+                 f"Try: python aligner.py --port {args.port + 1}")
+    url = f"http://127.0.0.1:{httpd.server_address[1]}/"
+    print(f"Phrase Aligner is running at {url}\nSessions are saved in {args.data}\nPress Ctrl+C to stop.", flush=True)
+    if not args.no_open:
+        threading.Timer(0.4, webbrowser.open, [url]).start()
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopped.")
+    finally:
+        httpd.server_close()
+
+
+if __name__ == "__main__":
+    main()

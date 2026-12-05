@@ -71,6 +71,7 @@ The page shows inputs and ground truth only, never model output, so checking hel
 | `align/midi.py` | Performance MIDI in and out |
 | `fixer/review.py`, `fixer/apply_checks.py` | The review page for the human check, and the script that records its decisions |
 | `fixer/audit.py` | Per-phrase numbers for the check: match rate, extra notes, tempo spread, weak bars |
+| `app/index.html`, `app/server.py` | The Phrase Aligner: a local page for lining a MIDI performance up with its bar lines (below) |
 | `tests/` | Tooling tests, below |
 
 ## Tests
@@ -79,6 +80,7 @@ The page shows inputs and ground truth only, never model output, so checking hel
 python -m tools.build_phrases --scores-only          # scores convert, all 80 bar ranges are valid
 python -m tools.tests.synthetic_check --seeds 4      # fake performances with a known answer
 python -m tools.tests.asap_standin DIR               # real performances against ASAP's downbeats
+python -m tools.tests.aligner_app_check              # the Phrase Aligner's server: serves, saves, reopens, refuses bad requests
 ```
 
 `synthetic_check` plays each score with repeats, tempo drift, timing jitter, dropped and wrong notes, and checks that every phrase is found and paired correctly. `asap_standin` needs a folder per piece holding ASAP's `score.musicxml`, a performance as `perf.mid` and its annotations as `ann.txt`; ASAP pieces are only ever used to test the tools.
@@ -103,7 +105,32 @@ For each error it prints phrases won by each, the mean difference with its stand
 
 `StemDirection` is averaged only over phrases whose score marks stem directions: the Humdrum-sourced scores (Chopin, Mozart, Scarlatti K. 1, Joplin) have none, so every stem would count as wrong.
 
+## Phrase Aligner (your own phrases)
+
+```
+python aligner.py
+```
+
+Opens a page in the browser for a MIDI performance of your own: load the file, line it up with its bar lines, and save it. It needs only Python (no virtualenv, nothing to install) and listens on this computer only.
+
+The page shows two piano rolls on one timeline: the phrase as played (never changes) and the aligned phrase (edit here). The steps run down the left panel:
+
+1. **Bar lines.** The beats are found from the playing and follow its tempo. Fix them by dragging a beat mark, tapping along, halving or doubling the beats, or shifting bar 1 for a pickup.
+2. **Note starts.** Move starts onto the grid (1/4 to 1/16, triplets), fully or part of the way.
+3. **Note lengths.** Round to the nearest note value, set an exact value (keys 3 to 7, `.` for dotted), make notes last until the next one (legato), or drag a note's right edge.
+4. **Hands.** Mark notes left or right; exported as one track per hand.
+5. **Check.** A list of the notes most likely to be wrong (very short when played, or played halfway between two grid lines), stepped through with `N`.
+6. **Score.** Not connected yet: the model is added once the best trained version is chosen.
+
+Auto-align does steps 2 and 3 in one press. Drag along the bar numbers to work on one phrase only, and turn Loop on to hear just those bars repeat. The magnet makes dragged notes stick to grid lines and dragged beat marks stick to note starts.
+
+**Save** writes `data/aligner/<name>/` (never committed): `session.json` to carry on later, `aligned.mid`, and `performance.mid` (the file you opened, untouched, which is what the model will read). **Export MIDI** downloads the aligned file: notes sit exactly on the grid, a tempo per beat keeps your timing, and it opens in MuseScore as a clean score.
+
+Until the model is connected, the route to a score is Export MIDI, then open the file in MuseScore.
+
 ## Still planned
+
+- `app/`: the model behind the Score step, with the score drawn under the Aligned roll and a MusicXML download
 
 - `fixer/`: one-click fixes (re-link a note, swap the hand, mark an ornament, edit a duration); today the page only reviews
 - `rules/`: decoding constraints applied at output time

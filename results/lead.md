@@ -78,3 +78,13 @@ metric_v3 against baseline on heldout2 and on the pool is a confirmation of the 
 **Decision c: merge PR #5.** Code (`make_heldout_manifest.py`, review page), `data/train_manifest_v2.json` and the logs; nothing under `data/` that may not be committed. The round-3 branch is built on it.
 
 **Protocol for the next fine-tune.** Whatever its one change is, its checkpoint is the one with the lowest validation loss, fixed before training, instead of the best of three on dev, so its dev number stays an honest estimate. This is not a reason to re-run ft02 at step 800: that would be ft02 again.
+
+## 2026-12-05: Phrase Aligner, a page for the user's own phrases (no model yet)
+
+Asked for by the user, outside the improvement loop: a local page (`python aligner.py`, `tools/app/`) to line a MIDI performance of their own up with its bar lines before it becomes a score. It touches no test set and no model. Details in `tools/README.md`.
+
+**Checked (cloud container).** `python -m tools.tests.aligner_app_check` passes (serve, save, reopen, refused names and cross-site requests). In a headless browser against the running server: every command on the built-in example, the check list, hands, legato, loop bounds, save through the server and reopen after a reload. The exported MIDI was parsed back by the page (86 of 86 notes, same pitches, times equal to under 0.01 ms) and read by mido (type 1, 4/4, one tempo per beat, hands as two tracks, every note-on on the 1/16 grid).
+
+**Not checked.** Sound, tapping beats and a real MIDI keyboard recording (the test browser has no audio; the only files opened were the example and the page's own export). MuseScore's import of the exported file has not been tried.
+
+**For the model later.** Each saved phrase keeps `performance.mid` untouched next to the bar lines, time signature and hands in `session.json`. Whether the model should read the performance as played (what it was trained on) with those as hints, or the aligned notes, is to be tested on dev before it is wired in. Saved phrases that the user corrects are candidate training pairs, never from a test piece.
