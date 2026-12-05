@@ -253,6 +253,20 @@ Your clicks are remembered in this browser if you stop halfway.</li>
 buttons to click.</p></div>"""
 
 
+def flag_count(folder: Path) -> int:
+    """Notes drawn red, orange or purple on the page (unmatched, low confidence, matchers disagree)."""
+    f = folder / "alignment.csv"
+    if not f.exists():
+        return 10 ** 6
+    return sum(1 for r in csv.DictReader(open(f, encoding="utf-8"))
+               if r["label"] != "match" or r.get("parangonar") == "different" or float(r["confidence"]) < 0.5)
+
+
+GROUPS = [(0, 0, "No coloured marks at all: quickest to check"),
+          (1, 5, "A few coloured marks (1 to 5)"),
+          (6, 10 ** 7, "Many coloured marks (6 or more): most likely to be wrong")]
+
+
 def pick_examples(train: Path) -> tuple:
     """A clear accept and a clear reject from the training phrases (never a test phrase)."""
     good = bad = None
@@ -299,12 +313,18 @@ def main():
         folders = sorted(p for p in (data / name).glob("*") if p.is_dir()) if (data / name).exists() else []
         if not folders:
             continue
-        body.append(f"<h3>{html.escape(name)}: {len(folders)} phrases</h3>")
-        for folder in folders:
-            block = phrase_block(folder, out_dir)
-            if block:
-                body.append(block)
-                n += 1
+        body.append(f"<h3>{html.escape(name)}: {len(folders)} phrases, fewest coloured marks first</h3>")
+        counted = sorted((flag_count(f), f.name, f) for f in folders)
+        for lo, hi, label in GROUPS:
+            group = [f for c, _, f in counted if lo <= c <= hi]
+            if not group:
+                continue
+            body.append(f"<h3>{label}: {len(group)} phrases</h3>")
+            for folder in group:
+                block = phrase_block(folder, out_dir)
+                if block:
+                    body.append(block)
+                    n += 1
     (out_dir / "index.html").write_text(PAGE.replace("__GUIDE__", guide).replace("__BODY__","\n".join(body)), encoding="utf-8")
     print(f"{n} phrases: open {out_dir / 'index.html'}")
 
