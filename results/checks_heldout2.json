@@ -1,0 +1,203 @@
+{
+ "bartok_op6n10_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n10_h2": {
+  "status": "rejected"
+ },
+ "bartok_op6n11_h1": {
+  "status": "rejected"
+ },
+ "bartok_op6n11_h2": {
+  "status": "accepted"
+ },
+ "bartok_op6n12_h1": {
+  "status": "rejected"
+ },
+ "bartok_op6n12_h2": {
+  "status": "accepted"
+ },
+ "bartok_op6n13_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n13_h2": {
+  "status": "accepted"
+ },
+ "bartok_op6n14_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n14_h2": {
+  "status": "accepted"
+ },
+ "bartok_op6n1_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n2_h1": {
+  "status": "rejected"
+ },
+ "bartok_op6n2_h2": {
+  "status": "accepted"
+ },
+ "bartok_op6n3_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n3_h2": {
+  "status": "accepted"
+ },
+ "bartok_op6n4_h1": {
+  "status": "rejected"
+ },
+ "bartok_op6n9_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n9_h2": {
+  "status": "accepted"
+ },
+ "bartok_op6n5_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n7_h2": {
+  "status": "accepted"
+ },
+ "debussy_l113_6_h1": {
+  "status": "accepted"
+ },
+ "debussy_l123_3_h1": {
+  "status": "accepted"
+ },
+ "debussy_l66_1_h1": {
+  "status": "accepted"
+ },
+ "dvorak_op08n11_h2": {
+  "status": "accepted"
+ },
+ "bartok_op6n6_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n6_h2": {
+  "status": "accepted"
+ },
+ "debussy_l100_3_h1": {
+  "status": "accepted"
+ },
+ "debussy_l113_2_h1": {
+  "status": "accepted"
+ },
+ "debussy_l113_4_h1": {
+  "status": "accepted"
+ },
+ "debussy_l113_5_h2": {
+  "status": "accepted"
+ },
+ "debussy_l117_8_h1": {
+  "status": "accepted"
+ },
+ "debussy_l117_8_h2": {
+  "status": "accepted"
+ },
+ "debussy_l117_9_h2": {
+  "status": "accepted"
+ },
+ "debussy_l123_12_h1": {
+  "status": "accepted"
+ },
+ "dvorak_op08n09_h1": {
+  "status": "accepted"
+ },
+ "dvorak_op08n11_h1": {
+  "status": "accepted"
+ },
+ "debussy_l113_5_h1": {
+  "status": "accepted"
+ },
+ "debussy_l117_12_h1": {
+  "status": "accepted"
+ },
+ "debussy_l117_9_h1": {
+  "status": "accepted"
+ },
+ "debussy_l123_11_h2": {
+  "status": "accepted"
+ },
+ "debussy_l123_6_h1": {
+  "status": "accepted"
+ },
+ "dvorak_op08n08_h2": {
+  "status": "accepted"
+ },
+ "dvorak_op08n09_h2": {
+  "status": "accepted"
+ },
+ "dvorak_op08n02_h1": {
+  "status": "rejected"
+ },
+ "dvorak_op08n03_h2": {
+  "status": "accepted"
+ },
+ "dvorak_op08n06_h1": {
+  "status": "accepted"
+ },
+ "debussy_l113_6_h2": {
+  "status": "accepted"
+ },
+ "debussy_l66_1_h2": {
+  "status": "accepted"
+ },
+ "debussy_l113_1_h1": {
+  "status": "rejected"
+ },
+ "debussy_l117_2_h1": {
+  "status": "accepted"
+ },
+ "debussy_l123_10_h1": {
+  "status": "accepted"
+ },
+ "debussy_l123_11_h1": {
+  "status": "rejected"
+ },
+ "debussy_l66_2_h2": {
+  "status": "accepted"
+ },
+ "dvorak_op08n06_h2": {
+  "status": "accepted"
+ },
+ "dvorak_op08n08_h1": {
+  "status": "accepted"
+ },
+ "debussy_l117_3_h1": {
+  "status": "accepted"
+ },
+ "debussy_l123_2_h1": {
+  "status": "rejected"
+ },
+ "bartok_op6n5_h2": {
+  "status": "accepted"
+ },
+ "debussy_l113_4_h2": {
+  "status": "accepted"
+ },
+ "debussy_l117_6_h2": {
+  "status": "rejected"
+ },
+ "debussy_l123_10_h2": {
+  "status": "accepted"
+ },
+ "debussy_l123_1_h1": {
+  "status": "accepted"
+ },
+ "debussy_l123_6_h2": {
+  "status": "rejected"
+ },
+ "debussy_l123_8_h1": {
+  "status": "accepted"
+ },
+ "bartok_op6n8_h1": {
+  "status": "accepted"
+ },
+ "dvorak_op08n04_h2": {
+  "status": "accepted"
+ },
+ "debussy_l123_9_h2": {
+  "status": "accepted"
+ }
+}
