@@ -72,6 +72,7 @@ The page shows inputs and ground truth only, never model output, so checking hel
 | `fixer/review.py`, `fixer/apply_checks.py` | The review page for the human check, and the script that records its decisions |
 | `fixer/audit.py` | Per-phrase numbers for the check: match rate, extra notes, tempo spread, weak bars |
 | `app/index.html`, `app/server.py` | The Phrase Aligner: a local page for lining a MIDI performance up with its bar lines (below) |
+| `app/duet_bars.py` | Beats, bar lines and time signature from DuET, for the Aligner (run in DuET's virtualenv) |
 | `tests/` | Tooling tests, below |
 
 ## Tests
@@ -105,6 +106,20 @@ For each error it prints phrases won by each, the mean difference with its stand
 
 `StemDirection` is averaged only over phrases whose score marks stem directions: the Humdrum-sourced scores (Chopin, Mozart, Scarlatti K. 1, Joplin) have none, so every stem would count as wrong.
 
+### DuET (Zeng & Wang 2026), dev only
+
+```
+python3 tools/eval/run_duet.py --set dev       # in WSL, from the repository root
+python tools/eval/compare.py --set dev metric_v3 duet
+~/.venvs/midi2score-model/bin/python tools/eval/barlines.py --set dev
+```
+
+`run_duet.py` transcribes each phrase with DuET in its own virtualenv (`~/.venvs/duet`: Python 3.12, `pip install .` in a clone of github.com/wei-zeng98/DuET; weights `Wayne42/DuET` come from Hugging Face on first use, CC BY-NC 4.0), writes DuET's raw metric MusicXML (`duet.export.write_musicxml`, not the readable `score.musicxml`), then scores it in the model virtualenv with the paper's `muster` and `score_similarity_normalized`. Results go to `data/_eval/duet/dev.json`, in the same format as `run_model.py`, so `compare.py` reads them.
+
+`barlines.py` is the bar-line test for the Phrase Aligner: for each dev phrase it compares where the true bar lines fall in the performance (from `alignment.csv`) with the bar lines of Beyer's checkpoint (with and without the metric-level rule) and of DuET (from its notes and from its downbeat curve). It reports hits within 70 and 100 ms, extra bar lines and the bar-count ratio per phrase.
+
+Most of our test pieces are in DuET's training data (PERiScoPe), so its scores on them are not a fair comparison; see `results/lead.md`, 2026-12-06.
+
 ## Phrase Aligner (your own phrases)
 
 ```
@@ -115,7 +130,7 @@ Opens a page in the browser for a MIDI performance of your own: load the file, l
 
 The page shows two piano rolls on one timeline: the phrase as played (never changes) and the aligned phrase (edit here). The steps run down the left panel:
 
-1. **Bar lines.** The beats are found from the playing and follow its tempo. Fix them by dragging a beat mark, tapping along, halving or doubling the beats, or shifting bar 1 for a pickup.
+1. **Bar lines.** The beats are found from the playing and follow its tempo. If DuET is set up (below), it sets the beats, the bar lines and the time signature of every MIDI file you open. Fix them by dragging a beat mark, tapping along, halving or doubling the beats, or shifting bar 1 for a pickup.
 2. **Note starts.** Move starts onto the grid (1/4 to 1/16, triplets), fully or part of the way.
 3. **Note lengths.** Round to the nearest note value, set an exact value (keys 3 to 7, `.` for dotted), make notes last until the next one (legato), or drag a note's right edge.
 4. **Hands.** Mark notes left or right; exported as one track per hand.
@@ -127,6 +142,19 @@ Auto-align does steps 2 and 3 in one press. Drag along the bar numbers to work o
 **Save** writes `data/aligner/<name>/` (never committed): `session.json` to carry on later, `aligned.mid`, and `performance.mid` (the file you opened, untouched, which is what the model will read). **Export MIDI** downloads the aligned file: notes sit exactly on the grid, a tempo per beat keeps your timing, and it opens in MuseScore as a clean score.
 
 Until the model is connected, the route to a score is Export MIDI, then open the file in MuseScore.
+
+### Bar lines from DuET (optional)
+
+The page's own beat finder often gets the pulse right and the bar lines wrong. DuET (Zeng & Wang 2026) put 9 bar lines in 10 within 70 ms on our dev phrases, against 5 to 6 in 10 for Beyer's checkpoint (`results/lead.md`, 2026-12-06). When the Aligner finds DuET, step 1 gets a **Bar lines from DuET** button, and every MIDI file you open is sent to DuET as soon as it opens (about 10 to 15 s on a GPU, the model load included). Its beats, bar lines and time signature replace the page's own, unless you have already changed the beats by then; Ctrl+Z goes back. **Start over** reuses DuET's answer. DuET's usual mistake is bars half as long as written: press **Beats ÷2**.
+
+Setup: DuET needs a virtualenv of its own (Python 3.12, PyTorch), at `~/.venvs/duet`. On Windows, put it in WSL, where `aligner.py` finds it in the default distribution:
+
+```
+python3 -m venv ~/.venvs/duet
+git clone https://github.com/wei-zeng98/DuET && ~/.venvs/duet/bin/pip install ./DuET
+```
+
+The weights (`Wayne42/DuET`, CC BY-NC 4.0: non-commercial use only) download from Hugging Face on first use. Elsewhere, pass `python aligner.py --duet "COMMAND"`: the command that runs that Python, for example `--duet "wsl -d Ubuntu-24.04 -- /root/.venvs/duet/bin/python"`. Pass `--duet off` to switch DuET off. The page sends the MIDI file you opened (its pedal matters to DuET). When it has no file (the example phrase, or a file over 3 MB), it sends the notes as played instead: the bar lines come out the same, but some beats inside a bar may differ.
 
 ## Still planned
 
