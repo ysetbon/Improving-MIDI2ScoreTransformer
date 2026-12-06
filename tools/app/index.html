@@ -179,8 +179,9 @@ dialog form{display:flex;justify-content:flex-end;margin-top:12px}
   <div class="sec">
     <h2><b>1</b>Bar lines</h2>
     <label class="fld">Time
-      <select id="meter" aria-label="Time signature"><option value="0">2/4</option><option value="1">3/4</option><option value="2" selected>4/4</option><option value="3">6/8</option></select></label>
-    <div class="r"><button id="find" title="Find the pulse again from the note starts">Find beats</button><button id="tap" title="Play the phrase and press T on every beat"><span>Tap beats</span><kbd>T</kbd></button></div>
+      <select id="meter" aria-label="Time signature"><option value="0">2/4</option><option value="1">3/4</option><option value="2" selected>4/4</option><option value="3">6/8</option><option value="4">2/2</option><option value="5">3/8</option><option value="6">9/8</option><option value="7">12/8</option><option value="8">6/4</option><option value="9">3/2</option><option value="10">5/4</option></select></label>
+    <button id="duetBtn" hidden title="Let DuET (a transcription model) find the beats, the bar lines and the time signature. On our test phrases it put 9 bar lines in 10 in the right place.">Bar lines from DuET</button>
+    <div class="r"><button id="find" title="Find the pulse again from the note starts, without DuET">Find beats</button><button id="tap" title="Play the phrase and press T on every beat"><span>Tap beats</span><kbd>T</kbd></button></div>
     <div class="r"><button id="half" title="Half as many beats: the pulse was found twice too fast">Beats ÷2</button><button id="dbl" title="Twice as many beats: the pulse was found twice too slow">Beats ×2</button></div>
     <button id="shift" title="Start bar 1 one beat later, for a pickup">Shift bar 1 by a beat</button>
     <p class="hint">Play with the beat click on. Drag a ◆ if a beat is early or late.</p>
@@ -255,7 +256,8 @@ dialog form{display:flex;justify-content:flex-end;margin-top:12px}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const METERS=[{label:"2/4",num:2,beat:1/4},{label:"3/4",num:3,beat:1/4},{label:"4/4",num:4,beat:1/4},{label:"6/8",num:2,beat:3/8}];
+const METERS=[{label:"2/4",num:2,beat:1/4},{label:"3/4",num:3,beat:1/4},{label:"4/4",num:4,beat:1/4},{label:"6/8",num:2,beat:3/8},
+  {label:"2/2",num:2,beat:1/2},{label:"3/8",num:3,beat:1/8},{label:"9/8",num:3,beat:3/8},{label:"12/8",num:4,beat:3/8},{label:"6/4",num:6,beat:1/4},{label:"3/2",num:3,beat:1/2},{label:"5/4",num:5,beat:1/4}];
 const STD=[1/16,1/8,3/16,1/4,3/8,1/2,3/4,1];            // note values as fractions of a whole note
 const TRIP=[1/24,1/12,1/6,1/3];
 const KW=44,RH=28,LH=22;                                 // key strip width, ruler height, lane header height
@@ -352,7 +354,7 @@ function cmd(name,arg){
   else if(name==="handL"||name==="handR"||name==="handNone"){pushUndo();const l=target(),h=name==="handL"?"L":name==="handR"?"R":null;setHand(l,h);
     say(h?`Marked ${l.length} note${l.length===1?"":"s"} as ${h==="L"?"left":"right"} hand.`:`Removed the hand mark from ${l.length} note${l.length===1?"":"s"}.`);}
   else if(name==="handSplit"){pushUndo();const l=target();for(const n of l)n.hand=n.pitch>=60?"R":"L";say(`Split ${l.length} notes at middle C. Fix the ones that cross over by hand.`);}
-  else if(name==="restart"){pushUndo();S.notes=S.orig.map(n=>({...n}));S.ok.clear();S.sel.clear();findBeats();say("Back to the notes as played. Ctrl+Z brings your edits back.");}
+  else if(name==="restart"){pushUndo();S.notes=S.orig.map(n=>({...n}));S.ok.clear();S.sel.clear();if(DUET.result&&DUET.result.id===loadId)applyDuet(DUET.result.r);else findBeats();say("Back to the notes as played. Ctrl+Z brings your edits back.");}
   else if(name==="find"){pushUndo();findBeats();say("Beats found again. Play with the beat click to check them.");}
   else if(name==="half"){pushUndo();say(halveBeats()?"Half as many beats.":"Too few beats to halve.");}
   else if(name==="dbl"){pushUndo();doubleBeats();say("Twice as many beats.");}
@@ -548,12 +550,13 @@ function parseMidi(buf){const d=new DataView(buf);let p=0;
   const sec=tk=>{let t=0,last=0,us=500000;for(const m of tempos){if(m.tick>=tk)break;t+=(m.tick-last)*us/div/1e6;last=m.tick;us=m.us;}return t+(tk-last)*us/div/1e6;};
   const first=Math.min(...raw.map(r=>sec(r.a)));
   return raw.map(r=>({id:nextId++,pitch:r.pitch,t0:sec(r.a)-first+0.5,t1:sec(r.b)-first+0.5,vel:r.vel})).sort((x,y)=>x.t0-y.t0);}
-function load(notes,name,example){stopPlay();S.notes=notes;S.orig=notes.map(n=>({...n}));S.name=name;S.example=example;S.ok=new Set();S.source=null;S.sel.clear();S.range=null;S.meter=2;S.step=1/16;$("meter").value=2;syncStep();undoStack=[];redoStack=[];
+function load(notes,name,example){stopPlay();loadId++;S.notes=notes;S.orig=notes.map(n=>({...n}));S.name=name;S.example=example;S.ok=new Set();S.source=null;S.sel.clear();S.range=null;S.meter=2;S.step=1/16;$("meter").value=2;syncStep();undoStack=[];redoStack=[];
   findBeats();S.playT=span()[0]-0.2;$("fname").textContent=name;$("ftag").hidden=!example;fit();refresh();}
 async function openFile(f){if(!f)return;
   try{if(/\.json$/i.test(f.name)){let o;try{o=JSON.parse(await f.text());}catch(err){throw new Error("That file is not a Phrase Aligner session.");}loadSession(o);say(`Opened your session with ${S.notes.length} notes.`);return;}
     const buf=await f.arrayBuffer();load(parseMidi(buf),f.name,false);if(buf.byteLength<3e6)S.source={name:f.name,b64:b64(new Uint8Array(buf))};autosave();
-    say(`Opened ${S.notes.length} notes and found the beats. Press Play to check them.`);}
+    say(`Opened ${S.notes.length} notes and found the beats. Press Play to check them.`);
+    if(DUET.state==="ready")duetBars(true);}
   catch(err){say(err.message||"That file could not be read as MIDI.");}}
 
 /* ---------- saving: a session to carry on later, and the aligned MIDI ---------- */
@@ -563,7 +566,7 @@ function b64(bytes){let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.from
 function sessionObj(){return {app:"phrase-aligner",version:1,name:S.name,example:S.example,meter:S.meter,step:S.step,barOff:S.barOff,beats:S.beats,notes:S.notes,orig:S.orig,ok:[...S.ok],source:S.source};}
 function loadSession(o){
   if(!o||o.app!=="phrase-aligner"||!Array.isArray(o.notes)||!Array.isArray(o.orig)||!Array.isArray(o.beats)||o.beats.length<2)throw new Error("That file is not a Phrase Aligner session.");
-  stopPlay();S.notes=o.notes;S.orig=o.orig;S.beats=o.beats;S.barOff=o.barOff|0;S.meter=METERS[o.meter]?o.meter:2;S.step=+o.step||1/16;S.name=String(o.name||"Session");S.example=!!o.example;
+  stopPlay();loadId++;S.notes=o.notes;S.orig=o.orig;S.beats=o.beats;S.barOff=o.barOff|0;S.meter=METERS[o.meter]?o.meter:2;S.step=+o.step||1/16;S.name=String(o.name||"Session");S.example=!!o.example;
   S.ok=new Set(o.ok||[]);S.source=o.source||null;S.sel.clear();S.range=null;undoStack=[];redoStack=[];nextId=1;for(const n of S.notes.concat(S.orig))nextId=Math.max(nextId,n.id+1);
   $("meter").value=S.meter;syncStep();$("fname").textContent=S.name;$("ftag").hidden=!S.example;S.playT=span()[0]-0.2;fit();refresh();}
 function persist(){clearTimeout(saveTimer);if(S.example)return;try{localStorage.setItem("phrase-aligner-last",JSON.stringify(sessionObj()));}catch(err){}}
@@ -610,8 +613,44 @@ async function saveSession(){
   catch(err){say("Could not save: "+err.message);}}
 function exportMidi(){if(!S.notes.length)return say("There are no notes to export.");saveFile(baseName()+"-aligned.mid",buildMidi());}
 // The laptop app (python aligner.py) serves this page and keeps sessions in data/aligner/.
-async function initLocal(){if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
-  try{const r=await fetch("api/info");if(!r.ok)return;const j=await r.json();if(j.app!=="phrase-aligner")return;LOCAL=j;$("recent").hidden=false;listRecent();}catch(err){}}
+async function initLocal(tries=0){if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
+  try{const r=await fetch("api/info");if(!r.ok)return;const j=await r.json();if(j.app!=="phrase-aligner")return;
+    if(!LOCAL){LOCAL=j;$("recent").hidden=false;listRecent();}
+    DUET.state=j.duet||"off";duetUi();if(DUET.state==="checking"&&tries<40)setTimeout(()=>initLocal(tries+1),3000);}catch(err){}}
+
+/* ---------- bar lines from DuET (the laptop app, when DuET is set up; see tools/app/server.py) ---------- */
+let loadId=0;const DUET={state:"off",busy:false,result:null};
+const beatSig=()=>JSON.stringify([loadId,S.beats,S.barOff,S.meter]);
+function duetUi(){const b=$("duetBtn");b.hidden=DUET.state!=="ready";b.disabled=DUET.busy;b.textContent=DUET.busy?"DuET is reading the phrase…":"Bar lines from DuET";}
+// The notes as played, as a MIDI file (960 ticks a second), for a phrase opened without its MIDI file.
+function origMidi(){const vlq=v=>{const o=[v&127];while(v>>=7)o.unshift((v&127)|128);return o;},evs=[];
+  for(const n of S.orig){const a=Math.max(0,Math.round(n.t0*960)),b=Math.max(a+1,Math.round(n.t1*960));evs.push({t:a,o:1,d:[0x90,n.pitch,Math.max(1,Math.min(127,n.vel))]},{t:b,o:0,d:[0x80,n.pitch,0]});}
+  evs.sort((x,y)=>x.t-y.t||x.o-y.o);const body=[0,0xFF,0x51,3,0x07,0xA1,0x20];let last=0;
+  for(const e of evs){body.push(...vlq(e.t-last),...e.d);last=e.t;}body.push(0,0xFF,0x2F,0);
+  const L=body.length;return new Uint8Array([0x4D,0x54,0x68,0x64,0,0,0,6,0,0,0,1,1,0xE0,0x4D,0x54,0x72,0x6B,L>>>24&255,L>>>16&255,L>>>8&255,L&255,...body]);}
+function applyDuet(r){
+  let mi=METERS.findIndex(m=>m.label===r.meter);
+  if(mi<0){METERS.push({label:r.meter,num:r.num,beat:r.beat_quarters/4});mi=METERS.length-1;const o=document.createElement("option");o.value=mi;o.textContent=r.meter;$("meter").appendChild(o);}
+  const off=Math.min(...S.orig.map(n=>n.t0))-r.first_onset;                 // DuET's seconds -> this page's (first note at its place here)
+  S.beats=r.beats.map(t=>t+off);S.barOff=r.bar_one;S.meter=mi;$("meter").value=mi;S.range=null;}
+function duetMsg(r){const other=(r.meters_found||[]).filter(m=>m!==r.meter);
+  return `DuET set the bar lines, in ${r.meter}. Play with the beat click to check them; if every bar is half as long as it should be, press Beats ÷2.`+
+    (other.length?` DuET also wrote ${other.join(", ")} in places; this page keeps one time signature.`:"");}
+async function duetBars(auto){
+  if(DUET.state!=="ready"||!S.orig.length)return;
+  if(DUET.busy){if(!auto)say("DuET is still reading this phrase.");return;}
+  const id=loadId,sig=beatSig();
+  if(DUET.result&&DUET.result.id===id){stopPlay();pushUndo();applyDuet(DUET.result.r);refresh();say(duetMsg(DUET.result.r));return;}
+  DUET.busy=true;duetUi();say("DuET is reading the phrase for its bar lines. This takes a few seconds.");
+  try{const midi=S.source&&S.source.b64?S.source.b64:b64(origMidi());
+    const r=await fetch("api/duet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({midi})}),j=await r.json();
+    if(!r.ok)throw new Error(j.error||("error "+r.status));
+    if(id!==loadId)return;                                                         // another phrase was opened meanwhile
+    DUET.result={id,r:j};
+    if(auto&&beatSig()!==sig){say("DuET's bar lines are ready. Press “Bar lines from DuET” to use them.");return;}
+    stopPlay();pushUndo();applyDuet(j);refresh();say(duetMsg(j));}
+  catch(err){say((auto?"DuET could not read this phrase, so the beats found here are kept. ":"")+err.message);}
+  finally{DUET.busy=false;duetUi();}}
 async function listRecent(){try{const j=await(await fetch("api/sessions")).json(),sel=$("recent");sel.length=1;
   for(const s of j.sessions){const o=document.createElement("option");o.value=s.name;o.textContent=s.name;sel.appendChild(o);}}catch(err){}}
 async function openSaved(name){try{const r=await fetch("api/session?name="+encodeURIComponent(name)),j=await r.json();if(!r.ok)throw new Error(j.error||("error "+r.status));loadSession(j);say(`Opened ${name}.`);}
@@ -648,7 +687,7 @@ $("magnet").onclick=()=>setMagnet(!S.magnet);
 $("clear").onclick=()=>{S.sel.clear();S.range=null;refresh();};
 $("play").onclick=()=>playing?stopPlay():startPlay(S.playT);
 $("lsBefore").onclick=()=>setListen("before");$("lsAfter").onclick=()=>setListen("after");
-$("tap").onclick=tapOrStart;
+$("tap").onclick=tapOrStart;$("duetBtn").onclick=()=>duetBars(false);
 $("zin").onclick=()=>zoom(1.3);$("zout").onclick=()=>zoom(1/1.3);$("fit").onclick=()=>{fit();draw();};
 $("file").onchange=e=>{openFile(e.target.files[0]);e.target.value="";};
 $("model").onclick=()=>{$("dlgSend").textContent=`Sends ${S.range||S.sel.size?scope():"the whole phrase ("+S.notes.length+" notes)"}, in ${M().label}.`;$("dlg").showModal();};

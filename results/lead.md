@@ -170,3 +170,22 @@ NoteDuration is still bimodal for DuET (23 phrases under 20%, 7 over 50%), so it
 
 - **Phrase Aligner auto-align: DuET.** Bar lines right 89% of the time against 49-59% for Beyer, and still clearly better on the pieces it cannot have trained on. Its usual error (bars half as long) is the one the page already fixes with one button. Licence: weights CC BY-NC 4.0, fine for this non-commercial project; the code would call it from its own virtualenv, as here.
 - **Transcription reference: not on our test sets as they stand.** Its dev win is real in size but mostly on pieces it has seen. It is not a candidate for the improvement loop (it is a different model, not one change to ours) and gets no held-out run. A fair comparison needs test pieces absent from PERiScoPe and from Gangqinpu (the latter needs access to its gated metadata).
+
+## 2026-12-06: DuET wired into the Phrase Aligner (bar lines)
+
+The user said yes to the decision above. What was built:
+
+- `tools/app/duet_bars.py`, run in DuET's virtualenv: transcribes one MIDI file and turns DuET's score into what the page holds: one time signature (the most common one DuET wrote), the time of every beat, and which beat starts bar 1. Each score position with notes gets the earliest performance onset among its non-grace notes; beats with no note are placed in proportion between neighbours in score time. A short first bar is a pickup.
+- `tools/app/server.py`: `POST /api/duet` runs it, one phrase at a time. DuET is found automatically (`~/.venvs/duet`, or on Windows the same inside the default WSL distribution); `--duet "COMMAND"` or `--duet off` override. `/api/info` reports `duet`: checking, ready or off. Still standard library only; without DuET nothing changes.
+- `tools/app/index.html`: a "Bar lines from DuET" button in step 1. Every MIDI file opened is sent to DuET at once, and its answer replaces the page's beats unless the user has changed them meanwhile. Start over reuses the answer. The page now also holds 2/2, 3/8, 9/8, 12/8, 6/4, 3/2 and 5/4, which DuET writes (12/8 and 9/8 on dev); the old indices 0 to 3 are unchanged, so saved sessions still open.
+
+Checks (dev only, nothing on held-out):
+
+- Grid check: bar lines taken from the page's grid (every `num`-th beat from bar 1), from the cached dev outputs of the run above, against the true bar lines: 168/187 within 70 ms (89.8%), +66 extra, 16/30 phrases all right. DuET's own note-based bar lines gave 167/187 and +54, so the grid keeps the accuracy. The extra bar lines are the known half-length bars (Scarlatti, BWV 816 p2, Debussy p2).
+- `python -m tools.tests.aligner_app_check`: passes. New checks: DuET off gives 503 and writes nothing; a stand-in DuET's reply passes through, a failing one is reported (502), non-MIDI is refused, other sites are refused, and the temporary MIDI file is removed.
+- Real run through the server on Windows (DuET in WSL Ubuntu-24.04, CUDA): found in 3.3 s, one phrase in 11.6 s including the model load.
+- In the page (built-in browser, test data folder in the scratchpad):
+  - chopin_op28n4_p1: 4/4, pickup kept, all 8 bar lines within 0 to 1 ms of the truth.
+  - chopin_op28n4_p1 then Auto-align: 207/207 starts on the grid, 207/207 exact lengths.
+  - chopin_op9n2_p1: 12/8, all 4 within 1 ms; after Auto-align the exported MIDI carries 12/8.
+  - The same Chopin prelude sent as notes only (no file, so no pedal): bar lines unchanged, some inner beats moved by up to 192 ms. The page therefore sends the original file whenever it has one.

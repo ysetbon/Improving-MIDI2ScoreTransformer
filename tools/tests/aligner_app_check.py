@@ -7,13 +7,14 @@ Uses a temporary folder and a free port; touches nothing under data/.
 """
 import base64
 import json
+import sys
 import tempfile
 import threading
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-from tools.app.server import serve
+from tools.app.server import Duet, serve
 
 MIDI = b"MThd" + bytes([0, 0, 0, 6, 0, 0, 0, 1, 1, 0xE0]) + b"MTrk" + bytes([0, 0, 0, 4, 0, 0xFF, 0x2F, 0])
 
@@ -38,7 +39,8 @@ def main():
             status, page = call(base, "/")
             assert status == 200 and b"Phrase Aligner" in page, "the page is served"
             status, info = call(base, "/api/info")
-            assert status == 200 and json.loads(info) == dict(app="phrase-aligner", model=False, save_dir=str(folder)), info
+            assert status == 200 and json.loads(info) == dict(app="phrase-aligner", model=False, save_dir=str(folder),
+                                                              duet="off"), info
 
             b64 = base64.b64encode(MIDI).decode()
             session = dict(app="phrase-aligner", version=1, name="My phrase.mid", notes=[], orig=[], beats=[0, 0.5],
@@ -68,11 +70,47 @@ def main():
                         {"Content-Type": "application/json", "Origin": "https://example.com"})[0] == 403
             assert call(base, "/", headers={"Host": "evil.example"})[0] == 403
             assert call(base, "/nothing")[0] == 404
+            assert call(base, "/api/duet", dict(midi=b64))[0] == 503, "no DuET: refused, page keeps its own beats"
             assert sorted(p.name for p in folder.iterdir()) == ["My_phrase"], "nothing else was written"
         finally:
             httpd.shutdown()
             httpd.server_close()
+        check_duet(Path(tmp), b64)
     print("aligner app: all checks passed")
+
+
+# Stand-ins for tools/app/duet_bars.py: called as `python fake.py <script> <midi>`.
+FAKE_OK = """import json, sys
+assert open(sys.argv[2], 'rb').read(4) == b'MThd'
+print('loading weights')
+print(json.dumps(dict(meter='3/4', num=3, beat_quarters=1.0, beats=[0.0, 0.5, 1.0, 1.5], bar_one=1, first_onset=0.5)))
+"""
+FAKE_FAIL = "import sys\nsys.stderr.write('Traceback...\\nValueError: no notes\\n')\nsys.exit(1)\n"
+
+
+def check_duet(tmp: Path, b64: str):
+    """The /api/duet plumbing, with stand-ins for DuET: the reply passes through, a failure is reported,
+    a non-MIDI body is refused, and the temporary MIDI file is cleaned up."""
+    for name, code in (("ok", FAKE_OK), ("fail", FAKE_FAIL)):
+        (tmp / f"fake_{name}.py").write_text(code)
+        folder = tmp / f"aligner_{name}"
+        httpd = serve(folder, 0, Duet([sys.executable, str(tmp / f"fake_{name}.py")]))
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+        try:
+            assert json.loads(call(base, "/api/info")[1])["duet"] == "ready"
+            status, out = call(base, "/api/duet", dict(midi=b64))
+            if name == "ok":
+                assert status == 200 and json.loads(out)["meter"] == "3/4" and json.loads(out)["bar_one"] == 1, out
+            else:
+                assert status == 502 and b"no notes" in out, out
+            assert call(base, "/api/duet", dict(midi="bm90IG1pZGk="))[0] == 400
+            assert call(base, "/api/duet", dict(midi=b64), {"Content-Type": "application/json",
+                                                             "Origin": "https://example.com"})[0] == 403
+            assert list(folder.iterdir()) == [], "the temporary MIDI file is removed"
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
 
 
 if __name__ == "__main__":
