@@ -105,6 +105,20 @@ For each error it prints phrases won by each, the mean difference with its stand
 
 `StemDirection` is averaged only over phrases whose score marks stem directions: the Humdrum-sourced scores (Chopin, Mozart, Scarlatti K. 1, Joplin) have none, so every stem would count as wrong.
 
+### DuET (Zeng & Wang 2026), dev only
+
+```
+python3 tools/eval/run_duet.py --set dev       # in WSL, from the repository root
+python tools/eval/compare.py --set dev metric_v3 duet
+~/.venvs/midi2score-model/bin/python tools/eval/barlines.py --set dev
+```
+
+`run_duet.py` transcribes each phrase with DuET in its own virtualenv (`~/.venvs/duet`: Python 3.12, `pip install .` in a clone of github.com/wei-zeng98/DuET; weights `Wayne42/DuET` come from Hugging Face on first use, CC BY-NC 4.0), writes DuET's raw metric MusicXML (`duet.export.write_musicxml`, not the readable `score.musicxml`), then scores it in the model virtualenv with the paper's `muster` and `score_similarity_normalized`. Results go to `data/_eval/duet/dev.json`, in the same format as `run_model.py`, so `compare.py` reads them.
+
+`barlines.py` is the bar-line test for the Phrase Aligner: for each dev phrase it compares where the true bar lines fall in the performance (from `alignment.csv`) with the bar lines of Beyer's checkpoint (with and without the metric-level rule) and of DuET (from its notes and from its downbeat curve). It reports hits within 70 and 100 ms, extra bar lines and the bar-count ratio per phrase.
+
+Most of our test pieces are in DuET's training data (PERiScoPe), so its scores on them are not a fair comparison; see `results/lead.md`, 2026-12-06.
+
 ## Phrase Aligner (your own phrases)
 
 ```
