@@ -81,7 +81,11 @@ python -m tools.build_phrases --scores-only          # scores convert, all 80 ba
 python -m tools.tests.synthetic_check --seeds 4      # fake performances with a known answer
 python -m tools.tests.asap_standin DIR               # real performances against ASAP's downbeats
 python -m tools.tests.aligner_app_check              # the Phrase Aligner's server: serves, saves, reopens, refuses bad requests
+python -m tools.tests.asap_phrases ASAP_DIR OUT_DIR  # stand-in phrase folders from ASAP's test-split pieces, for the next line
+python -m tools.tests.duet_tools_check --data DIR    # run_duet.py and barlines.py against a known answer, without DuET's weights
 ```
+
+`duet_tools_check` writes, in DuET's file formats, a score that is exactly right and the same score at half the note values, and checks that the two tools report what they should (every bar line hit; half values seen by NoteDuration and by the bar count, not by MeanER). DIR is `data` or the OUT_DIR of `asap_phrases`.
 
 `synthetic_check` plays each score with repeats, tempo drift, timing jitter, dropped and wrong notes, and checks that every phrase is found and paired correctly. `asap_standin` needs a folder per piece holding ASAP's `score.musicxml`, a performance as `perf.mid` and its annotations as `ann.txt`; ASAP pieces are only ever used to test the tools.
 
@@ -104,6 +108,26 @@ python tools/eval/compare.py --set heldout baseline my_fix
 For each error it prints phrases won by each, the mean difference with its standard error, and whether that is a clear win (more phrases won than lost, and a mean difference below zero by more than two standard errors) or a clear loss. The verdict is a clear win only with a clear win on at least one error and a clear loss on neither.
 
 `StemDirection` is averaged only over phrases whose score marks stem directions: the Humdrum-sourced scores (Chopin, Mozart, Scarlatti K. 1, Joplin) have none, so every stem would count as wrong.
+
+## DuET, a second model
+
+DuET (Zeng & Wang 2026, <https://github.com/wei-zeng98/DuET>) is another performance-to-score model, released as inference code plus weights (weights CC BY-NC 4.0, downloaded from Hugging Face on first use). It is compared with Beyer's checkpoint in two ways, on dev only. Clone it next to this repository first: `git clone https://github.com/wei-zeng98/DuET ../DuET`.
+
+```
+python tools/eval/run_duet.py
+python tools/eval/compare.py --set dev baseline duet
+python tools/eval/compare.py --set dev metric_v3 duet
+```
+
+`run_duet.py` sets up a virtualenv for DuET (`~/.venvs/duet`, separate from the model's), has DuET write every accepted dev phrase, and scores DuET's raw MusicXML (its `duet.export.write_musicxml`, not the tidied `score.musicxml`) with the same two paper functions that `evaluate.py` uses. The result, `data/_eval/duet/dev.json`, has the layout `run_model.py` writes, so `compare.py` reads it as it is. DuET's files for each phrase are kept in `data/_eval/duet/dev_raw/<phrase>/`. NoteSpelling and StemDirection are not comparable: DuET's raw writer spells every note with sharps and writes no stems. Any set but dev is refused without `--lead-approved`.
+
+```
+python tools/eval/barlines.py
+```
+
+The bar-line test, for the Phrase Aligner's auto-align step: per dev phrase, how many true bar lines (from `alignment.csv`) each model hits within 70 ms, how many extra bar lines it writes, and whether it writes the phrase at the right note values, for Beyer's checkpoint with and without the metric-level rule and for DuET (its note bars, cross-checked with its downbeat frames). Run `run_duet.py` first. The table is also saved in `data/_eval/barlines/`.
+
+DuET was trained on Gangqinpu's training split and ASAP's. A phrase from a piece that may be in that data does not count for DuET: `python -m tools.fetch.gangqinpu_overlap --csv gangqinpu_meta_v1.0.0.csv --write-exclude FILE` searches Gangqinpu's list of pieces (a gated download on Hugging Face) for our test pieces by name, and `run_duet.py --exclude FILE` leaves those pieces' phrases out.
 
 ## Phrase Aligner (your own phrases)
 

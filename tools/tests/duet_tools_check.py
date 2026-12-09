@@ -55,6 +55,7 @@ def make_fakes(dev: Path, out_root: Path) -> None:
             for pitch, onset in zip(perf["ref_pitch"], perf["ref_onset"]):
                 hit = [r for r in rows if int(r["score_pitch"]) == pitch and abs(float(r["perf_onset_s"]) - onset) < 0.003]
                 if hit:                                  # a played score note: its true place, length and staff
+                    hit = [r for r in hit if r["grace"] != "1"] or hit     # one played note can stand for a grace and a main note
                     n = by_id[hit[0]["score_id"]]
                     last = (float(n.onset - q0), n.measure)
                     notes.append([pitch, last[0], float(n.duration), 0 if n.staff <= 1 else 1])
@@ -83,13 +84,15 @@ def make_fakes(dev: Path, out_root: Path) -> None:
                 [dict(input_id=k, pitch=int(p), bar=int(b), row=[]) for k, (p, b) in enumerate(zip(notes[:, 0], bars))]))
             (raw / "input_notes.json").write_text(json.dumps(
                 [dict(input_id=k, pitch=int(p), onset_s=float(t)) for k, (p, t) in enumerate(zip(perf["ref_pitch"], perf["ref_onset"]))]))
-            # Downbeat frames: a peak where each written bar's first note is played.
+            # Downbeat frames: a peak where a written bar's first note is played, if that note is on the downbeat.
             times = np.arange(0.0, float(perf["ref_onset"].max()) + 1.0, 0.02)
             p_down = np.zeros_like(times)
             for b in np.unique(bars):
                 inside = np.flatnonzero(bars == b)
                 plain = inside[notes[inside, 2] > 0]             # grace notes aside
                 inside = plain if len(plain) else inside
+                if notes[inside, 1].min() > s.bar_starts[b] + 1e-6:
+                    continue                             # the bar starts with a rest: no note marks its downbeat
                 first = inside[notes[inside, 1] <= notes[inside, 1].min() + 1e-6]
                 p_down = np.maximum(p_down, np.exp(-0.5 * ((times - perf["ref_onset"][first].min()) / 0.03) ** 2))
             table = np.zeros((len(times), len(COLUMNS)))
@@ -116,6 +119,10 @@ def main() -> None:
     if args.make_fakes:
         return make_fakes(dev, Path(args.make_fakes))
 
+    if os.name == "nt":                                  # the metrics need Linux: run inside WSL, as evaluate.py does
+        sys.path.insert(0, str(ROOT))
+        import evaluate
+        evaluate.wsl_relay(sys.argv[1:], script="-m tools.tests.duet_tools_check")
     duet_py, model_py = Path(args.duet_venv) / "bin" / "python", Path(args.model_venv) / "bin" / "python"
     for py in (duet_py, model_py):
         if not py.exists():

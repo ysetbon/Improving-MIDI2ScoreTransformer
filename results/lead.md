@@ -88,3 +88,66 @@ Asked for by the user, outside the improvement loop: a local page (`python align
 **Not checked.** Sound, tapping beats and a real MIDI keyboard recording (the test browser has no audio; the only files opened were the example and the page's own export). MuseScore's import of the exported file has not been tried.
 
 **For the model later.** Each saved phrase keeps `performance.mid` untouched next to the bar lines, time signature and hands in `session.json`. Whether the model should read the performance as played (what it was trained on) with those as hints, or the aligned notes, is to be tested on dev before it is wired in. Saved phrases that the user corrects are candidate training pairs, never from a test piece.
+
+## 2026-12-09: DuET against Beyer's checkpoint: tools written and tested, dev run still to do
+
+**Asked.** Is DuET (Zeng & Wang 2026, <https://github.com/wei-zeng98/DuET>, commit `ba5a214`) better than Beyer & Dai's checkpoint on our short phrases, (1) at putting the bar lines in the right places, for the Phrase Aligner's auto-align step, and (2) as a transcriber under the paper's metrics? Dev only.
+
+**State.** There is no DuET number on dev yet. The tools are written and pass a known-answer test; the run itself has to happen on the laptop (`LAPTOP_TASKS.md`, round 4). Nothing was run on held-out.
+
+**Why the dev run did not happen here (cloud container).**
+
+- `data/dev/` is not in git and not in this container. It cannot be rebuilt here: YouTube's audio servers are refused by the network (`yt-dlp`: `Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)`), and a rebuild would not be the 30 phrases a person accepted anyway.
+- `huggingface.co` is refused, so DuET's weights (`Wayne42/DuET`) cannot be downloaded; `arxiv.org` is refused, so the paper could not be read. A personal cloud environment named `Improving-MIDI2ScoreTransformer` that allows both was created (approved by the user), but a running session cannot move onto it, and starting a helper session on it was refused by the permission system. A new session started on that environment can reach both hosts; it would still need the dev phrases.
+
+**DuET's training data, and what it means for our test pieces.** Sources: the README of the dataset's code repository (<https://github.com/wei-zeng98/gangqinpu>, commit `d894bcd`), read directly, and web-search summaries of the two papers (arXiv 2610.21467 for DuET, 2610.34694 for Gangqinpu), which are second-hand until someone reads the papers.
+
+- DuET was trained on the **training split of Gangqinpu (17,773 score and performance pairs) plus ASAP's (955)**; validation 499 + 50, test 514 + 61. The split is by piece ("group-disjoint"), made jointly with ASAP, and the works of MIDI2ScoreTransformer's ASAP test split were kept in the test split ("external MIDI2ScoreTransformer test-work protection", README).
+- Gangqinpu v1.0.0 is 18,786 pairs, 1,007 hours, from a sheet-music site: mostly popular music, with classical, jazz and other genres. Its performances are audio **transcribed with Transkun v2**, the transcriber our own phrases use.
+- ASAP: all our test pieces are outside ASAP (`tools.fetch.leakage`), so no overlap there.
+- Gangqinpu: **not checked, and overlap is likely.** Its list of pieces (title, composer, split) is in the dataset on Hugging Face, behind a licence click and a login, which this session could not reach. Dev holds some of the most played piano pieces there are (Chopin op. 9/2 and op. 28/4, Clair de lune, Mozart K. 545, Maple Leaf Rag), so some are probably in a 17,773-piece training set drawn from a sheet-music site. Until the list is checked, **every DuET number on our phrases carries "training overlap not checked", and its numbers on a piece found in the list do not count.** `tools/fetch/gangqinpu_overlap.py` searches the list for our test pieces by composer and catalogue number or nickname (Chinese names included), and `run_duet.py --exclude` leaves the flagged pieces out. A search by name can miss a piece, so "not found" is weaker than "absent".
+- A second difference to keep in mind when reading the comparison: DuET has seen Transkun transcriptions in training, Beyer's checkpoint only ASAP's Disklavier MIDI. That is a real advantage on our kind of input, not leakage.
+- The paper's own claim against the earlier model, from the search summary: MUSTER mean error on ASAP 11.30 to 11.22, on Gangqinpu 6.56 to 3.64. So on ASAP's whole pieces its gain is marginal by its own account (our reproduction of Beyer there: 11.11).
+- Licences: DuET's code is MIT, its weights CC BY-NC 4.0, Gangqinpu CC BY-NC-SA 4.0. Fine for this research; a Phrase Aligner that ships DuET's weights would be non-commercial only.
+
+**Tools (all new; `run_model.py` and `compare.py` are untouched).**
+
+| File | What it does |
+| --- | --- |
+| `tools/eval/run_duet.py` | DuET on phrase folders, in its own virtualenv (`~/.venvs/duet`), then its raw MusicXML (`duet.export.write_musicxml`, not the tidied `score.musicxml`) scored in the model virtualenv with `score_similarity_normalized` and `muster`, the two calls inside the paper's `utils.eval`. Writes `data/_eval/duet/dev.json` in `run_model.py`'s layout. Refuses any set but dev without `--lead-approved`; on another set it keeps only the totals file. |
+| `tools/eval/barlines.py` | The bar-line test on dev: truth from `alignment.csv`, Beyer with and without the rule (margin 0.5), DuET's note bars, and DuET's downbeat frames as a cross-check. |
+| `tools/fetch/gangqinpu_overlap.py` | The search of Gangqinpu's list for our test pieces, above. |
+| `tools/tests/duet_tools_check.py` | Known-answer test of the two tools, without DuET's weights. |
+| `tools/tests/asap_phrases.py` | Stand-in phrase folders cut from ASAP's test-split pieces, for the tests. |
+
+**How the tools measure (decided here).**
+
+- A bar line is timed by the performance onset of the first note of its bar, for truth and models alike (grace notes aside; of a chord, the note played first). For Beyer the first note is the one carrying a downbeat token above 0, under the two conditions the paper's detokenizer applies. The first bar line of a phrase is left out: every model starts bar 1 on the first note.
+- Reported per model: true bar lines hit within 70 ms (and 100 ms), extra bar lines, bars written / true bars, and a **note-value scale** (written / true note values, the median slope of written against true score time over the matched notes). The scale was added because the bar count alone misleads: on stand-in phrases Beyer wrote a 2/4 phrase in 4/4 at the right note values (bar count 0.5, scale 1.0) and a 4/8 phrase at double values with double the bars (both 2.0).
+- DuET's raw writer spells every note with sharps and writes no stems, so its NoteSpelling and StemDirection are not comparable (a perfect score written by it scores 26% and 94% on them). MeanER, NoteDuration, NoteDeletion, NoteInsertion and StaffAssignment are.
+- If DuET's tidying step fails after its raw score is written, the phrase still counts (found with the untrained model: the tidying raised on 15 of 17 garbage scores).
+
+**Tests (cloud container, CPU).** Model virtualenv: Python 3.12.3, torch 2.15.0, transformers 4.44.2, the paper's music21 fork 9.2.0b3. DuET's: Python 3.12.3, torch 2.15.0, numpy 2.5.5, huggingface_hub 1.33.0, `duet-score` 0.1.0 from commit `ba5a214`. (The CPU-only PyTorch index is refused here, so both fell back to PyPI's build.)
+
+Stand-ins: `python -m tools.tests.asap_phrases <ASAP at afc815c> <scratch>` cut 31 eight-bar phrases from the 11 pieces of the paper's ASAP test split that ASAP's repository holds (`TEST_PIECE_IDS` through ACPAS's metadata); the 27 the pipeline calls ok are used. ASAP is tool-test material only.
+
+| Test | Command | Result |
+| --- | --- | --- |
+| Known answer | `python -m tools.tests.duet_tools_check --data <stand-ins>` | all checks passed. A score that is exactly right, written in DuET's formats: 188 of 188 bar lines hit, none extra, bar count and scale 1.0, MeanER 1.92, NoteDuration 0.5%. The same at half values: bar count and scale 0.5, NoteDuration 96.2%, MeanER 1.89 (unchanged, as it should be). |
+| Whole path | `python tools/eval/run_duet.py --data <stand-ins> --model <untrained bundle>` | DuET's real code with random weights in the released bundle layout: 17 of 17 phrases written and scored (garbage, MeanER 71.5), result file read by `compare.py` unchanged. |
+| Left-out pieces | `run_duet.py --exclude <file>` | 6 phrases of 2 pieces left out; `compare.py` pairs the other 11 and says so. |
+| Held-out guard | `run_duet.py --set heldout` | refused. With `--lead-approved` on a scratch copy: only `heldout.json` is left, no per-phrase line printed. |
+| Overlap search | `python -m tools.fetch.gangqinpu_overlap --csv <made-up list>` | finds "夜曲 Op.9 No.2", "Op.28-4", "月光", "雨滴前奏曲", K.545; does not match K.10 for K.1, nor Gangqinpu's own test split. Never run on the real list. |
+
+**Failures along the way.** (1) The first stand-ins included pieces Beyer trained on, which made its bar lines look good on some; replaced by test-split pieces only. (2) `barlines.py` first took a grace note as a bar's first note for DuET but not for the truth; now grace notes are set aside for both. (3) `run_duet.py` first failed a phrase when only DuET's tidying step raised; fixed as above. (4) Three faults in the known-answer test's own made-up data (grace notes twice, a bar starting with a rest). (5) The web-reading helper could not reach arxiv.org or huggingface.co either.
+
+**Preview, not a result: Beyer's checkpoint on the 27 stand-in phrases.** Pieces it never trained on, eight bars each, no context: the same situation as dev, but ASAP's Disklavier MIDI instead of transcribed audio, and no person has checked the phrases. No DuET here.
+
+| 27 stand-in phrases | MeanER | NoteDuration | True bar lines hit within 70 ms | Extra bar lines | Note values right |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 8.37 | 55.04 | 63 of 188 (34%) | 194 of 257 written (75%) | 11 phrases (half 3, double 4, other 9) |
+| metric_v3 | 8.39 | 53.26 | 59 of 188 (31%) | 202 of 261 (77%) | 9 phrases (half 4, double 4, other 10) |
+
+`compare.py` baseline against metric_v3 there: no clear difference on either error (3 won, 3 lost, 21 tied). No phrase had every bar line right. So on short unseen phrases Beyer's checkpoint finds about one bar line in three, and the rule does not help with that (it rescales note values; it does not move bar lines). That is the bar DuET has to clear on dev.
+
+**Next.** `LAPTOP_TASKS.md` round 4: run `run_duet.py`, `barlines.py` and the two `compare.py` lines on dev, the known-answer test on the real dev phrases, and the Gangqinpu search (needs the user to accept the dataset's licence). Then the lead decides on a held-out run.
